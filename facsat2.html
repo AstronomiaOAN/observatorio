@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#081a28">
 <title>FACSAT-2: la caída de un satélite en el máximo solar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -586,7 +586,7 @@ function mostrarEscena(i,animar){
   const e=ESCENAS[i];
   elTit.textContent=e.t;
   elCuerpo.textContent=e.c;
-  elFichas.innerHTML="";
+  elFichas.replaceChildren();
   e.fi.forEach(f=>{
     const s=document.createElement("span");
     s.className="ficha"+(e.sol?" viva":e.geo?" geo":"");
@@ -603,7 +603,7 @@ function mostrarEscena(i,animar){
 function mostrarBalance(){
   elNarr.style.display="none";
   elBalance.classList.add("visible");
-  elFichas.innerHTML="";
+  elFichas.replaceChildren();
   requestAnimationFrame(()=>{
     elBalance.querySelectorAll(".via i").forEach(i=> i.style.width=i.dataset.ancho+"%");
   });
