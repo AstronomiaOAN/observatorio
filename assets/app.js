@@ -1,7 +1,32 @@
 'use strict';
+const header=document.querySelector('header');
 const toggle=document.querySelector('.menu-toggle');
 const nav=document.querySelector('#navigation');
-if(toggle&&nav){toggle.addEventListener('click',()=>{const open=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&nav.classList.contains('open')){nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.focus()}})}
+if(header&&toggle&&nav){
+ // Native popover gives light dismiss, Escape and focus return; this is the fallback for browsers without it.
+ const native=Object.hasOwn(HTMLElement.prototype,'popover');
+ const isOpen=()=>native?nav.matches(':popover-open'):nav.classList.contains(':popover-open');
+ if(!native){
+  const set=open=>{nav.classList.toggle(':popover-open',open);toggle.setAttribute('aria-expanded',String(open))};
+  toggle.addEventListener('click',()=>set(!isOpen()));
+  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&isOpen()){set(false);toggle.focus()}});
+ }
+ // Show the links inline only when the whole header row fits; no fixed breakpoint.
+ let lastWidth=0;
+ const layout=()=>{
+  const width=header.clientWidth;
+  if(!header.classList.contains('is-wide')&&width<=lastWidth){lastWidth=width;return}
+  lastWidth=width;
+  const wasOpen=nav.hasAttribute('popover')&&isOpen();
+  header.classList.add('is-measuring','is-wide');
+  nav.removeAttribute('popover');nav.classList.remove(':popover-open');
+  const fits=header.scrollWidth<=header.clientWidth;
+  header.classList.toggle('is-wide',fits);
+  if(!fits){nav.setAttribute('popover','auto');if(wasOpen){native?nav.showPopover():nav.classList.add(':popover-open')}}
+  requestAnimationFrame(()=>header.classList.remove('is-measuring'));
+ };
+ const observer=new ResizeObserver(layout);observer.observe(header);observer.observe(nav);
+}
 const page=location.pathname.split('/').pop()||'index.html';
 document.querySelectorAll('#navigation a').forEach(a=>{if(a.getAttribute('href')===page)a.setAttribute('aria-current','page')});
 const search=document.querySelector('#media-search');
@@ -13,7 +38,8 @@ function applyFilters(){const query=normalize(search?.value||'');let count=0;ite
 filters.forEach(button=>button.addEventListener('click',()=>{selected=button.dataset.filter;filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));applyFilters()}));
 if(search)search.addEventListener('input',applyFilters);
 if(items.length)applyFilters();
-if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('reveal');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.section-heading,.image-card,.friends-banner').forEach(el=>observer.observe(el))}
+// Native scroll-driven reveal lives in styles.css; this observer is only the fallback.
+if(!CSS.supports('(animation-timeline: view()) and (animation-range: entry)')&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('reveal');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.section-heading,.image-card,.friends-banner').forEach(el=>observer.observe(el))}
 const isEnglish=document.documentElement.lang==='en';
 // Switching language preserves the section hash without changing external links.
 document.querySelectorAll('.language-switch a').forEach(a=>{if(location.hash)a.href+=location.hash});

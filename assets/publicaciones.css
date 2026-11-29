@@ -1,0 +1,81 @@
+/* Publications page. The year chart is the page's one strong element; everything else stays quiet. */
+.pubs h2{font-size:clamp(1.9rem,3vw,2.6rem)}
+.pub-chart,.pub-groups-wrap,.pub-browser{max-width:1320px;margin:0 auto;padding:56px 6% 0}
+.pub-chart{display:grid;grid-template-columns:3fr 1fr;gap:28px 56px}
+.pub-chart-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.pub-chart-head h2{margin:0}.pub-chart-head p{margin:0;max-width:48ch}
+.pub-bars{grid-column:1/-1;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:end;gap:3px;block-size:220px;padding-block-end:26px;border-bottom:1px solid var(--line);position:relative}
+.pub-bar{position:relative;block-size:100%;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:end}
+.pub-bar:disabled{cursor:default}
+.pub-bar-fill{display:block;inline-size:100%;block-size:calc(var(--v) * 100%);min-block-size:2px;background:#9fb2c0;transition:background-color .15s}
+.pub-bar:not(:disabled):hover .pub-bar-fill{background:var(--blue)}
+.pub-bar[aria-pressed=true] .pub-bar-fill{background:var(--gold)}
+.pub-bar-year{position:absolute;inset-block-start:calc(100% + 6px);inset-inline-start:50%;translate:-50% 0;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.pub-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 28px;margin:0}
+.pub-facts div{border-top:2px solid var(--navy);padding-top:10px}
+.pub-facts dt{font-size:.95rem;color:var(--muted)}
+.pub-facts dd{margin:2px 0 0;font:2.2rem/1.1 var(--display);color:var(--navy);font-variant-numeric:lining-nums}
+.pub-journals h3{font-size:1rem;margin:0 0 8px}
+.pub-journals ol{list-style:none;margin:0;padding:0;font-size:.92rem}
+.pub-journals li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.pub-journals li span:last-child{font-variant-numeric:tabular-nums;color:var(--muted)}
+.pub-groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:0;border-top:1px solid var(--line)}
+.pub-group{padding:22px 24px 22px 0;border-bottom:1px solid var(--line);display:flex;flex-direction:column}
+.pub-group h3{font:1.35rem/1.2 var(--display);margin-bottom:6px}
+.pub-group-meta{font-style:italic;color:#7f5f2a;font-size:.95rem;margin-bottom:8px}
+.pub-group p{font-size:.95rem}
+.pub-group-actions{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.pub-group-actions a{font-size:.92rem;text-decoration:underline;text-underline-offset:4px}
+.pub-link-button{font:inherit;font-size:.92rem;padding:8px 12px;border:1px solid var(--blue);background:#fff;color:var(--blue);cursor:pointer}
+.pub-link-button:hover,.pub-link-button[aria-pressed=true]{background:var(--blue);color:#fff}
+.pub-search{display:grid;gap:6px;max-width:42rem;margin:8px 0 28px}
+.pub-search label{font-size:.95rem}
+.pub-search input{font:inherit;padding:12px 16px;border:1px solid #9aadb9;background:#fff;inline-size:100%}
+.pub-layout{display:grid;grid-template-columns:18rem minmax(0,1fr);gap:48px;align-items:start}
+.pub-filters{position:sticky;top:20px;max-block-size:calc(100dvh - 40px);overflow:auto;overscroll-behavior:contain}
+.pub-filters-toggle>summary{display:none}
+.pub-facet{margin-bottom:26px}
+.pub-facet h3{font-size:1rem;margin:0 0 6px}
+.pub-facet ul{list-style:none;margin:0;padding:0}
+.pub-facet button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;inline-size:100%;text-align:left;font:inherit;font-size:.93rem;padding:7px 8px;border:0;background:none;color:var(--ink);cursor:pointer}
+.pub-facet button:hover{background:#e8eef2}
+.pub-facet button[aria-pressed=true]{background:var(--navy);color:#fff}
+.pub-facet-count{font-variant-numeric:tabular-nums;color:var(--muted)}
+.pub-facet button[aria-pressed=true] .pub-facet-count{color:#cfdbe3}
+.pub-facet-bar{grid-column:1/-1;block-size:3px;background:linear-gradient(90deg,var(--gold) calc(var(--v)*100%),transparent 0)}
+.pub-status{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:8px;min-block-size:2.5rem}
+.pub-status p{margin:0;font-weight:700}
+.pub-active{display:flex;flex-wrap:wrap;gap:8px}
+.pub-chip{font:inherit;font-size:.88rem;padding:5px 10px;border:1px solid var(--gold);background:#f6efe2;color:var(--ink);cursor:pointer}
+.pub-chip::after{content:" ×";color:#7f5f2a}
+.pub-empty{padding:24px;background:#fff;border:1px solid var(--line)}
+.pub-year-title{font:2.1rem var(--display);color:#8a652b;margin:30px 0 4px;padding-bottom:6px;border-bottom:1px solid #c9a365;display:flex;align-items:baseline;gap:12px;font-variant-numeric:lining-nums;scroll-margin-top:20px}
+.pub-year-title span{font:.95rem var(--text);color:#526a7b}
+.pub-items{list-style:none;margin:0;padding:0}
+.pub{padding:18px 0;border-bottom:1px solid #d9e1e7}
+.pub-tags{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 6px;font-size:.85rem;color:#665124}
+.pub-area{color:#8a652b;font-weight:700}
+.pub h4{font-size:1.08rem;line-height:1.4;margin:0 0 6px;font-weight:700}
+.pub h4 a{color:var(--ink);text-decoration:underline;text-decoration-color:#c9a36580;text-underline-offset:4px}
+.pub h4 a:hover{text-decoration-color:var(--gold)}
+.pub-authors{font-size:.93rem;margin:0 0 2px}
+.pub-authors b{color:var(--ink)}
+.pub-cite{font-size:.9rem;font-style:italic;margin:0}
+.pub details{margin:8px 0 0;padding:0;border:0;background:none;font-size:.88rem}
+.pub summary{font-weight:400;color:var(--blue)}
+.pub details ul{padding-left:18px}
+.pubs .catalog-method{margin:40px 0 80px}
+@media(max-width:1000px){.pub-chart{grid-template-columns:1fr}.pub-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:850px){
+ .pub-bars{block-size:150px;gap:1px}
+ .pub-bar-year{font-size:.7rem}
+ .pub-layout{grid-template-columns:1fr;gap:12px}
+ .pub-filters{position:static;max-block-size:none;overflow:visible}
+ .pub-filters-toggle{border:1px solid var(--line);background:#fff;padding:0}
+ .pub-filters-toggle>summary{display:block;padding:12px 16px}
+ .pub-filters-toggle[open]>summary{border-bottom:1px solid var(--line)}
+ .pub-filters-toggle .pub-facet{padding:0 12px}
+ .pub-filters-toggle .pub-facet:first-of-type{padding-top:14px}
+ .pub-group{padding-right:0}
+}
+@media(prefers-reduced-motion:reduce){.pub-bar-fill{transition:none}}

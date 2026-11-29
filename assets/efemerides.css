@@ -1,0 +1,60 @@
+/* Monthly ephemerides page (efemerides.html). Builds on styles.css tokens. */
+.eph-highlight{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;max-width:1280px;margin:0 auto;padding:56px 6% 0}
+.eph-highlight-date{display:flex;flex-direction:column;color:#7f5f2a;font-style:italic}
+.eph-day{font:clamp(4rem,9vw,7.5rem)/.9 var(--display);font-style:normal;color:var(--navy);font-variant-numeric:lining-nums}
+.eph-highlight h2{font-size:clamp(2rem,3.4vw,3rem);margin-bottom:14px}
+.eph-highlight p{max-width:62ch;font-size:1.1rem}
+.eph-section{max-width:1280px;margin:0 auto;padding:56px 6% 0}
+.eph-section h2{font-size:clamp(1.9rem,3vw,2.6rem)}
+.eph-section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+.eph-section-head h2{margin:0}
+.eph-month{border:1px solid var(--line);background:#fff}
+.eph-week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.eph-head span{padding:10px 12px;font-size:.9rem;color:var(--muted);border-bottom:1px solid var(--line)}
+.eph-cell,.eph-blank{min-height:7.5rem;padding:10px 12px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:6px;min-width:0}
+.eph-week>*:nth-child(7n){border-right:0}
+.eph-blank{background:var(--paper)}
+.eph-cell b{font-weight:700;font-variant-numeric:tabular-nums}
+.eph-moon{inline-size:1.25rem;block-size:1.25rem}
+.eph-moon circle{fill:#1b3446}.eph-moon path{fill:#efe2c0}
+.eph-mark{font-size:.85rem;line-height:1.3;color:var(--ink);text-decoration:underline;text-decoration-color:#c9a36599;text-underline-offset:3px;overflow-wrap:anywhere}
+.eph-cell.has-star{background:#0d2536;color:#fff}
+.eph-cell.has-star .eph-mark{color:#f1e4c4;text-decoration-color:#e3c58f}
+.eph-cell.has-star .eph-moon circle{fill:#2c4a60}
+.eph-events{list-style:none;padding:0;margin:28px 0 0;columns:2 22rem;column-gap:48px}
+.eph-events li{display:grid;grid-template-columns:7.5rem 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--line);break-inside:avoid;scroll-margin-top:120px}
+.eph-events li:target{background:#efe6d6}
+.eph-events time{color:var(--muted);font-variant-numeric:tabular-nums}
+.eph-events time span{font:1.6rem/1 var(--display);color:var(--navy);margin-right:4px}
+.eph-events p{margin:4px 0 0;font-size:.95rem}
+.eph-events .is-star strong{color:#7f5f2a}
+.eph-planets th[scope=row]{font:1.25rem var(--display);font-weight:400;background:none}
+.eph-planets td:nth-child(3){white-space:nowrap}
+.eph-sun dl{display:flex;gap:48px;flex-wrap:wrap;margin:0 0 12px}
+.eph-sun dt{color:var(--muted);font-size:.95rem}
+.eph-sun dd{margin:2px 0 0;font-size:1.2rem;font-variant-numeric:tabular-nums}
+.eph-note{max-width:1280px;margin:40px auto 80px;padding:0 6%;font-size:.9rem;color:var(--muted)}
+@media(max-width:850px){
+ .eph-highlight{grid-template-columns:1fr;gap:12px}
+ .eph-cell,.eph-blank{min-height:4.25rem;padding:6px}
+ .eph-mark{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+ .eph-cell.has-star::after,.eph-cell.has-sky::after,.eph-cell.has-moon::after{content:"";inline-size:6px;block-size:6px;border-radius:50%;background:#c9a365}
+ .eph-events li{grid-template-columns:6rem 1fr}
+}
+@media print{.eph-ics{display:none}.eph-cell.has-star{background:#eee;color:#000}}
+.eph-nav{display:flex;gap:10px;margin-top:28px}
+.eph-nav button{font:inherit;font-size:.95rem;padding:9px 16px;border:1px solid #ffffff4d;background:transparent;color:#fff;cursor:pointer;text-transform:capitalize}
+.eph-nav button:hover:not(:disabled){background:#ffffff1a;border-color:#e3c58f}
+.eph-nav button:disabled{opacity:.35;cursor:default}
+.eph-loading{max-width:1280px;margin:40px auto;padding:0 6%}
+.eph:not(.is-ready) .eph-body,.eph:not(.is-ready) .eph-nav{display:none}
+.eph.is-ready .eph-loading{display:none}
+.eph-highlight-date span:last-child{text-transform:none}
+.eph-sub{margin:-8px 0 16px}
+.eph-planets .is-hidden-planet{color:var(--muted)}
+.eph-planets .is-hidden-planet th{color:var(--muted)}
+.eph-len{color:var(--muted);font-size:.95rem!important}
+.eph-tips ul{padding-left:20px;max-width:70ch}
+.eph-tips li{margin-bottom:8px;color:var(--muted)}
+.eph-tips a{color:var(--blue);text-decoration:underline;text-underline-offset:4px}
+.eph-events time span{text-transform:none}
