@@ -44,7 +44,7 @@ Si se cambia la sal, hay que volver a generar `temporada.json`.
 
 ## Créditos de imágenes
 
-- Mapa celeste antiguo (`assets/mapa-celeste-sepia.svg` y `assets/mapa-celeste-oro.svg`): generado con `source/generar_mapa_celeste.py` a partir de los datos de d3-celestial (estrellas Hipparcos, líneas de constelaciones y Vía Láctea; licencia BSD-3-Clause). Para regenerarlo: `npm i d3-celestial` y `python3 source/generar_mapa_celeste.py node_modules/d3-celestial/data`.
+- Mapa celeste antiguo (`assets/mapa-celeste-azul.svg` y `assets/mapa-celeste-oro.svg`): generado con `source/generar_mapa_celeste.py` a partir de los datos de d3-celestial (estrellas Hipparcos, líneas de constelaciones y Vía Láctea; licencia BSD-3-Clause). Para regenerarlo: `npm i d3-celestial` y `python3 source/generar_mapa_celeste.py node_modules/d3-celestial/data`.
 
 - Rho Ophiuchi (`assets/rho-ophiuchi.jpg`): NASA, ESA, CSA, STScI, K. Pontoppidan (STScI), A. Pagan (STScI).
 - Acantilados Cósmicos, Nebulosa de Carina (`assets/cosmic-cliffs.jpg`): NASA, ESA, CSA, STScI.
