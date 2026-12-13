@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Preparar datos del Pasaporte Estelar · OAN Colombia</title>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/styles.css">
+<link rel="stylesheet" href="../assets/pasaporte.css">
+</head>
+<body>
+<main class="pe">
+ <div class="pe-papel" style="min-height:100vh">
+  <div class="pe-in pe-herramienta">
+   <p><a href="../jueves.html">← Jueves bajo las estrellas</a></p>
+   <h3>Preparar los datos del Pasaporte Estelar</h3>
+   <p>Esta herramienta convierte la pestaña <b>Exportar</b> de la hoja de seguimiento en el archivo <code>pasaporte/temporada.json</code> que usa la página «Mi pasaporte». Todo ocurre en este navegador: los correos no se envían a ningún lado y en el archivo final quedan convertidos en códigos que no se pueden leer.</p>
+   <ol>
+     <li>En la hoja, abre la pestaña Exportar y descárgala como CSV. También puedes seleccionar las columnas A a E, copiarlas y pegarlas abajo.</li>
+     <li>Escribe el nombre de la temporada y pulsa «Generar archivo».</li>
+     <li>Sube el archivo descargado al repositorio en <code>pasaporte/temporada.json</code>, reemplazando el anterior.</li>
+   </ol>
+
+   <div class="pe-fila">
+     <label for="archivo"><b>Archivo CSV</b></label>
+     <input id="archivo" type="file" accept=".csv,.tsv,.txt,text/csv">
+   </div>
+   <label for="pegado"><b>O pega aquí las celdas</b></label>
+   <textarea id="pegado" spellcheck="false" placeholder="Tipo	Dato 1	Dato 2	Dato 3	Dato 4&#10;ajustes	6	1&#10;nivel	1	Observador&#10;charla	1	20270204	Título	Conferencista&#10;persona	correo@ejemplo.com	Ana	1 2	0"></textarea>
+   <div class="pe-fila">
+     <label for="temporada"><b>Temporada</b></label>
+     <input id="temporada" type="text" value="2027-I">
+     <button class="pe-boton" id="generar" type="button">Generar archivo</button>
+   </div>
+   <div id="resultado" role="status" aria-live="polite"></div>
+  </div>
+ </div>
+</main>
+
+<script src="../assets/pasaporte-comun.js"></script>
+<script>
+(function () {
+  "use strict";
+  var P = window.Pasaporte;
+  var archivo = document.getElementById("archivo");
+  var pegado = document.getElementById("pegado");
+  var salida = document.getElementById("resultado");
+
+  archivo.addEventListener("change", function () {
+    var f = archivo.files[0];
+    if (!f) return;
+    f.text().then(function (t) { pegado.value = t; });
+  });
+
+  function separador(texto) {
+    var primera = texto.split(/\r?\n/)[0] || "";
+    if (primera.indexOf("\t") !== -1) return "\t";
+    return (primera.split(";").length > primera.split(",").length) ? ";" : ",";
+  }
+
+  /* Lector de CSV con comillas. */
+  function leerFilas(texto, sep) {
+    var filas = [], fila = [], campo = "", comillas = false;
+    for (var i = 0; i < texto.length; i++) {
+      var c = texto[i];
+      if (comillas) {
+        if (c === '"') { if (texto[i + 1] === '"') { campo += '"'; i++; } else comillas = false; }
+        else campo += c;
+      } else if (c === '"') comillas = true;
+      else if (c === sep) { fila.push(campo); campo = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && texto[i + 1] === "\n") i++;
+        fila.push(campo); filas.push(fila); fila = []; campo = "";
+      } else campo += c;
+    }
+    if (campo !== "" || fila.length) { fila.push(campo); filas.push(fila); }
+    return filas;
+  }
+
+  function numero(s) {
+    var t = String(s == null ? "" : s).trim().replace(/\s/g, "");
+    if (t === "") return NaN;
+    if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t)) t = t.replace(/\./g, "").replace(",", ".");
+    else t = t.replace(",", ".");
+    return parseFloat(t);
+  }
+
+  function fecha(s) {
+    var t = String(s || "").trim();
+    var m;
+    if ((m = t.match(/^(\d{4})(\d{2})(\d{2})(?:[.,]0+)?$/))) return m[1] + "-" + m[2] + "-" + m[3];
+    if ((m = t.match(/^(\d{4})-(\d{2})-(\d{2})$/))) return t;
+    var n = numero(t);
+    if (n > 19000000 && n < 30000000) { n = String(Math.round(n)); return n.slice(0, 4) + "-" + n.slice(4, 6) + "-" + n.slice(6, 8); }
+    return "";
+  }
+
+  function hoy() {
+    var d = new Date();
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  function generar() {
+    var texto = pegado.value.trim();
+    if (!texto) { salida.innerHTML = '<p class="pe-error">Carga el CSV de la pestaña Exportar o pega sus celdas.</p>'; return; }
+    var filas = leerFilas(texto, separador(texto));
+    var ajustes = { minimoRifa: 6, puntosPorAsistencia: 1 }, niveles = [], charlas = [], gente = [], avisos = [];
+
+    filas.forEach(function (f, i) {
+      var tipo = String(f[0] || "").trim().toLowerCase();
+      if (tipo === "ajustes") {
+        if (!isNaN(numero(f[1]))) ajustes.minimoRifa = numero(f[1]);
+        if (!isNaN(numero(f[2]))) ajustes.puntosPorAsistencia = numero(f[2]);
+      } else if (tipo === "nivel") {
+        if (!isNaN(numero(f[1])) && f[2]) niveles.push({ desde: numero(f[1]), nombre: String(f[2]).trim() });
+      } else if (tipo === "charla") {
+        var n = numero(f[1]);
+        if (!isNaN(n)) charlas.push({ n: n, fecha: fecha(f[2]), titulo: String(f[3] || "").trim(), ponente: String(f[4] || "").trim() });
+      } else if (tipo === "persona") {
+        var correo = P.normalizarCorreo(f[1]);
+        if (!P.correoValido(correo)) { avisos.push("Fila " + (i + 1) + ": correo no válido («" + P.escapar(f[1]) + "»), se omitió."); return; }
+        var sellos = String(f[3] || "").split(/[\s,;]+/).map(numero).filter(function (x) { return !isNaN(x); });
+        sellos = sellos.filter(function (x, j) { return sellos.indexOf(x) === j; }).sort(function (a, b) { return a - b; });
+        var extra = numero(f[4]); if (isNaN(extra)) extra = 0;
+        gente.push({ correo: correo, nombre: String(f[2] || "").trim() || "Viajero", sellos: sellos, extra: extra });
+      }
+    });
+
+    if (!gente.length && !charlas.length) {
+      salida.innerHTML = '<p class="pe-error">No encontré filas de la pestaña Exportar. Revisa que la primera columna diga ajustes, nivel, charla o persona.</p>';
+      return;
+    }
+    niveles.sort(function (a, b) { return a.desde - b.desde; });
+    if (!niveles.length) niveles = [{ desde: 1, nombre: "Observador" }, { desde: 4, nombre: "Explorador" }, { desde: 7, nombre: "Navegante" }, { desde: 10, nombre: "Astrónomo del Jueves" }];
+    charlas.sort(function (a, b) { return a.n - b.n; });
+
+    gente.forEach(function (g) { g.puntos = g.sellos.length * ajustes.puntosPorAsistencia + g.extra; });
+    gente.sort(function (a, b) { return b.puntos - a.puntos || b.sellos.length - a.sellos.length; });
+    gente.forEach(function (g, i) { g.puesto = (i > 0 && g.puntos === gente[i - 1].puntos) ? gente[i - 1].puesto : i + 1; });
+
+    Promise.all(gente.map(function (g) { return P.codigoDeCorreo(g.correo); })).then(function (codigos) {
+      var personas = {};
+      gente.forEach(function (g, i) {
+        personas[codigos[i]] = { nombre: g.nombre, sellos: g.sellos, extra: g.extra, puntos: g.puntos, puesto: g.puesto };
+      });
+      var datos = {
+        temporada: document.getElementById("temporada").value.trim(),
+        actualizado: hoy(),
+        ajustes: ajustes,
+        niveles: niveles,
+        charlas: charlas,
+        total: gente.length,
+        personas: personas
+      };
+      var blob = new Blob([JSON.stringify(datos, null, 1)], { type: "application/json" });
+      var url = URL.createObjectURL(blob);
+      var enRifa = gente.filter(function (g) { return g.sellos.length >= ajustes.minimoRifa; }).length;
+      var top = gente.slice(0, 5).map(function (g) { return "<li>" + g.puesto + ". " + P.escapar(g.nombre) + ": " + (g.sellos.length === 1 ? "1 sello" : g.sellos.length + " sellos") + ", " + (g.puntos === 1 ? "1 punto" : g.puntos + " puntos") + "</li>"; }).join("");
+      salida.innerHTML =
+        '<div class="pe-resumen"><p><b>Listo.</b> ' + gente.length + " personas, " + charlas.length + " charlas, " + enRifa + " ya entran a la rifa.</p>" +
+        (top ? "<p>Primeros puestos:</p><ul>" + top + "</ul>" : "") +
+        (avisos.length ? '<p class="pe-error">' + avisos.join("<br>") + "</p>" : "") +
+        '<p style="margin-top:14px"><a class="pe-boton" href="' + url + '" download="temporada.json">Descargar temporada.json</a></p></div>';
+    }).catch(function () {
+      salida.innerHTML = '<p class="pe-error">Este navegador no permite codificar los correos. Usa una versión reciente de Chrome, Firefox, Edge o Safari.</p>';
+    });
+  }
+
+  document.getElementById("generar").addEventListener("click", generar);
+})();
+</script>
+</body>
+</html>

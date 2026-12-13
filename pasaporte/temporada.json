@@ -1,0 +1,9 @@
+{
+ "temporada": "2027-I",
+ "actualizado": "",
+ "ajustes": {"minimoRifa": 6, "puntosPorAsistencia": 1},
+ "niveles": [{"desde": 1, "nombre": "Observador"}, {"desde": 4, "nombre": "Explorador"}, {"desde": 7, "nombre": "Navegante"}, {"desde": 10, "nombre": "Astrónomo del Jueves"}],
+ "charlas": [{"n": 1}, {"n": 2}, {"n": 3}, {"n": 4}, {"n": 5}, {"n": 6}, {"n": 7}, {"n": 8}, {"n": 9}, {"n": 10}, {"n": 11}, {"n": 12}],
+ "total": 0,
+ "personas": {}
+}
