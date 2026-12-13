@@ -39,6 +39,7 @@ function consultar(codigo) {
     niveles: datos.niveles,
     charlas: datos.charlas,
     total: datos.total,
+    semana: datos.semana,
     persona: persona
   };
 }
@@ -57,13 +58,15 @@ function datosTemporada() {
   var cfg = ss.getSheetByName('Configuración').getRange('A1:B30').getValues();
   var ajustes = { minimoRifa: Number(cfg[2][1]) || 6, puntosPorAsistencia: Number(cfg[3][1]) || 1 };
   var temporada = String(cfg[5][1] || '');
+  var enlaceFormulario = String(cfg[6][1] || '').trim();
   var niveles = [];
   for (var i = 9; i <= 13; i++) {
     if (typeof cfg[i][0] === 'number' && cfg[i][1]) niveles.push({ desde: cfg[i][0], nombre: String(cfg[i][1]) });
   }
 
   var charlas = [];
-  ss.getSheetByName('Charlas').getRange('A2:D60').getValues().forEach(function (f) {
+  var horas = [];
+  ss.getSheetByName('Charlas').getRange('A2:G60').getValues().forEach(function (f) {
     if (f[0] === '' || f[0] === null) return;
     charlas.push({
       n: Number(f[0]),
@@ -71,7 +74,22 @@ function datosTemporada() {
       titulo: String(f[2] || ''),
       ponente: String(f[3] || '')
     });
+    horas.push([hhmm(f[5], zona), hhmm(f[6], zona)]);
   });
+
+  // Charla de la semana: la primera con fecha de hoy en adelante.
+  var hoy = Utilities.formatDate(new Date(), zona, 'yyyy-MM-dd');
+  var semana = null;
+  for (var j = 0; j < charlas.length; j++) {
+    if (charlas[j].fecha && charlas[j].fecha >= hoy) {
+      semana = {
+        n: charlas[j].n, fecha: charlas[j].fecha, titulo: charlas[j].titulo, ponente: charlas[j].ponente,
+        horaInicio: horas[j][0], horaFin: horas[j][1],
+        formulario: enlaceFormulario ? enlaceDeCharla(enlaceFormulario, charlas[j].n) : ''
+      };
+      break;
+    }
+  }
 
   var hoja = ss.getSheetByName('Ranking');
   var ultima = hoja.getLastRow();
@@ -98,6 +116,7 @@ function datosTemporada() {
     niveles: niveles,
     charlas: charlas,
     total: total,
+    semana: semana,
     mapa: mapa
   };
   try { cache.put('temporada', JSON.stringify(datos), MINUTOS_CACHE * 60); } catch (e) { /* demasiado grande: sin caché */ }
@@ -113,6 +132,17 @@ function codigoDeCorreo(correo) {
     hex += (b < 16 ? '0' : '') + b.toString(16);
   }
   return hex.slice(0, 20);
+}
+
+/* El enlace prellenado se copia con la charla 1; aquí se cambia por el número de la semana. */
+function enlaceDeCharla(enlace, n) {
+  return enlace.replace(/(entry\.\d+=)1(?=&|#|$)/, '$1' + n);
+}
+
+function hhmm(valor, zona) {
+  if (valor instanceof Date) return Utilities.formatDate(valor, zona, 'HH:mm');
+  var m = String(valor || '').match(/^(\d{1,2}):(\d{2})/);
+  return m ? (m[1].length === 1 ? '0' : '') + m[1] + ':' + m[2] : '';
 }
 
 function primerNombre(nombre) {

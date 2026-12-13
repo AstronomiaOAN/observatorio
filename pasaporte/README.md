@@ -11,6 +11,8 @@ Programa de asistencia de Jueves bajo las estrellas: cada charla presencial suma
 - `pasaporte/temporada.json`: datos publicados para la alternativa sin script.
 - `pasaporte/convertir.html`: herramienta que genera `temporada.json` a partir de la pestaña Exportar de la hoja de seguimiento.
 - `assets/pasaporte.css`, `assets/pasaporte-comun.js`, `assets/pasaporte.js`, `assets/mi-pasaporte.js`: estilos y código, sin dependencias externas.
+- `assets/pasaporte-libro.js`: la libreta del pasaporte (portada y páginas que se pasan).
+- `assets/vendor/qrcode.js`: generador de códigos QR de Kazuhiko Arase (licencia MIT, encabezado en el archivo).
 - `assets/fonts/`: Big Shoulders Display, con su licencia SIL Open Font License.
 - `source/pasaporte-seccion.html`: copia de la sección insertada en `jueves.html`.
 
@@ -21,6 +23,8 @@ La hoja de seguimiento en Google Drive recibe las respuestas del Google Form y c
 1. En la hoja: Extensiones > Apps Script, pegar `Codigo.gs`, guardar.
 2. Implementar > Nueva implementación > Aplicación web. Ejecutar como: Yo. Quién tiene acceso: Cualquier usuario. Autorizar.
 3. Copiar la dirección que termina en `/exec` en `pasaporte/config.js` (`window.PASAPORTE_SCRIPT`).
+
+4. En la hoja, pega en Configuración B7 el enlace prellenado del formulario con la charla 1 (Formulario > ⋮ > Obtener enlace rellenado previamente). El script lo cambia por el número de la charla de la semana, y `jueves.html` muestra ese enlace y su código QR en «Registro de esta semana».
 
 Si se cambia el código del script, hay que publicar una versión nueva (Implementar > Gestionar implementaciones > Editar > Nueva versión) para conservar la misma dirección.
 
