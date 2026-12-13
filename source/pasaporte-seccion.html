@@ -1,0 +1,90 @@
+<section id="pasaporte-estelar" class="pe" aria-labelledby="pe-titulo">
+<div class="pe-portada">
+  <div class="pe-portada-in">
+    <div>
+      <h2 id="pe-titulo">Pasaporte Estelar</h2>
+      <p class="pe-entrada">Doce jueves, doce sellos. Cada charla a la que vienes al auditorio del OAN queda sellada en tu pasaporte, y quienes más sellos junten se llevan libros, postales y visitas guiadas al Observatorio.</p>
+    </div>
+    <p class="pe-credito"><b>Rho Ophiuchi.</b> La región de formación estelar más cercana a la Tierra, a unos 390 años luz, vista por el telescopio espacial James Webb. Imagen: NASA, ESA, CSA, STScI, K. Pontoppidan (STScI), A. Pagan (STScI).</p>
+  </div>
+</div>
+
+<div class="pe-consulta">
+  <form id="pe-form-consulta" action="mi-pasaporte.html" novalidate>
+    <label for="pe-correo">Consulta tu pasaporte</label>
+    <input id="pe-correo" type="email" name="correo" autocomplete="email" placeholder="El correo que usaste al escanear el código" required>
+    <button class="pe-boton" type="submit">Ver mis sellos</button>
+    <p class="pe-consulta-nota" id="pe-aviso-consulta" role="status" aria-live="polite">Tu correo no se envía a ningún lado: se convierte en un código dentro de tu navegador.</p>
+  </form>
+</div>
+
+<div class="pe-papel">
+ <div class="pe-in">
+
+  <div class="pe-uso">
+    <div>
+      <h3>Cómo sellar tu pasaporte</h3>
+      <ol class="pe-pasos">
+        <li><strong>Ven el jueves a las 6:30 p. m.</strong>Al auditorio del Observatorio Astronómico Nacional.</li>
+        <li><strong>Escanea el código QR de la charla.</strong>Lo proyectamos durante la conferencia, junto con la palabra secreta de la noche.</li>
+        <li><strong>Escribe tu nombre, tu correo y la palabra.</strong>Usa siempre el mismo correo: con él se suman tus sellos y consultas tu pasaporte.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="pe-hoja">
+        <svg class="pe-trama" id="pe-trama" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 460"></svg>
+        <div class="pe-hoja-cab"><b>Temporada de charlas</b><span>Observatorio Astronómico Nacional, Bogotá</span></div>
+        <div class="pe-sellos" id="pe-sellos"></div>
+        <div class="pe-mrz" aria-hidden="true">P&lt;COLPASAPORTE&lt;ESTELAR&lt;&lt;OAN&lt;BOGOTA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>JUEVES&lt;BAJO&lt;LAS&lt;ESTRELLAS&lt;&lt;12&lt;CHARLAS&lt;&lt;&lt;&lt;&lt;</div>
+      </div>
+      <p class="pe-ayuda">Pasaporte de ejemplo: toca las casillas para sellar charlas y mira cómo cambia el nivel.</p>
+    </div>
+  </div>
+
+  <div class="pe-niveles">
+    <h3>Niveles</h3>
+    <p>Tu nivel depende de cuántos sellos tengas al final de la temporada.</p>
+    <div class="pe-regla">
+      <div class="pe-cursor" id="pe-cursor"></div>
+      <div class="pe-marcas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="pe-tramos">
+        <div class="pe-tramo" data-desde="1"><strong>Observador</strong><span>1 a 3 sellos</span></div>
+        <div class="pe-tramo" data-desde="4"><strong>Explorador</strong><span>4 a 6 sellos</span></div>
+        <div class="pe-tramo" data-desde="7"><strong>Navegante</strong><span>7 a 9 sellos</span></div>
+        <div class="pe-tramo" data-desde="10"><strong>Astrónomo del Jueves</strong><span>10 a 12 sellos</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pe-dos">
+    <div>
+      <h3>Puntos extra</h3>
+      <p>Para el ranking de la temporada también cuenta:</p>
+      <ul class="pe-filas">
+        <li><span>Traer a alguien que venga por primera vez</span><b>+2</b></li>
+        <li><span>Compartir una foto del evento en redes</span><b>+1</b></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Premios</h3>
+      <ul class="pe-filas pe-premios">
+        <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7c4-1.5 8-1.5 12 1 4-2.5 8-2.5 12-1v18c-4-1.5-8-1.5-12 1-4-2.5-8-2.5-12-1z"/><path d="M16 8v18"/></svg>Libros de astronomía</li>
+        <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="1.5"/><path d="M17 11v10M20 12h6M20 16h6M20 20h4"/><path d="M6 19l3-4 3 3 2-2"/></svg>Postales del Observatorio</li>
+        <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 26h22M8 26V15a8 8 0 0 1 16 0v11"/><path d="M16 7v8l5-3"/></svg>Visitas guiadas al Observatorio</li>
+      </ul>
+      <p style="margin-top:16px">Se entregan en la última charla a los primeros puestos del ranking y en una rifa final. A la rifa entran quienes tengan al menos 6 sellos, y cada sello es un boleto: aunque llegues a mitad de temporada, tienes opción.</p>
+    </div>
+  </div>
+
+  <div class="pe-faq">
+    <h3>Preguntas frecuentes</h3>
+    <details><summary>¿Tengo que inscribirme antes?</summary><p>No. Tu pasaporte se crea la primera vez que escaneas el código en una charla.</p></details>
+    <details><summary>¿Cómo sé cuántos sellos llevo?</summary><p>Escribe tu correo en «Consulta tu pasaporte». Los sellos se actualizan cada semana, unos días después de cada charla.</p></details>
+    <details><summary>¿Y si no tengo señal en el auditorio?</summary><p>Busca al equipo del Observatorio al final de la charla: tendremos una planilla en papel para registrarte.</p></details>
+    <details><summary>¿Cuentan las charlas que veo por YouTube?</summary><p>Los sellos son para la asistencia presencial, pero las transmisiones siguen abiertas para todos.</p></details>
+    <details><summary>¿Qué hacen con mis datos?</summary><p>Usamos tu nombre y tu correo solo para contar tus asistencias y avisarte si ganas. En la página de tu pasaporte solo aparecen tu primer nombre y tus sellos; tu correo nunca se publica. Al registrarte autorizas este tratamiento de datos.</p></details>
+  </div>
+
+ </div>
+</div>
+</section>

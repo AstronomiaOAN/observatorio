@@ -1,0 +1,171 @@
+/* Pasaporte Estelar · Jueves bajo las estrellas
+   Estilos de la sección en jueves.html, de mi-pasaporte.html y de pasaporte/convertir.html.
+   Tipografía: Big Shoulders Display (SIL Open Font License, ver fonts/OFL-big-shoulders-display.txt). */
+
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:600;font-display:swap;
+  src:url(fonts/big-shoulders-display-latin-ext-600-normal.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:600;font-display:swap;
+  src:url(fonts/big-shoulders-display-latin-600-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:800;font-display:swap;
+  src:url(fonts/big-shoulders-display-latin-ext-800-normal.woff2) format("woff2");
+  unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Big Shoulders Display";font-style:normal;font-weight:800;font-display:swap;
+  src:url(fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2");
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+.pe{
+  --pe-papel:#e4eee8; --pe-hoja:#f3f8f4; --pe-tinta:#18233f; --pe-suave:#4d5a72; --pe-linea:#b5c9bf;
+  --pe-rojo:#b8322b; --pe-violeta:#4b3a99; --pe-azul:#1e5aa8; --pe-verde:#2f7a52;
+  --pe-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif;
+  color:var(--pe-tinta); line-height:1.6; font-size:17px;
+}
+.pe *{box-sizing:border-box}
+.pe :focus-visible{outline:3px solid var(--pe-azul);outline-offset:3px}
+.pe p{margin:0 0 14px}
+.pe h2,.pe h3{color:inherit}
+.pe h3{font-family:var(--pe-display);font-weight:800;font-size:2.4rem;line-height:1;margin:0 0 18px;letter-spacing:.005em}
+.pe-in{max-width:1180px;margin:0 auto}
+.pe-papel{background:var(--pe-papel);padding:72px 24px 80px}
+
+/* ---------- Portada con fotografía ---------- */
+.pe-portada{position:relative;min-height:min(84vh,780px);display:flex;align-items:flex-end;color:#fff;
+  background:#0f0d16 url(rho-ophiuchi.jpg) center 42%/cover no-repeat}
+.pe-portada::before{content:"";position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(10,8,20,0) 30%,rgba(10,8,20,.55) 68%,rgba(10,8,20,.88) 100%)}
+.pe-portada-in{position:relative;width:100%;max-width:1180px;margin:0 auto;padding:0 24px 40px;
+  display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.pe-portada h2{font-family:var(--pe-display);font-weight:800;font-size:clamp(4.2rem,14vw,11.5rem);
+  line-height:.82;letter-spacing:-.01em;margin:0 0 22px;color:#fff}
+.pe-entrada{max-width:34em;font-size:1.13rem;margin:0;color:#f1ece6}
+.pe-credito{max-width:17em;font-size:.78rem;line-height:1.45;color:#d9d3cc;text-align:right;margin:0}
+.pe-credito b{font-weight:600;color:#fff}
+
+/* ---------- Consulta por correo ---------- */
+.pe-consulta{background:var(--pe-tinta);color:#fff;padding:28px 24px}
+.pe-consulta form{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 20px;align-items:center}
+.pe-consulta label{font-family:var(--pe-display);font-weight:800;font-size:1.7rem;line-height:1}
+.pe-consulta input,.pe-pagina input[type=email]{width:100%;font:inherit;font-size:1.05rem;padding:13px 16px;border-radius:8px;
+  border:2px solid #9fb8ae;background:#fff;color:var(--pe-tinta)}
+.pe-boton{font:inherit;font-weight:600;font-size:1rem;padding:13px 22px;border-radius:8px;border:2px solid var(--pe-rojo);
+  background:var(--pe-rojo);color:#fff;cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.pe-boton:hover{background:#9b2a24;border-color:#9b2a24}
+.pe-boton-claro{background:transparent;color:var(--pe-tinta);border-color:var(--pe-tinta)}
+.pe-boton-claro:hover{background:var(--pe-tinta);color:#fff;border-color:var(--pe-tinta)}
+.pe-consulta-nota{grid-column:1/-1;margin:0;font-size:.85rem;color:#c5cde0}
+.pe-error{color:#ffd0cb;font-weight:600}
+.pe-pagina .pe-error{color:var(--pe-rojo)}
+
+/* ---------- Pasos y página del pasaporte ---------- */
+.pe-uso{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:56px;align-items:start}
+.pe-pasos{list-style:none;padding:0;margin:0;counter-reset:paso}
+.pe-pasos li{counter-increment:paso;position:relative;padding:0 0 22px 58px;max-width:30em}
+.pe-pasos li::before{content:counter(paso);position:absolute;left:0;top:-6px;font-family:var(--pe-display);
+  font-weight:800;font-size:2.6rem;line-height:1;color:var(--pe-rojo)}
+.pe-pasos strong{display:block;font-weight:600}
+
+.pe-hoja{position:relative;background:var(--pe-hoja);border-radius:6px 18px 18px 6px;padding:26px 26px 18px;
+  box-shadow:inset 14px 0 18px -14px rgba(24,35,63,.35),0 1px 0 #c9d8cf,0 18px 40px -24px rgba(24,35,63,.45);overflow:hidden}
+.pe-trama{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pe-hoja-cab{position:relative;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:16px}
+.pe-hoja-cab span{font-size:.8rem;color:var(--pe-suave)}
+.pe-hoja-cab b{font-family:var(--pe-display);font-weight:600;font-size:1.35rem}
+.pe-sellos{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.pe-casilla{aspect-ratio:1;border:1.5px dashed #9fb8ae;border-radius:10px;background:transparent;
+  display:grid;place-items:center;position:relative;padding:0;font:inherit;color:#7f978d}
+button.pe-casilla{cursor:pointer}
+.pe-casilla .pe-n{font-family:var(--pe-display);font-weight:600;font-size:1.5rem;line-height:1;text-align:center}
+.pe-casilla .pe-fecha{display:block;font-family:inherit;font-size:.68rem;font-weight:400;margin-top:4px}
+.pe-casilla svg{position:absolute;inset:6%;width:88%;height:88%;opacity:0;transform:scale(1.5) rotate(var(--giro,0deg));
+  transition:opacity .12s,transform .18s cubic-bezier(.3,1.6,.6,1)}
+.pe-casilla.sellada .pe-n{opacity:0}
+.pe-casilla.sellada svg{opacity:.88;transform:scale(1) rotate(var(--giro,0deg))}
+.pe-sello-arco{font-family:Arial,sans-serif;font-weight:700}
+.pe-sello-num{font-family:var(--pe-display);font-weight:800}
+.pe-mrz{position:relative;margin:18px -26px -18px;padding:12px 26px;background:#e9f1ec;border-top:1px solid #c9d8cf;
+  font-family:"OCR B","OCR-B","Courier New",monospace;font-size:clamp(.58rem,1.35vw,.86rem);letter-spacing:.12em;
+  color:#2c3a55;white-space:nowrap;overflow:hidden}
+.pe-ayuda{font-size:.85rem;color:var(--pe-suave);margin-top:12px}
+
+/* ---------- Regla de niveles ---------- */
+.pe-niveles{margin-top:80px}
+.pe-regla{position:relative;margin-top:30px;padding-top:34px}
+.pe-tramos{display:grid;grid-template-columns:repeat(4,1fr);border-top:3px solid var(--pe-tinta)}
+.pe-tramo{padding:12px 12px 0 0;border-left:1px solid var(--pe-tinta)}
+.pe-tramo:first-child{border-left:3px solid var(--pe-tinta)}
+.pe-tramo strong{display:block;font-family:var(--pe-display);font-weight:800;font-size:1.55rem;line-height:1.05;padding-left:12px}
+.pe-tramo span{display:block;font-size:.88rem;color:var(--pe-suave);padding-left:12px}
+.pe-tramo.actual strong{color:var(--pe-rojo)}
+.pe-marcas{position:absolute;left:0;right:0;top:20px;height:14px;display:grid;grid-template-columns:repeat(12,1fr)}
+.pe-marcas i{border-right:1px solid var(--pe-tinta)}
+.pe-cursor{position:absolute;top:0;transform:translateX(-50%);font-size:.8rem;font-weight:600;color:var(--pe-rojo);
+  white-space:nowrap;transition:left .35s ease}
+.pe-cursor::after{content:"";display:block;width:0;height:0;margin:2px auto 0;border:6px solid transparent;border-top-color:var(--pe-rojo)}
+
+/* ---------- Extras, premios y preguntas ---------- */
+.pe-dos{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:80px}
+.pe-filas{list-style:none;margin:0;padding:0;border-top:1px solid var(--pe-linea)}
+.pe-filas li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--pe-linea)}
+.pe-filas b{font-family:var(--pe-display);font-weight:800;font-size:1.5rem;line-height:1;color:var(--pe-verde)}
+.pe-premios li{justify-content:flex-start;align-items:center}
+.pe-premios svg{flex:none;width:34px;height:34px;color:var(--pe-violeta)}
+.pe-faq{margin-top:80px;max-width:760px}
+.pe-faq details{background:transparent;border:0;border-bottom:1px solid var(--pe-linea);border-radius:0;box-shadow:none;margin:0;padding:0}
+.pe-faq summary{cursor:pointer;list-style:none;padding:16px 36px 16px 0;font-weight:600;position:relative}
+.pe-faq summary::-webkit-details-marker{display:none}
+.pe-faq summary::after{content:"+";position:absolute;right:4px;top:8px;font-family:var(--pe-display);font-size:1.8rem;color:var(--pe-rojo)}
+.pe-faq details[open] summary::after{content:"−"}
+.pe-faq details p{padding-bottom:16px;max-width:40em;color:var(--pe-suave)}
+
+/* ---------- mi-pasaporte.html ---------- */
+.pe-banda{position:relative;color:#fff;background:#120d0b url(cosmic-cliffs.jpg) center/cover no-repeat;aspect-ratio:1280/443;max-height:460px;width:100%;display:flex;align-items:flex-end}
+.pe-banda::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,20,0) 40%,rgba(10,8,20,.75))}
+.pe-banda-in{position:relative;width:100%;max-width:1180px;margin:0 auto;padding:0 24px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.pe-banda h1{font-family:var(--pe-display);font-weight:800;font-size:clamp(2.8rem,8vw,6.5rem);line-height:.85;margin:0;color:#fff}
+.pe-banda .pe-credito{max-width:20em}
+.pe-pagina .pe-papel{padding-top:48px}
+.pe-buscar{max-width:620px}
+.pe-buscar form{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 10px}
+.pe-buscar input{flex:1 1 260px}
+.pe-libro{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:28px;align-items:start}
+.pe-datos{position:relative;background:var(--pe-hoja);border-radius:18px 6px 6px 18px;padding:26px;overflow:hidden;
+  box-shadow:inset -14px 0 18px -14px rgba(24,35,63,.35),0 1px 0 #c9d8cf,0 18px 40px -24px rgba(24,35,63,.45)}
+.pe-datos-cab{position:relative;display:flex;gap:18px;align-items:center;margin-bottom:18px}
+.pe-emblema{flex:none;width:86px;height:104px;border-radius:6px;border:1.5px solid #9fb8ae;background:#e9f1ec;display:grid;place-items:center}
+.pe-emblema svg{width:62px;height:62px}
+.pe-nombre{font-family:var(--pe-display);font-weight:800;font-size:clamp(2.2rem,5vw,3.4rem);line-height:.95;margin:0}
+.pe-campos{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;margin:0}
+.pe-campos div{border-top:1px solid #c9d8cf;padding-top:8px}
+.pe-campos dt{font-size:.78rem;color:var(--pe-suave)}
+.pe-campos dd{margin:2px 0 0;font-family:var(--pe-display);font-weight:800;font-size:1.9rem;line-height:1.05}
+.pe-campos dd small{font-family:Arial,sans-serif;font-weight:400;font-size:.85rem;color:var(--pe-suave)}
+.pe-campos .pe-ancho{grid-column:1/-1}
+.pe-campos dd.pe-texto{font-family:inherit;font-weight:600;font-size:1.02rem;line-height:1.45}
+.pe-proximo{margin-top:40px;max-width:720px}
+.pe-asistidas{list-style:none;padding:0;margin:0;border-top:1px solid var(--pe-linea)}
+.pe-asistidas li{display:grid;grid-template-columns:70px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--pe-linea)}
+.pe-asistidas b{font-family:var(--pe-display);font-weight:800;font-size:1.4rem;color:var(--pe-rojo)}
+.pe-acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.pe-actualizado{font-size:.85rem;color:var(--pe-suave);margin-top:22px}
+
+/* ---------- pasaporte/convertir.html ---------- */
+.pe-herramienta{max-width:820px}
+.pe-herramienta textarea{width:100%;min-height:160px;font:13px/1.4 "Courier New",monospace;padding:12px;border-radius:8px;border:2px solid #9fb8ae;background:#fff}
+.pe-herramienta .pe-fila{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.pe-herramienta input[type=text]{font:inherit;padding:10px 12px;border-radius:8px;border:2px solid #9fb8ae;width:160px}
+.pe-resumen{background:var(--pe-hoja);border-radius:10px;padding:16px 20px;margin:16px 0}
+.pe-resumen ul{margin:8px 0 0;padding-left:20px}
+
+@media (max-width:860px){
+  .pe-uso,.pe-dos,.pe-libro{grid-template-columns:1fr;gap:40px}
+  .pe-portada-in{grid-template-columns:1fr}
+  .pe-credito{text-align:left}
+  .pe-banda-in{flex-direction:column;align-items:flex-start}
+  .pe-banda{aspect-ratio:auto;min-height:240px}
+  .pe-consulta form{grid-template-columns:1fr}
+  .pe-tramos{grid-template-columns:repeat(2,1fr);row-gap:18px}
+  .pe-marcas,.pe-cursor{display:none}
+}
+@media (max-width:480px){.pe-sellos{grid-template-columns:repeat(3,1fr)}.pe-campos{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.pe-casilla svg,.pe-cursor{transition:none}}
