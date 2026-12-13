@@ -101,7 +101,8 @@ function datosTemporada() {
     if (!correo) return;
     total++;
     mapa[codigoDeCorreo(correo)] = {
-      nombre: primerNombre(f[1]),
+      nombre: nombreCompleto(f[1]),
+      corto: primerNombre(f[1]),
       sellos: String(f[8] || '').split(/\s+/).map(Number).filter(function (x) { return x > 0; }),
       extra: Number(f[4]) || 0,
       puntos: Number(f[5]) || 0,
@@ -143,6 +144,18 @@ function hhmm(valor, zona) {
   if (valor instanceof Date) return Utilities.formatDate(valor, zona, 'HH:mm');
   var m = String(valor || '').match(/^(\d{1,2}):(\d{2})/);
   return m ? (m[1].length === 1 ? '0' : '') + m[1] + ':' + m[2] : '';
+}
+
+/* Nombre tal como se escribió en el formulario, con mayúscula inicial en cada palabra. */
+function nombreCompleto(nombre) {
+  var menores = { de: 1, del: 1, la: 1, las: 1, los: 1, y: 1 };
+  var partes = String(nombre || '').trim().split(/\s+/).filter(String);
+  if (!partes.length) return 'Viajero';
+  return partes.map(function (p, i) {
+    var minus = p.toLowerCase();
+    if (i > 0 && menores[minus]) return minus;
+    return minus.charAt(0).toUpperCase() + minus.slice(1);
+  }).join(' ');
 }
 
 function primerNombre(nombre) {

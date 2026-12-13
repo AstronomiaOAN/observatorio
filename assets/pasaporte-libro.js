@@ -19,7 +19,7 @@
       return { n: n, fecha: d.toISOString().slice(0, 10), titulo: titulos[n - 1] || "", ponente: "" };
     }),
     total: 87,
-    personas: { demo: { nombre: "Valentina", sellos: [1, 2, 4, 6, 7, 9, 10], extra: 3, puntos: 10, puesto: 4 } }
+    personas: { demo: { nombre: "Valentina Rojas Méndez", corto: "Valentina", sellos: [1, 2, 4, 6, 7, 9, 10], extra: 3, puntos: 10, puesto: 4 } }
   };
 
   /* ---------- Utilidades ---------- */
@@ -88,7 +88,7 @@
         '<div class="pl-bio">' +
           '<div class="pl-foto">' + (foto ? '<img src="' + foto + '" alt="Foto del titular">' : "<span>" + esc(String(persona.nombre || "?").charAt(0)) + "</span>") + "</div>" +
           '<dl class="pl-campos">' +
-            "<div><dt>Titular</dt><dd class=\"pl-nombre\">" + esc(persona.nombre) + "</dd></div>" +
+            "<div><dt>Titular</dt><dd class=\"pl-nombre" + (String(persona.nombre || "").length > 16 ? " pl-nombre-largo" : "") + "\">" + esc(persona.nombre) + "</dd></div>" +
             "<div><dt>Nivel</dt><dd>" + esc(nv.actual ? nv.actual.nombre : "Sin nivel") + "</dd></div>" +
           "</dl>" +
         "</div>" +
