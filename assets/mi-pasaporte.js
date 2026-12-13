@@ -1,5 +1,6 @@
 /* mi-pasaporte.html: muestra los sellos de una persona a partir del código de su correo.
-   Datos: pasaporte/temporada.json, generado con pasaporte/convertir.html. */
+   Datos: el script de Google de la hoja de seguimiento (pasaporte/config.js) o, si no está
+   configurado, pasaporte/temporada.json generado con pasaporte/convertir.html. */
 (function () {
   "use strict";
   var P = window.Pasaporte;
@@ -49,6 +50,25 @@
     if (h === "demo") return "demo";
     var m = h.match(/(?:^|&)p=([0-9a-f]{20})(?:&|$)/);
     return m ? m[1] : null;
+  }
+
+  /* Con el script de Google configurado, se pide solo el pasaporte del código consultado. */
+  function consultarScript(codigo) {
+    var url = window.PASAPORTE_SCRIPT + (window.PASAPORTE_SCRIPT.indexOf("?") === -1 ? "?" : "&") + "p=" + encodeURIComponent(codigo);
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error("http");
+      return r.json();
+    }).then(function (d) {
+      if (!d || d.ok === false) throw new Error("script");
+      return { datos: d, persona: d.persona || null };
+    });
+  }
+
+  function buscar(codigo) {
+    if (window.PASAPORTE_SCRIPT) return consultarScript(codigo);
+    return cargar().then(function (d) {
+      return { datos: d, persona: (d.personas && d.personas[codigo]) || null };
+    });
   }
 
   function cargar() {
@@ -161,7 +181,7 @@
         (asistidas ? "<h3>Charlas a las que fuiste</h3><ul class=\"pe-asistidas\">" + asistidas + "</ul>" : "") +
         (proxima ? '<p style="margin-top:24px"><strong>Próxima charla:</strong> ' + esc(fechaLarga(proxima.fecha)) + " a las 6:30 p. m." + (proxima.titulo ? ": " + esc(proxima.titulo) : ".") + "</p>" : "") +
         '<div class="pe-acciones"><a class="pe-boton pe-boton-claro" href="#">Consultar otro correo</a><a class="pe-boton pe-boton-claro" href="jueves.html#pasaporte-estelar">Cómo funciona el pasaporte</a></div>' +
-        (d.actualizado ? '<p class="pe-actualizado">Sellos actualizados el ' + esc(fechaLarga(d.actualizado)) + ". Si fuiste a una charla después de esa fecha, tu sello aparecerá en la próxima actualización.</p>" : "") +
+        (d.actualizado ? '<p class="pe-actualizado">Datos al ' + esc(fechaLarga(d.actualizado)) + ". Si fuiste a una charla hace poco y tu sello no aparece, vuelve a consultar más tarde.</p>" : "") +
       "</div>";
 
     P.dibujarTrama(document.getElementById("pe-trama"));
@@ -177,9 +197,8 @@
     if (!codigo) { formulario(); return; }
     if (codigo === "demo") { pasaporte(DEMO, DEMO.personas.demo, true); window.scrollTo(0, 0); return; }
     raiz.innerHTML = '<p role="status">Buscando tu pasaporte…</p>';
-    cargar().then(function (d) {
-      var persona = d.personas && d.personas[codigo];
-      if (persona) pasaporte(d, persona, false); else noEncontrado(d);
+    buscar(codigo).then(function (res) {
+      if (res.persona) pasaporte(res.datos, res.persona, false); else noEncontrado(res.datos);
     }).catch(function () {
       formulario("No pudimos cargar los datos del pasaporte. Revisa tu conexión e inténtalo de nuevo.", true);
     });

@@ -6,13 +6,25 @@ Programa de asistencia de Jueves bajo las estrellas: cada charla presencial suma
 
 - `jueves.html`, sección `#pasaporte-estelar`: presentación del programa y campo para consultar el pasaporte con el correo.
 - `mi-pasaporte.html`: página personal con sellos, nivel, puntos, puesto en el ranking y estado de la rifa. `mi-pasaporte.html#demo` muestra un pasaporte de ejemplo.
-- `pasaporte/temporada.json`: datos publicados. Se reemplaza cada semana.
+- `pasaporte/config.js`: dirección del script de Google. Vacía: se usa `temporada.json`.
+- `pasaporte/apps-script/Codigo.gs`: script de la hoja de Google que responde a las consultas.
+- `pasaporte/temporada.json`: datos publicados para la alternativa sin script.
 - `pasaporte/convertir.html`: herramienta que genera `temporada.json` a partir de la pestaña Exportar de la hoja de seguimiento.
 - `assets/pasaporte.css`, `assets/pasaporte-comun.js`, `assets/pasaporte.js`, `assets/mi-pasaporte.js`: estilos y código, sin dependencias externas.
 - `assets/fonts/`: Big Shoulders Display, con su licencia SIL Open Font License.
 - `source/pasaporte-seccion.html`: copia de la sección insertada en `jueves.html`.
 
-## Actualizar los datos cada semana
+## Datos en vivo desde Google Sheets (recomendado)
+
+La hoja de seguimiento en Google Drive recibe las respuestas del Google Form y calcula el Ranking. El script `pasaporte/apps-script/Codigo.gs`, instalado en esa hoja como aplicación web, responde a cada consulta de `mi-pasaporte.html` con los datos de una sola persona.
+
+1. En la hoja: Extensiones > Apps Script, pegar `Codigo.gs`, guardar.
+2. Implementar > Nueva implementación > Aplicación web. Ejecutar como: Yo. Quién tiene acceso: Cualquier usuario. Autorizar.
+3. Copiar la dirección que termina en `/exec` en `pasaporte/config.js` (`window.PASAPORTE_SCRIPT`).
+
+Si se cambia el código del script, hay que publicar una versión nueva (Implementar > Gestionar implementaciones > Editar > Nueva versión) para conservar la misma dirección.
+
+## Alternativa sin script: archivo semanal
 
 1. En la hoja de seguimiento, abre la pestaña Exportar y descárgala como CSV.
 2. Abre `pasaporte/convertir.html` (en el sitio publicado o en local), carga el CSV, revisa la temporada y pulsa «Generar archivo».
