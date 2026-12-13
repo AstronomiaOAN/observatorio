@@ -169,3 +169,103 @@ button.pe-casilla{cursor:pointer}
 }
 @media (max-width:480px){.pe-sellos{grid-template-columns:repeat(3,1fr)}.pe-campos{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.pe-casilla svg,.pe-cursor{transition:none}}
+
+/* ---------- Libreta del pasaporte (assets/pasaporte-libro.js) ---------- */
+.pl-escena{--pl-tapa:#172a45;--pl-oro:#caa65a;--pl-papel:#eef5f0;perspective:2400px;overflow:hidden;padding:18px 0 22px}
+.pl-libro{position:relative;margin:0 auto;transition:transform .8s cubic-bezier(.2,.7,.2,1);outline-offset:6px;touch-action:pan-y;user-select:none}
+.pl-escena.doble .pl-libro{width:100%;max-width:860px;aspect-ratio:1.408}
+.pl-escena.sencillo .pl-libro{width:min(100%,400px);aspect-ratio:.704}
+.pl-escena.doble .pl-libro.cerrado{transform:translateX(-25%)}
+.pl-hoja,.pl-base{position:absolute;top:0;height:100%}
+.pl-escena.doble .pl-hoja,.pl-escena.doble .pl-base{left:50%;width:50%}
+.pl-escena.sencillo .pl-hoja,.pl-escena.sencillo .pl-base{left:0;width:100%}
+.pl-hoja{transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.25,.75,.25,1);cursor:pointer}
+.pl-hoja.volteada{transform:rotateY(-180deg)}
+.pl-cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;container-type:size}
+.pl-base{container-type:size}
+.pl-reverso{transform:rotateY(180deg)}
+.pl-escena.sencillo .pl-reverso{visibility:hidden}
+.pl-cara-der,.pl-base{border-radius:3px 14px 14px 3px}
+.pl-cara-izq{border-radius:14px 3px 3px 14px}
+
+/* Portada */
+.pl-tapa{border-radius:4px 16px 16px 4px;background:
+  radial-gradient(120% 80% at 30% 20%,rgba(255,255,255,.08),transparent 60%),
+  repeating-linear-gradient(115deg,rgba(255,255,255,.018) 0 2px,transparent 2px 5px),var(--pl-tapa);
+  box-shadow:inset 10px 0 14px -8px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06),0 22px 40px -18px rgba(10,15,30,.7)}
+.pl-portada{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;
+  padding:9cqh 8cqw 7cqh;color:var(--pl-oro);font-family:Arial,sans-serif}
+.pl-portada-arriba{font-size:3.6cqw;letter-spacing:.18em;text-transform:uppercase;line-height:1.5}
+.pl-portada-emblema svg{width:30cqw;height:30cqw;filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
+.pl-portada-titulo{font-family:var(--pe-display);font-weight:800;font-size:15cqw;line-height:.86;letter-spacing:.06em;text-transform:uppercase;
+  text-shadow:0 1px 0 rgba(0,0,0,.45),0 -1px 0 rgba(255,235,180,.25)}
+.pl-portada-sub{font-size:3.8cqw;letter-spacing:.08em}
+.pl-portada-chip svg{width:13cqw;height:auto}
+.pl-portada-pie{font-size:3.2cqw;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.pl-abrir{position:absolute;right:5cqw;bottom:3cqh;font-size:3cqw;color:rgba(202,166,90,.75);font-style:italic}
+
+/* Páginas interiores */
+.pl-interior{position:absolute;inset:0;background:var(--pl-papel);color:var(--pe-tinta);padding:6cqh 7cqw 5cqh;font-family:Arial,sans-serif;font-size:4cqw;line-height:1.45}
+.pl-cara-der .pl-interior,.pl-base .pl-interior{box-shadow:inset 18px 0 22px -18px rgba(24,35,63,.45)}
+.pl-cara-izq .pl-interior{box-shadow:inset -18px 0 22px -18px rgba(24,35,63,.45)}
+.pl-trama{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pl-interior>*{position:relative}
+.pl-interior>.pl-trama{position:absolute;inset:0}
+.pl-cab{display:flex;justify-content:space-between;gap:4cqw;border-bottom:1px solid #b9cdc2;padding-bottom:2cqh;margin-bottom:4cqh;
+  font-family:var(--pe-display);font-weight:600;font-size:5.4cqw;line-height:1}
+.pl-cab span:last-child{color:var(--pe-suave)}
+.pl-num{position:absolute!important;bottom:2.4cqh;left:0;right:0;text-align:center;font-size:3cqw;color:var(--pe-suave)}
+.pl-bio{display:flex;gap:5cqw;align-items:flex-start;margin-bottom:4cqh}
+.pl-foto{flex:none;width:30cqw;aspect-ratio:.78;border-radius:4px;border:1px solid #9fb8ae;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 38%,#cfe0d6,#e4eee8 70%)}
+.pl-foto span{font-family:var(--pe-display);font-weight:800;font-size:20cqw;color:var(--pe-rojo);line-height:1}
+.pl-campos{display:grid;gap:2.4cqh 5cqw;margin:0}
+.pl-campos dt{font-size:3cqw;color:var(--pe-suave)}
+.pl-campos dd{margin:.4cqh 0 0;font-family:var(--pe-display);font-weight:800;font-size:7.2cqw;line-height:1.02}
+.pl-campos dd small{font-family:Arial,sans-serif;font-weight:400;font-size:3.2cqw;color:var(--pe-suave)}
+.pl-campos .pl-texto{font-family:Arial,sans-serif;font-weight:600;font-size:4cqw}
+.pl-nombre{font-size:9cqw!important;overflow-wrap:anywhere}
+.pl-cifras{grid-template-columns:1fr 1fr;border-top:1px solid #b9cdc2;padding-top:3cqh}
+.pl-mrz{position:absolute!important;left:0;right:0;bottom:7cqh;margin:0;padding:2cqh 7cqw;font-size:3.05cqw;letter-spacing:.08em;background:rgba(233,241,236,.92)}
+.pl-sellos{grid-template-columns:repeat(3,1fr);gap:3cqw}
+.pl-sellos .pe-casilla{border-radius:2cqw}
+.pl-sellos .pe-casilla .pe-n{font-size:6cqw}
+.pl-sellos .pe-casilla .pe-fecha{font-size:2.7cqw;margin-top:.6cqh}
+.pl-lista{list-style:none;margin:0;padding:0}
+.pl-lista li{display:grid;grid-template-columns:10cqw 1fr;gap:3cqw;padding:1.6cqh 0;border-bottom:1px solid #c9d8cf}
+.pl-lista b{font-family:var(--pe-display);font-weight:800;font-size:6.5cqw;line-height:1;color:var(--pe-rojo)}
+.pl-lista small{display:block;font-size:3.1cqw;color:var(--pe-suave)}
+.pl-vacio{color:var(--pe-suave)}
+.pl-destacado{font-family:var(--pe-display);font-weight:800;font-size:7.4cqw;line-height:1.05;margin:0 0 3cqh!important}
+.pl-escalera{list-style:none;margin:4cqh 0;padding:0;border-left:2px solid #9fb8ae}
+.pl-escalera li{padding:1.2cqh 0 1.2cqh 4cqw;color:var(--pe-suave);position:relative}
+.pl-escalera li span{display:inline-block;width:9cqw;font-weight:700}
+.pl-escalera li.ok{color:var(--pe-tinta)}
+.pl-escalera li.actual{font-weight:700;color:var(--pe-rojo)}
+.pl-escalera li.actual::before{content:"";position:absolute;left:-1.6cqw;top:50%;width:2.6cqw;height:2.6cqw;margin-top:-1.3cqw;border-radius:50%;background:var(--pe-rojo)}
+.pl-proxima{border-top:1px solid #b9cdc2;padding-top:2.4cqh}
+
+.pl-controles{display:flex;justify-content:center;align-items:center;gap:16px;flex-wrap:wrap;margin-top:6px}
+.pl-controles .pe-boton:disabled{opacity:.35;cursor:default}
+.pl-estado{font-size:.88rem;color:var(--pe-suave);min-width:9em;text-align:center}
+@media (prefers-reduced-motion:reduce){.pl-hoja,.pl-libro{transition:none}}
+
+/* ---------- Registro de esta semana (jueves.html) ---------- */
+.pe-semana{background:var(--pe-hoja);padding:56px 24px}
+.pe-semana[hidden]{display:none}
+.pe-semana-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
+.pe-semana h3{margin-bottom:10px}
+.pe-semana-charla{color:var(--pe-tinta)!important;font-family:var(--pe-display);font-weight:800;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.02;margin:6px 0 10px}
+.pe-semana-meta{white-space:pre-line;color:var(--pe-suave);margin-bottom:18px!important}
+.pe-semana-acciones{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.pe-qr{background:#fff;padding:14px;border-radius:12px;box-shadow:0 1px 0 #c9d8cf,0 14px 30px -20px rgba(24,35,63,.5);width:min(260px,70vw)}
+.pe-qr svg{display:block;width:100%;height:auto}
+.pe-qr p{margin:8px 0 0!important;text-align:center;font-size:.82rem;color:var(--pe-suave)}
+.pe-proyeccion{position:fixed;inset:0;z-index:1000;background:#0b1430;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:3vh;text-align:center}
+.pe-proyeccion[hidden]{display:none}
+.pe-proyeccion .pe-qr{width:min(62vh,80vw);padding:2.4vh}
+.pe-proyeccion h2{font-family:var(--pe-display);font-weight:800;font-size:clamp(2rem,6vh,4.4rem);line-height:1;margin:0;color:#fff}
+.pe-proyeccion p{margin:0;font-size:clamp(1rem,2.6vh,1.6rem);color:#d5dcf0}
+.pe-proyeccion button{position:absolute;top:2vh;right:2vw}
+@media (max-width:860px){.pe-semana-in{grid-template-columns:1fr}.pe-qr{justify-self:start}}
+.pl-interior p{color:inherit}

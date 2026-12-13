@@ -1,51 +1,96 @@
-/* Pasaporte Estelar en jueves.html: pasaporte de ejemplo, regla de niveles y consulta por correo. */
+/* Pasaporte Estelar en jueves.html: registro de la semana con QR, pasaporte de ejemplo,
+   regla de niveles y consulta por correo. */
 (function () {
   "use strict";
   var P = window.Pasaporte;
   if (!P) return;
 
-  P.dibujarTrama(document.getElementById("pe-trama"));
+  /* ---------- Pasaporte de ejemplo ---------- */
+  var demo = document.getElementById("pe-libro-demo");
+  if (demo && P.libro) P.libro(demo, P.DEMO, P.DEMO.personas.demo, { ejemplo: true });
 
-  /* Pasaporte de ejemplo: se sella al tocar cada casilla. */
-  var cont = document.getElementById("pe-sellos");
+  /* Regla de niveles: marca dónde está el pasaporte de ejemplo. */
   var cursor = document.getElementById("pe-cursor");
   var tramos = document.querySelectorAll(".pe-tramo");
+  var k = P.DEMO ? P.DEMO.personas.demo.sellos.length : 0;
+  if (cursor) {
+    cursor.style.left = ((k - 0.5) / 12 * 100) + "%";
+    cursor.textContent = "Ejemplo: " + k + " sellos";
+  }
+  tramos.forEach(function (t, i) {
+    var desde = +t.dataset.desde;
+    var hasta = tramos[i + 1] ? +tramos[i + 1].dataset.desde - 1 : 12;
+    t.classList.toggle("actual", k >= desde && k <= hasta);
+  });
 
-  function actualizar() {
-    var k = cont.querySelectorAll(".sellada").length;
-    if (cursor) {
-      cursor.style.left = (k ? ((k - 0.5) / 12 * 100) : 0) + "%";
-      cursor.style.opacity = k ? 1 : 0;
-      cursor.textContent = "Ejemplo: " + k + (k === 1 ? " sello" : " sellos");
+  /* ---------- Registro de esta semana ---------- */
+  function qrSVG(texto) {
+    if (typeof window.qrcode !== "function") return "";
+    var qr = window.qrcode(0, "M");
+    qr.addData(texto);
+    qr.make();
+    var n = qr.getModuleCount(), m = 2, d = "";
+    for (var f = 0; f < n; f++) {
+      for (var c = 0; c < n; c++) if (qr.isDark(f, c)) d += "M" + (c + m) + " " + (f + m) + "h1v1h-1z";
     }
-    tramos.forEach(function (t, i) {
-      var desde = +t.dataset.desde;
-      var hasta = tramos[i + 1] ? +tramos[i + 1].dataset.desde - 1 : 12;
-      t.classList.toggle("actual", k >= desde && k <= hasta);
+    var lado = n + m * 2;
+    return '<svg viewBox="0 0 ' + lado + " " + lado + '" role="img" aria-label="Código QR del formulario de registro" shape-rendering="crispEdges">' +
+      '<rect width="' + lado + '" height="' + lado + '" fill="#fff"/><path d="' + d + '" fill="#18233f"/></svg>';
+  }
+
+  function fechaLarga(iso) {
+    var p = iso.split("-");
+    return new Date(+p[0], +p[1] - 1, +p[2]).toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long" });
+  }
+
+  function hora(h) {
+    if (!h) return "";
+    var p = h.split(":"), hh = +p[0], mm = p[1] || "00";
+    return (hh % 12 || 12) + ":" + mm + (hh < 12 ? " a. m." : " p. m.");
+  }
+
+  function mostrarSemana(s) {
+    var bloque = document.getElementById("pe-semana");
+    if (!bloque || !s || !s.formulario) return;
+    var titulo = "Charla " + s.n + (s.titulo ? ": " + s.titulo : "");
+    document.getElementById("pe-semana-charla").textContent = titulo;
+    var meta = [];
+    if (s.fecha) meta.push(fechaLarga(s.fecha) + (s.horaInicio ? ", " + hora(s.horaInicio) + (s.horaFin ? " a " + hora(s.horaFin) : "") : ""));
+    if (s.ponente) meta.push(s.ponente);
+    document.getElementById("pe-semana-meta").textContent = meta.join("\n");
+    var enlace = document.getElementById("pe-semana-form");
+    enlace.href = s.formulario;
+    var svg = qrSVG(s.formulario);
+    document.getElementById("pe-semana-qr").innerHTML = svg + '<p>Charla ' + s.n + "</p>";
+    document.getElementById("pe-proy-titulo").textContent = titulo;
+    document.getElementById("pe-proy-qr").innerHTML = svg;
+    bloque.hidden = false;
+
+    var proy = document.getElementById("pe-proyeccion");
+    var abrir = document.getElementById("pe-semana-proyectar");
+    var cerrar = document.getElementById("pe-proy-cerrar");
+    function salir() {
+      proy.hidden = true;
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+      abrir.focus();
+    }
+    abrir.addEventListener("click", function () {
+      proy.hidden = false;
+      if (proy.requestFullscreen) proy.requestFullscreen().catch(function () {});
+      cerrar.focus();
     });
+    cerrar.addEventListener("click", salir);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !proy.hidden) salir(); });
+    document.addEventListener("fullscreenchange", function () { if (!document.fullscreenElement && !proy.hidden) { proy.hidden = true; abrir.focus(); } });
   }
 
-  if (cont) {
-    for (var i = 1; i <= 12; i++) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "pe-casilla";
-      b.style.setProperty("--giro", P.giro(i) + "deg");
-      b.setAttribute("aria-label", "Charla " + i);
-      b.setAttribute("aria-pressed", "false");
-      b.innerHTML = '<span class="pe-n">' + i + "</span>" + P.selloSVG(i, P.tinta(i));
-      if (i <= 5) { b.classList.add("sellada"); b.setAttribute("aria-pressed", "true"); }
-      b.addEventListener("click", function () {
-        var on = this.classList.toggle("sellada");
-        this.setAttribute("aria-pressed", on ? "true" : "false");
-        actualizar();
-      });
-      cont.appendChild(b);
-    }
-    actualizar();
+  if (window.PASAPORTE_SCRIPT && document.getElementById("pe-semana")) {
+    fetch(window.PASAPORTE_SCRIPT).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) { if (d && d.semana) mostrarSemana(d.semana); })
+      .catch(function () { /* sin bloque semanal si el script no responde */ });
   }
 
-  /* Consulta: el correo se convierte en un código dentro del navegador y solo ese código va en el enlace. */
+  /* ---------- Consulta: el correo se convierte en un código dentro del navegador ---------- */
   var form = document.getElementById("pe-form-consulta");
   if (form) {
     var campo = form.querySelector("input[type=email]");

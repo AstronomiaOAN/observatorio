@@ -9,6 +9,28 @@
   </div>
 </div>
 
+<div class="pe-semana" id="pe-semana" hidden>
+  <div class="pe-semana-in">
+    <div>
+      <h3>Registro de esta semana</h3>
+      <p class="pe-semana-charla" id="pe-semana-charla"></p>
+      <p class="pe-semana-meta" id="pe-semana-meta"></p>
+      <p>Durante la charla diremos la palabra secreta de la noche. Escanea el código o abre el formulario y escríbela junto con tu nombre y tu correo. El registro cuenta el día de la charla, durante el horario del evento.</p>
+      <div class="pe-semana-acciones">
+        <a class="pe-boton" id="pe-semana-form" href="#" target="_blank" rel="noopener">Abrir el formulario</a>
+        <button type="button" class="pe-boton pe-boton-claro" id="pe-semana-proyectar">Proyectar el código</button>
+      </div>
+    </div>
+    <div class="pe-qr" id="pe-semana-qr"></div>
+  </div>
+</div>
+<div class="pe-proyeccion" id="pe-proyeccion" role="dialog" aria-modal="true" aria-labelledby="pe-proy-titulo" hidden>
+  <button type="button" class="pe-boton pe-boton-claro" id="pe-proy-cerrar" style="color:#fff;border-color:#fff">Cerrar</button>
+  <h2 id="pe-proy-titulo"></h2>
+  <div class="pe-qr" id="pe-proy-qr"></div>
+  <p>Escanea el código y escribe tu nombre, tu correo y la palabra secreta.</p>
+</div>
+
 <div class="pe-consulta">
   <form id="pe-form-consulta" action="mi-pasaporte.html" novalidate>
     <label for="pe-correo">Consulta tu pasaporte</label>
@@ -31,13 +53,8 @@
       </ol>
     </div>
     <div>
-      <div class="pe-hoja">
-        <svg class="pe-trama" id="pe-trama" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 460"></svg>
-        <div class="pe-hoja-cab"><b>Temporada de charlas</b><span>Observatorio Astronómico Nacional, Bogotá</span></div>
-        <div class="pe-sellos" id="pe-sellos"></div>
-        <div class="pe-mrz" aria-hidden="true">P&lt;COLPASAPORTE&lt;ESTELAR&lt;&lt;OAN&lt;BOGOTA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>JUEVES&lt;BAJO&lt;LAS&lt;ESTRELLAS&lt;&lt;12&lt;CHARLAS&lt;&lt;&lt;&lt;&lt;</div>
-      </div>
-      <p class="pe-ayuda">Pasaporte de ejemplo: toca las casillas para sellar charlas y mira cómo cambia el nivel.</p>
+      <div id="pe-libro-demo"></div>
+      <p class="pe-ayuda">Pasaporte de ejemplo: toca la portada para abrirlo y pasa las páginas.</p>
     </div>
   </div>
 
