@@ -298,3 +298,17 @@ button.pe-casilla{cursor:pointer}
 
 /* Fondo integrado de las páginas interiores: órbitas, una constelación y la esfera armilar */
 .pl-interior>.pl-fondo{position:absolute;inset:0;width:100%;height:100%;color:#18233f;opacity:.11;pointer-events:none}
+
+/* Mapa celeste antiguo: sepia sobre pergamino en las páginas, dorado en la portada */
+.pl-escena,html.pe-imprimiendo .pl-impresion{--pl-papel:#f4ecda}
+.pl-interior>.pl-mapa{position:absolute;width:175cqw;max-width:none;height:auto;opacity:.34;pointer-events:none;user-select:none}
+.pl-mapa-portada{position:absolute;left:50%;top:44%;width:150cqw;max-width:none;transform:translate(-50%,-50%);opacity:.22;pointer-events:none}
+.pl-tapa .pl-portada{z-index:1}
+.pl-interior{background:radial-gradient(130% 90% at 50% 40%,#f7f1e3 0%,var(--pl-papel) 60%,#eadfc4 100%)}
+.pl-cab{border-bottom-color:#d3c29d}
+.pl-cifras,.pl-proxima{border-top-color:#d3c29d}
+.pl-lista,.pl-lista li{border-color:#e0d2b2}
+.pl-escalera{border-left-color:#c7b28a}
+.pl-foto{border-color:#c7b28a;background:radial-gradient(circle at 50% 38%,#efe4cb,#e4d6b6 70%)}
+.pl-mrz{background:rgba(244,236,218,.94)}
+.pl-sellos .pe-casilla{border-color:#c2ad84;color:#8a7552;background:rgba(244,236,218,.55)}

@@ -45,31 +45,12 @@
     '</g><circle cx="100" cy="100" r="11" fill="currentColor"/><circle cx="100" cy="8" r="4" fill="currentColor"/>' +
     '</svg>';
 
-  /* Fondo de las páginas interiores: una sola composición suave. */
-  var FONDO = '<svg class="pl-fondo" viewBox="0 0 100 142" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
-    '<g fill="none" stroke="currentColor" stroke-width=".25">' +
-      '<circle cx="74" cy="104" r="46"/><circle cx="74" cy="104" r="62" stroke-dasharray="1 1.6"/><circle cx="74" cy="104" r="80"/>' +
-    "</g>" +
-    '<g stroke="currentColor" stroke-width=".3" fill="none" opacity=".9"><path d="M14 30L22 38L19 50L25 51L31 50M19 50L17 62M31 50L33 61M22 38L30 34"/></g>' +
-    '<g fill="currentColor"><circle cx="14" cy="30" r=".9"/><circle cx="22" cy="38" r="1.1"/><circle cx="30" cy="34" r=".8"/><circle cx="19" cy="50" r=".8"/><circle cx="25" cy="51" r=".8"/><circle cx="31" cy="50" r=".8"/><circle cx="17" cy="62" r="1"/><circle cx="33" cy="61" r=".9"/></g>' +
-    '<svg x="46" y="68" width="56" height="67" viewBox="0 0 200 240">' + ARMILAR.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "") + "</svg>" +
-  "</svg>";
-
-  /* Cielo de la portada: puntos y estrellas doradas, siempre en el mismo lugar. */
-  var CIELO = (function () {
-    var semilla = 7, puntos = "", estrellas = "";
-    function azar() { semilla = (semilla * 16807) % 2147483647; return semilla / 2147483647; }
-    for (var i = 0; i < 36; i++) {
-      var x = (azar() * 100).toFixed(1), y = (azar() * 140).toFixed(1), r = (0.15 + azar() * 0.35).toFixed(2), o = (0.25 + azar() * 0.6).toFixed(2);
-      puntos += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" opacity="' + o + '"/>';
-    }
-    [[12, 16, 2.2], [88, 10, 1.6], [92, 60, 2.2], [7, 84, 1.5], [86, 112, 1.7], [20, 128, 1.4]].forEach(function (e) {
-      var x = e[0], y = e[1], t = e[2], c = t * 0.28;
-      estrellas += '<path d="M' + x + " " + (y - t) + "L" + (x + c) + " " + (y - c) + "L" + (x + t) + " " + y + "L" + (x + c) + " " + (y + c) + "L" + x + " " + (y + t) + "L" + (x - c) + " " + (y + c) + "L" + (x - t) + " " + y + "L" + (x - c) + " " + (y - c) + 'Z"/>';
-    });
-    return '<svg class="pl-cielo" viewBox="0 0 100 142" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
-      '<g fill="#f3e3b5">' + puntos + '</g><g fill="#caa65a">' + estrellas + "</g></svg>";
-  })();
+  /* Mapa celeste antiguo (assets/mapa-celeste-*.svg, generado con source/generar_mapa_celeste.py).
+     Cada página muestra otro encuadre del mismo planisferio. */
+  function mapa(x, y) {
+    return '<img class="pl-mapa" src="assets/mapa-celeste-sepia.svg" alt="" aria-hidden="true" style="left:' + x + 'cqw;top:' + y + 'cqh">';
+  }
+  var CIELO = '<img class="pl-mapa-portada" src="assets/mapa-celeste-oro.svg" alt="" aria-hidden="true">';
 
   /* ---------- Páginas ---------- */
   function paginas(d, persona, ejemplo, foto) {
@@ -102,7 +83,7 @@
     var mrz2 = P.lineaMRZ("SELLOS " + k + " " + (nv.actual ? nv.actual.nombre : "SIN NIVEL") + " " + (d.temporada || ""));
     var datos =
       '<div class="pl-interior">' +
-        FONDO +
+        mapa(-12, -10) +
         '<div class="pl-cab"><span>Pasaporte Estelar</span><span>' + temporada + "</span></div>" +
         '<div class="pl-bio">' +
           '<div class="pl-foto">' + (foto ? '<img src="' + foto + '" alt="Foto del titular">' : "<span>" + esc(String(persona.nombre || "?").charAt(0)) + "</span>") + "</div>" +
@@ -129,7 +110,7 @@
     }).join("");
     var paginaSellos =
       '<div class="pl-interior">' +
-        FONDO +
+        mapa(-66, -4) +
         '<div class="pl-cab"><span>Sellos</span><span>' + k + " de " + charlas.length + "</span></div>" +
         '<div class="pe-sellos pl-sellos" role="list">' + casillas + "</div>" +
         '<span class="pl-num">3</span>' +
@@ -142,7 +123,7 @@
     }).join("");
     var visitadas =
       '<div class="pl-interior">' +
-        FONDO +
+        mapa(-40, -22) +
         '<div class="pl-cab"><span>Charlas visitadas</span><span>' + k + "</span></div>" +
         (lista ? '<ul class="pl-lista">' + lista + "</ul>" : '<p class="pl-vacio">Todavía no hay sellos en este pasaporte. El primero llega con tu primera charla.</p>') +
         '<span class="pl-num">4</span>' +
@@ -156,7 +137,7 @@
     }).join("");
     var final =
       '<div class="pl-interior">' +
-        FONDO +
+        mapa(-72, -18) +
         '<div class="pl-cab"><span>Rifa y niveles</span><span></span></div>' +
         '<p class="pl-destacado">' + rifa + "</p>" +
         "<p>" + siguiente + "</p>" +
