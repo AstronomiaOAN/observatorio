@@ -182,7 +182,7 @@ button.pe-casilla{cursor:pointer}
 .pl-hoja{transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.25,.75,.25,1);cursor:pointer}
 .pl-hoja.volteada{transform:rotateY(-180deg)}
 .pl-cara{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;container-type:size}
-.pl-base{container-type:size}
+.pl-base{container-type:size;overflow:hidden}
 .pl-reverso{transform:rotateY(180deg)}
 .pl-escena.sencillo .pl-reverso{visibility:hidden}
 .pl-cara-der,.pl-base{border-radius:3px 14px 14px 3px}
@@ -193,10 +193,12 @@ button.pe-casilla{cursor:pointer}
   radial-gradient(120% 80% at 30% 20%,rgba(255,255,255,.08),transparent 60%),
   repeating-linear-gradient(115deg,rgba(255,255,255,.018) 0 2px,transparent 2px 5px),var(--pl-tapa);
   box-shadow:inset 10px 0 14px -8px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06),0 22px 40px -18px rgba(10,15,30,.7)}
+.pl-cielo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pl-logo{width:19cqw;height:auto;opacity:.42;display:block;margin:0 auto 1.6cqh}
 .pl-portada{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;
   padding:9cqh 8cqw 7cqh;color:var(--pl-oro);font-family:Arial,sans-serif}
 .pl-portada-arriba{font-size:3.6cqw;letter-spacing:.18em;text-transform:uppercase;line-height:1.5}
-.pl-portada-emblema svg{width:30cqw;height:30cqw;filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
+.pl-portada-emblema svg{display:block;width:34cqw;height:auto;filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
 .pl-portada-titulo{font-family:var(--pe-display);font-weight:800;font-size:15cqw;line-height:.86;letter-spacing:.06em;text-transform:uppercase;
   text-shadow:0 1px 0 rgba(0,0,0,.45),0 -1px 0 rgba(255,235,180,.25)}
 .pl-portada-sub{font-size:3.8cqw;letter-spacing:.08em}
@@ -269,3 +271,44 @@ button.pe-casilla{cursor:pointer}
 .pe-proyeccion button{position:absolute;top:2vh;right:2vw}
 @media (max-width:860px){.pe-semana-in{grid-template-columns:1fr}.pe-qr{justify-self:start}}
 .pl-interior p{color:inherit}
+
+/* Esfera armilar como marca de agua en las páginas interiores */
+.pl-foto{overflow:hidden}
+.pl-foto img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Foto e impresión (mi-pasaporte.html) */
+.pe-herramientas{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:22px}
+.pe-herramientas input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.pe-herramientas label.pe-boton{cursor:pointer}
+.pe-herramientas input[type=file]:focus-visible+label{outline:3px solid var(--pe-azul);outline-offset:3px}
+.pe-nota-foto{text-align:center;font-size:.85rem;color:var(--pe-suave);margin-top:8px!important}
+
+/* Versión impresa: una página del pasaporte por hoja A6 */
+.pl-impresion{display:none}
+@media print{
+  html.pe-imprimiendo body>*:not(.pl-impresion){display:none!important}
+  html.pe-imprimiendo body{margin:0;background:#fff}
+  html.pe-imprimiendo .pl-impresion{display:block;--pl-tapa:#172a45;--pl-oro:#caa65a;--pl-papel:#eef5f0;--pe-tinta:#18233f;--pe-suave:#4d5a72;--pe-rojo:#b8322b;--pe-display:"Big Shoulders Display","Arial Narrow",Impact,sans-serif}
+  .pl-pagina-impresa{position:relative;width:105mm;height:148mm;overflow:hidden;container-type:size;break-after:page;page-break-after:always;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pl-pagina-impresa:last-child{break-after:auto;page-break-after:auto}
+  .pl-pagina-impresa.pl-tapa{border-radius:0;box-shadow:none}
+  .pl-pagina-impresa .pl-abrir{display:none}
+  .pl-pagina-impresa .pl-interior{box-shadow:none}
+}
+
+/* Fondo integrado de las páginas interiores: órbitas, una constelación y la esfera armilar */
+.pl-interior>.pl-fondo{position:absolute;inset:0;width:100%;height:100%;color:#18233f;opacity:.11;pointer-events:none}
+
+/* Mapa celeste antiguo: sepia sobre pergamino en las páginas, dorado en la portada */
+.pl-escena,html.pe-imprimiendo .pl-impresion{--pl-papel:#f4ecda}
+.pl-interior>.pl-mapa{position:absolute;width:175cqw;max-width:none;height:auto;opacity:.34;pointer-events:none;user-select:none}
+.pl-mapa-portada{position:absolute;left:50%;top:44%;width:150cqw;max-width:none;transform:translate(-50%,-50%);opacity:.22;pointer-events:none}
+.pl-tapa .pl-portada{z-index:1}
+.pl-interior{background:radial-gradient(130% 90% at 50% 40%,#f7f1e3 0%,var(--pl-papel) 60%,#eadfc4 100%)}
+.pl-cab{border-bottom-color:#d3c29d}
+.pl-cifras,.pl-proxima{border-top-color:#d3c29d}
+.pl-lista,.pl-lista li{border-color:#e0d2b2}
+.pl-escalera{border-left-color:#c7b28a}
+.pl-foto{border-color:#c7b28a;background:radial-gradient(circle at 50% 38%,#efe4cb,#e4d6b6 70%)}
+.pl-mrz{background:rgba(244,236,218,.94)}
+.pl-sellos .pe-casilla{border-color:#c2ad84;color:#8a7552;background:rgba(244,236,218,.55)}

@@ -11,7 +11,9 @@ Programa de asistencia de Jueves bajo las estrellas: cada charla presencial suma
 - `pasaporte/temporada.json`: datos publicados para la alternativa sin script.
 - `pasaporte/convertir.html`: herramienta que genera `temporada.json` a partir de la pestaña Exportar de la hoja de seguimiento.
 - `assets/pasaporte.css`, `assets/pasaporte-comun.js`, `assets/pasaporte.js`, `assets/mi-pasaporte.js`: estilos y código, sin dependencias externas.
-- `assets/pasaporte-libro.js`: la libreta del pasaporte (portada y páginas que se pasan).
+- `assets/pasaporte-libro.js`: la libreta del pasaporte (portada con el logo del OAN y cielo estrellado, páginas con esfera armilar), la foto opcional y la versión para imprimir o guardar en PDF (una página A6 por hoja).
+- `assets/logo-oan-fondo-oscuro.png`: logo del Observatorio para fondo oscuro, usado en la portada.
+- La foto del titular se guarda solo en el navegador de la persona (localStorage); nunca se envía ni se publica.
 - `assets/vendor/qrcode.js`: generador de códigos QR de Kazuhiko Arase (licencia MIT, encabezado en el archivo).
 - `assets/fonts/`: Big Shoulders Display, con su licencia SIL Open Font License.
 - `source/pasaporte-seccion.html`: copia de la sección insertada en `jueves.html`.
@@ -41,6 +43,8 @@ Los correos nunca se publican. Cada correo se normaliza (sin espacios, en minús
 Si se cambia la sal, hay que volver a generar `temporada.json`.
 
 ## Créditos de imágenes
+
+- Mapa celeste antiguo (`assets/mapa-celeste-sepia.svg` y `assets/mapa-celeste-oro.svg`): generado con `source/generar_mapa_celeste.py` a partir de los datos de d3-celestial (estrellas Hipparcos, líneas de constelaciones y Vía Láctea; licencia BSD-3-Clause). Para regenerarlo: `npm i d3-celestial` y `python3 source/generar_mapa_celeste.py node_modules/d3-celestial/data`.
 
 - Rho Ophiuchi (`assets/rho-ophiuchi.jpg`): NASA, ESA, CSA, STScI, K. Pontoppidan (STScI), A. Pagan (STScI).
 - Acantilados Cósmicos, Nebulosa de Carina (`assets/cosmic-cliffs.jpg`): NASA, ESA, CSA, STScI.
