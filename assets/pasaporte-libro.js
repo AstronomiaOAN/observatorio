@@ -46,9 +46,9 @@
     '</svg>';
 
   /* Mapa celeste antiguo (assets/mapa-celeste-*.svg, generado con source/generar_mapa_celeste.py).
-     Cada página muestra otro encuadre del mismo planisferio. */
+     Tinta azul sobre papel azul pálido; cada página muestra otro encuadre del mismo planisferio. */
   function mapa(x, y) {
-    return '<img class="pl-mapa" src="assets/mapa-celeste-sepia.svg" alt="" aria-hidden="true" style="left:' + x + 'cqw;top:' + y + 'cqh">';
+    return '<img class="pl-mapa" src="assets/mapa-celeste-azul.svg" alt="" aria-hidden="true" style="left:' + x + 'cqw;top:' + y + 'cqh">';
   }
   var CIELO = '<img class="pl-mapa-portada" src="assets/mapa-celeste-oro.svg" alt="" aria-hidden="true">';
 

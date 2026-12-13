@@ -6,7 +6,7 @@ una corona graduada con horas en números romanos.
 
 Datos: d3-celestial (licencia BSD-3-Clause), carpeta data/.
 Uso: python3 source/generar_mapa_celeste.py RUTA/A/d3-celestial/data
-Escribe assets/mapa-celeste-sepia.svg y assets/mapa-celeste-oro.svg.
+Escribe assets/mapa-celeste-oro.svg y assets/mapa-celeste-azul.svg.
 """
 import json
 import math
@@ -199,6 +199,6 @@ def construir(tinta, fondo_via):
     return "".join(partes)
 
 
-(SALIDA / "mapa-celeste-sepia.svg").write_text(construir("#5b4326", "#8a6a3c"), encoding="utf-8")
 (SALIDA / "mapa-celeste-oro.svg").write_text(construir("#d9b96a", "#e8cf8c"), encoding="utf-8")
+(SALIDA / "mapa-celeste-azul.svg").write_text(construir("#2c4a7c", "#5a78a8"), encoding="utf-8")
 print("listo")
