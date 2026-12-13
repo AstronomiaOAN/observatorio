@@ -34,11 +34,36 @@
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
 
-  var EMBLEMA = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="32" cy="32" r="27"/><ellipse cx="32" cy="32" rx="27" ry="10"/><ellipse cx="32" cy="32" rx="10" ry="27"/><path d="M5 32h54M32 5v54"/></g><path fill="currentColor" d="M32 19l3.2 9 9.5.3-7.5 5.8 2.7 9.2L32 38l-7.9 5.3 2.7-9.2-7.5-5.8 9.5-.3z"/></svg>';
   var CHIP = '<svg viewBox="0 0 40 26" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="13" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 13h13.5M25.5 13H39" stroke="currentColor" stroke-width="1.6"/></svg>';
 
+  /* Esfera armilar: anillos del ecuador, la eclíptica, los trópicos y el meridiano, con su eje y su pie. */
+  var ARMILAR = '<svg viewBox="0 0 200 240" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2">' +
+    '<circle cx="100" cy="100" r="78"/><circle cx="100" cy="100" r="72" stroke-width="1"/>' +
+    '<ellipse cx="100" cy="100" rx="78" ry="20"/><ellipse cx="100" cy="72" rx="68" ry="16" stroke-width="1.2"/><ellipse cx="100" cy="128" rx="68" ry="16" stroke-width="1.2"/>' +
+    '<ellipse cx="100" cy="100" rx="78" ry="26" transform="rotate(-23.4 100 100)" stroke-width="5"/>' +
+    '<ellipse cx="100" cy="100" rx="22" ry="78"/><ellipse cx="100" cy="100" rx="58" ry="78" stroke-width="1"/>' +
+    '<path d="M100 8v184M70 206h60M84 192h32l6 14H78z"/><path d="M100 192v-6"/>' +
+    '</g><circle cx="100" cy="100" r="11" fill="currentColor"/><circle cx="100" cy="8" r="4" fill="currentColor"/>' +
+    '<g fill="currentColor" font-family="Arial" font-size="9"><text x="150" y="80">♈</text><text x="38" y="128">♎</text></g></svg>';
+
+  /* Cielo de la portada: puntos y estrellas doradas, siempre en el mismo lugar. */
+  var CIELO = (function () {
+    var semilla = 7, puntos = "", estrellas = "";
+    function azar() { semilla = (semilla * 16807) % 2147483647; return semilla / 2147483647; }
+    for (var i = 0; i < 70; i++) {
+      var x = (azar() * 100).toFixed(1), y = (azar() * 140).toFixed(1), r = (0.15 + azar() * 0.35).toFixed(2), o = (0.25 + azar() * 0.6).toFixed(2);
+      puntos += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" opacity="' + o + '"/>';
+    }
+    [[12, 18, 2.4], [86, 12, 1.8], [91, 52, 2.6], [8, 70, 1.6], [80, 96, 1.9], [16, 118, 2.2], [62, 128, 1.5], [44, 6, 1.4]].forEach(function (e) {
+      var x = e[0], y = e[1], t = e[2], c = t * 0.28;
+      estrellas += '<path d="M' + x + " " + (y - t) + "L" + (x + c) + " " + (y - c) + "L" + (x + t) + " " + y + "L" + (x + c) + " " + (y + c) + "L" + x + " " + (y + t) + "L" + (x - c) + " " + (y + c) + "L" + (x - t) + " " + y + "L" + (x - c) + " " + (y - c) + 'Z"/>';
+    });
+    return '<svg class="pl-cielo" viewBox="0 0 100 142" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+      '<g fill="#f3e3b5">' + puntos + '</g><g fill="#caa65a">' + estrellas + "</g></svg>";
+  })();
+
   /* ---------- Páginas ---------- */
-  function paginas(d, persona, ejemplo) {
+  function paginas(d, persona, ejemplo, foto) {
     var niveles = (d.niveles || []).slice().sort(function (a, b) { return a.desde - b.desde; });
     var sellos = (persona.sellos || []).slice().sort(function (a, b) { return a - b; });
     var k = sellos.length;
@@ -52,9 +77,9 @@
     var temporada = d.temporada ? "Temporada " + esc(d.temporada) : "";
 
     var portada =
+      CIELO +
       '<div class="pl-portada">' +
-        '<div class="pl-portada-arriba">Observatorio Astronómico Nacional<br>Colombia</div>' +
-        '<div class="pl-portada-emblema">' + EMBLEMA + "</div>" +
+        '<img class="pl-logo" src="assets/logo-oan-fondo-oscuro.png" alt="Observatorio Astronómico Nacional de Colombia">' +
         '<div class="pl-portada-titulo">Pasaporte<br>Estelar</div>' +
         '<div class="pl-portada-sub">Jueves bajo las estrellas</div>' +
         '<div class="pl-portada-chip">' + CHIP + "</div>" +
@@ -67,9 +92,10 @@
     var datos =
       '<div class="pl-interior">' +
         '<svg class="pe-trama pl-trama" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 460"></svg>' +
+        '<div class="pl-armilar">' + ARMILAR + "</div>" +
         '<div class="pl-cab"><span>Pasaporte Estelar</span><span>' + temporada + "</span></div>" +
         '<div class="pl-bio">' +
-          '<div class="pl-foto"><span>' + esc(String(persona.nombre || "?").charAt(0)) + "</span></div>" +
+          '<div class="pl-foto">' + (foto ? '<img src="' + foto + '" alt="Foto del titular">' : "<span>" + esc(String(persona.nombre || "?").charAt(0)) + "</span>") + "</div>" +
           '<dl class="pl-campos">' +
             "<div><dt>Titular</dt><dd class=\"pl-nombre\">" + esc(persona.nombre) + "</dd></div>" +
             "<div><dt>Nivel</dt><dd>" + esc(nv.actual ? nv.actual.nombre : "Sin nivel") + "</dd></div>" +
@@ -94,6 +120,7 @@
     var paginaSellos =
       '<div class="pl-interior">' +
         '<svg class="pe-trama pl-trama" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 460"></svg>' +
+        '<div class="pl-armilar">' + ARMILAR + "</div>" +
         '<div class="pl-cab"><span>Sellos</span><span>' + k + " de " + charlas.length + "</span></div>" +
         '<div class="pe-sellos pl-sellos" role="list">' + casillas + "</div>" +
         '<span class="pl-num">3</span>' +
@@ -107,6 +134,7 @@
     var visitadas =
       '<div class="pl-interior">' +
         '<svg class="pe-trama pl-trama" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 460"></svg>' +
+        '<div class="pl-armilar">' + ARMILAR + "</div>" +
         '<div class="pl-cab"><span>Charlas visitadas</span><span>' + k + "</span></div>" +
         (lista ? '<ul class="pl-lista">' + lista + "</ul>" : '<p class="pl-vacio">Todavía no hay sellos en este pasaporte. El primero llega con tu primera charla.</p>') +
         '<span class="pl-num">4</span>' +
@@ -121,6 +149,7 @@
     var final =
       '<div class="pl-interior">' +
         '<svg class="pe-trama pl-trama" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 460"></svg>' +
+        '<div class="pl-armilar">' + ARMILAR + "</div>" +
         '<div class="pl-cab"><span>Rifa y niveles</span><span></span></div>' +
         '<p class="pl-destacado">' + rifa + "</p>" +
         "<p>" + siguiente + "</p>" +
@@ -135,7 +164,7 @@
   /* ---------- Libreta ---------- */
   P.libro = function (contenedor, d, persona, opciones) {
     opciones = opciones || {};
-    var pg = paginas(d, persona, !!opciones.ejemplo);
+    var pg = paginas(d, persona, !!opciones.ejemplo, opciones.foto);
     var modo = null, k = 0, hojas = [], libro, aviso, botones;
 
     function construir(nuevoModo) {
@@ -222,6 +251,44 @@
 
     function modoSegunAncho() { return contenedor.clientWidth >= 620 ? "doble" : "sencillo"; }
     construir(modoSegunAncho());
+
+    /* Versión para imprimir o guardar en PDF: una página del pasaporte por hoja (A6). */
+    function imprimir() {
+      var viejo = document.getElementById("pl-impresion");
+      if (viejo) viejo.remove();
+      var hojas = [["pl-tapa", pg.portada], ["", pg.datos], ["", pg.sellos], ["", pg.visitadas], ["", pg.final]];
+      var caja = document.createElement("div");
+      caja.id = "pl-impresion";
+      caja.className = "pl-impresion";
+      caja.innerHTML = hojas.map(function (h) { return '<div class="pl-pagina-impresa ' + h[0] + '">' + h[1] + "</div>"; }).join("");
+      document.body.appendChild(caja);
+      caja.querySelectorAll(".pl-trama").forEach(P.dibujarTrama);
+      var estilo = document.createElement("style");
+      estilo.id = "pl-impresion-pagina";
+      estilo.textContent = "@page{size:105mm 148mm;margin:0}";
+      document.head.appendChild(estilo);
+      document.documentElement.classList.add("pe-imprimiendo");
+      function limpiar() {
+        document.documentElement.classList.remove("pe-imprimiendo");
+        estilo.remove();
+        caja.remove();
+        window.removeEventListener("afterprint", limpiar);
+      }
+      window.addEventListener("afterprint", limpiar);
+      var imagenes = Array.prototype.slice.call(caja.querySelectorAll("img")).map(function (img) {
+        return img.decode ? img.decode().catch(function () {}) : Promise.resolve();
+      });
+      Promise.all(imagenes).then(function () { window.print(); });
+    }
+
+    return {
+      foto: function (url) {
+        opciones.foto = url || "";
+        pg = paginas(d, persona, !!opciones.ejemplo, opciones.foto);
+        construir(modo);
+      },
+      imprimir: imprimir
+    };
     if (window.ResizeObserver) {
       new ResizeObserver(function () {
         var m = modoSegunAncho();

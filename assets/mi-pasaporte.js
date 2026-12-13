@@ -102,15 +102,78 @@
     if (!esError) campo.focus({ preventScroll: true });
   }
 
+  /* ---------- Foto: se guarda solo en este navegador ---------- */
+  function leerFoto(clave) { try { return localStorage.getItem("pe-foto-" + clave) || ""; } catch (e) { return ""; } }
+  function guardarFoto(clave, url) {
+    try {
+      if (url) localStorage.setItem("pe-foto-" + clave, url); else localStorage.removeItem("pe-foto-" + clave);
+      return true;
+    } catch (e) { return false; }
+  }
+  /* Recorta al formato de foto de pasaporte y la reduce para que pese poco. */
+  function prepararFoto(archivo) {
+    return new Promise(function (ok, mal) {
+      var url = URL.createObjectURL(archivo);
+      var img = new Image();
+      img.onload = function () {
+        var W = 360, H = 462, r = W / H;
+        var sw = img.naturalWidth, sh = img.naturalHeight, sx = 0, sy = 0;
+        if (sw / sh > r) { sx = (sw - sh * r) / 2; sw = sh * r; } else { sy = (sh - sw / r) / 3; sh = sw / r; }
+        var c = document.createElement("canvas");
+        c.width = W; c.height = H;
+        c.getContext("2d").drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+        URL.revokeObjectURL(url);
+        ok(c.toDataURL("image/jpeg", 0.85));
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); mal(new Error("imagen")); };
+      img.src = url;
+    });
+  }
+
   /* ---------- Pasaporte ---------- */
-  function pasaporte(d, persona, esDemo) {
+  function pasaporte(d, persona, esDemo, clave) {
     document.title = "Pasaporte de " + persona.nombre + " · OAN Colombia";
+    var foto = leerFoto(clave);
     raiz.innerHTML =
       '<div id="pe-libro"></div>' +
+      '<div class="pe-herramientas">' +
+        '<button type="button" class="pe-boton" id="pe-imprimir">Imprimir o guardar en PDF</button>' +
+        '<input type="file" id="pe-foto-archivo" accept="image/*">' +
+        '<label class="pe-boton pe-boton-claro" for="pe-foto-archivo" id="pe-foto-poner">' + (foto ? "Cambiar mi foto" : "Poner mi foto") + "</label>" +
+        '<button type="button" class="pe-boton pe-boton-claro" id="pe-foto-quitar"' + (foto ? "" : " hidden") + ">Quitar la foto</button>" +
+      "</div>" +
+      '<p class="pe-nota-foto" id="pe-nota-foto" role="status" aria-live="polite">Tu foto se guarda solo en este dispositivo: no se sube a internet.</p>' +
       '<div class="pe-acciones" style="justify-content:center"><a class="pe-boton pe-boton-claro" href="#">Consultar otro correo</a><a class="pe-boton pe-boton-claro" href="jueves.html#pasaporte-estelar">Cómo funciona el pasaporte</a></div>' +
       (d.actualizado && !esDemo ? '<p class="pe-actualizado" style="text-align:center">Datos al ' + esc(fechaLarga(d.actualizado)) + ". Si fuiste a una charla hace poco y tu sello no aparece, vuelve a consultar más tarde.</p>" : "") +
       (esDemo ? '<p class="pe-actualizado" style="text-align:center">Este es un pasaporte de ejemplo.</p>' : "");
-    P.libro(document.getElementById("pe-libro"), d, persona, { ejemplo: esDemo });
+    var libro = P.libro(document.getElementById("pe-libro"), d, persona, { ejemplo: esDemo, foto: foto });
+
+    var archivo = document.getElementById("pe-foto-archivo");
+    var poner = document.getElementById("pe-foto-poner");
+    var quitar = document.getElementById("pe-foto-quitar");
+    var nota = document.getElementById("pe-nota-foto");
+    document.getElementById("pe-imprimir").addEventListener("click", function () { libro.imprimir(); });
+    archivo.addEventListener("change", function () {
+      var f = archivo.files && archivo.files[0];
+      archivo.value = "";
+      if (!f) return;
+      if (!/^image\//.test(f.type)) { nota.textContent = "Elige una imagen (JPG, PNG o similar)."; return; }
+      prepararFoto(f).then(function (url) {
+        var guardada = guardarFoto(clave, url);
+        libro.foto(url);
+        poner.textContent = "Cambiar mi foto";
+        quitar.hidden = false;
+        nota.textContent = guardada ? "Foto lista. Se guarda solo en este dispositivo: no se sube a internet." : "Foto lista, pero este navegador no permite guardarla: se perderá al cerrar la página.";
+      }).catch(function () { nota.textContent = "No se pudo abrir esa imagen. Prueba con otra foto."; });
+    });
+    quitar.addEventListener("click", function () {
+      guardarFoto(clave, "");
+      libro.foto("");
+      poner.textContent = "Poner mi foto";
+      quitar.hidden = true;
+      nota.textContent = "Quitamos la foto de este dispositivo.";
+      poner.focus();
+    });
   }
 
   function noEncontrado(d) {
@@ -121,10 +184,10 @@
   function mostrar() {
     var codigo = codigoActual();
     if (!codigo) { formulario(); return; }
-    if (codigo === "demo") { pasaporte(P.DEMO, P.DEMO.personas.demo, true); window.scrollTo(0, 0); return; }
+    if (codigo === "demo") { pasaporte(P.DEMO, P.DEMO.personas.demo, true, "demo"); window.scrollTo(0, 0); return; }
     raiz.innerHTML = '<p role="status">Buscando tu pasaporte…</p>';
     buscar(codigo).then(function (res) {
-      if (res.persona) pasaporte(res.datos, res.persona, false); else noEncontrado(res.datos);
+      if (res.persona) pasaporte(res.datos, res.persona, false, codigo); else noEncontrado(res.datos);
     }).catch(function () {
       formulario("No pudimos cargar los datos del pasaporte. Revisa tu conexión e inténtalo de nuevo.", true);
     });
