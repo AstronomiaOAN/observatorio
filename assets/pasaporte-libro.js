@@ -34,7 +34,6 @@
     return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   }
 
-  var CHIP = '<svg viewBox="0 0 40 26" aria-hidden="true" focusable="false"><rect x="1" y="1" width="38" height="24" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="20" cy="13" r="5.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1 13h13.5M25.5 13H39" stroke="currentColor" stroke-width="1.6"/></svg>';
 
   /* Esfera armilar: anillos del ecuador, la eclíptica, los trópicos y el meridiano, con su eje y su pie. */
   var ARMILAR = '<svg viewBox="0 0 200 240" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2.2">' +
@@ -44,17 +43,27 @@
     '<ellipse cx="100" cy="100" rx="22" ry="78"/><ellipse cx="100" cy="100" rx="58" ry="78" stroke-width="1"/>' +
     '<path d="M100 8v184M70 206h60M84 192h32l6 14H78z"/><path d="M100 192v-6"/>' +
     '</g><circle cx="100" cy="100" r="11" fill="currentColor"/><circle cx="100" cy="8" r="4" fill="currentColor"/>' +
-    '<g fill="currentColor" font-family="Arial" font-size="9"><text x="150" y="80">♈</text><text x="38" y="128">♎</text></g></svg>';
+    '</svg>';
+
+  /* Fondo de las páginas interiores: una sola composición suave. */
+  var FONDO = '<svg class="pl-fondo" viewBox="0 0 100 142" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+    '<g fill="none" stroke="currentColor" stroke-width=".25">' +
+      '<circle cx="74" cy="104" r="46"/><circle cx="74" cy="104" r="62" stroke-dasharray="1 1.6"/><circle cx="74" cy="104" r="80"/>' +
+    "</g>" +
+    '<g stroke="currentColor" stroke-width=".3" fill="none" opacity=".9"><path d="M14 30L22 38L19 50L25 51L31 50M19 50L17 62M31 50L33 61M22 38L30 34"/></g>' +
+    '<g fill="currentColor"><circle cx="14" cy="30" r=".9"/><circle cx="22" cy="38" r="1.1"/><circle cx="30" cy="34" r=".8"/><circle cx="19" cy="50" r=".8"/><circle cx="25" cy="51" r=".8"/><circle cx="31" cy="50" r=".8"/><circle cx="17" cy="62" r="1"/><circle cx="33" cy="61" r=".9"/></g>' +
+    '<svg x="46" y="68" width="56" height="67" viewBox="0 0 200 240">' + ARMILAR.replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "") + "</svg>" +
+  "</svg>";
 
   /* Cielo de la portada: puntos y estrellas doradas, siempre en el mismo lugar. */
   var CIELO = (function () {
     var semilla = 7, puntos = "", estrellas = "";
     function azar() { semilla = (semilla * 16807) % 2147483647; return semilla / 2147483647; }
-    for (var i = 0; i < 70; i++) {
+    for (var i = 0; i < 36; i++) {
       var x = (azar() * 100).toFixed(1), y = (azar() * 140).toFixed(1), r = (0.15 + azar() * 0.35).toFixed(2), o = (0.25 + azar() * 0.6).toFixed(2);
       puntos += '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" opacity="' + o + '"/>';
     }
-    [[12, 18, 2.4], [86, 12, 1.8], [91, 52, 2.6], [8, 70, 1.6], [80, 96, 1.9], [16, 118, 2.2], [62, 128, 1.5], [44, 6, 1.4]].forEach(function (e) {
+    [[12, 16, 2.2], [88, 10, 1.6], [92, 60, 2.2], [7, 84, 1.5], [86, 112, 1.7], [20, 128, 1.4]].forEach(function (e) {
       var x = e[0], y = e[1], t = e[2], c = t * 0.28;
       estrellas += '<path d="M' + x + " " + (y - t) + "L" + (x + c) + " " + (y - c) + "L" + (x + t) + " " + y + "L" + (x + c) + " " + (y + c) + "L" + x + " " + (y + t) + "L" + (x - c) + " " + (y + c) + "L" + (x - t) + " " + y + "L" + (x - c) + " " + (y - c) + 'Z"/>';
     });
@@ -79,11 +88,13 @@
     var portada =
       CIELO +
       '<div class="pl-portada">' +
-        '<img class="pl-logo" src="assets/logo-oan-fondo-oscuro.png" alt="Observatorio Astronómico Nacional de Colombia">' +
+        '<div class="pl-portada-emblema">' + ARMILAR + "</div>" +
         '<div class="pl-portada-titulo">Pasaporte<br>Estelar</div>' +
         '<div class="pl-portada-sub">Jueves bajo las estrellas</div>' +
-        '<div class="pl-portada-chip">' + CHIP + "</div>" +
-        '<div class="pl-portada-pie">' + (ejemplo ? "Ejemplo" : temporada) + "</div>" +
+        '<div class="pl-portada-pie">' +
+          '<img class="pl-logo" src="assets/logo-oan-fondo-oscuro.png" alt="Observatorio Astronómico Nacional de Colombia">' +
+          "<span>" + (ejemplo ? "Ejemplo" : temporada) + "</span>" +
+        "</div>" +
         '<span class="pl-abrir">Toca para abrir</span>' +
       "</div>";
 
@@ -91,8 +102,7 @@
     var mrz2 = P.lineaMRZ("SELLOS " + k + " " + (nv.actual ? nv.actual.nombre : "SIN NIVEL") + " " + (d.temporada || ""));
     var datos =
       '<div class="pl-interior">' +
-        '<svg class="pe-trama pl-trama" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 460"></svg>' +
-        '<div class="pl-armilar">' + ARMILAR + "</div>" +
+        FONDO +
         '<div class="pl-cab"><span>Pasaporte Estelar</span><span>' + temporada + "</span></div>" +
         '<div class="pl-bio">' +
           '<div class="pl-foto">' + (foto ? '<img src="' + foto + '" alt="Foto del titular">' : "<span>" + esc(String(persona.nombre || "?").charAt(0)) + "</span>") + "</div>" +
@@ -119,8 +129,7 @@
     }).join("");
     var paginaSellos =
       '<div class="pl-interior">' +
-        '<svg class="pe-trama pl-trama" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 460"></svg>' +
-        '<div class="pl-armilar">' + ARMILAR + "</div>" +
+        FONDO +
         '<div class="pl-cab"><span>Sellos</span><span>' + k + " de " + charlas.length + "</span></div>" +
         '<div class="pe-sellos pl-sellos" role="list">' + casillas + "</div>" +
         '<span class="pl-num">3</span>' +
@@ -133,8 +142,7 @@
     }).join("");
     var visitadas =
       '<div class="pl-interior">' +
-        '<svg class="pe-trama pl-trama" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 460"></svg>' +
-        '<div class="pl-armilar">' + ARMILAR + "</div>" +
+        FONDO +
         '<div class="pl-cab"><span>Charlas visitadas</span><span>' + k + "</span></div>" +
         (lista ? '<ul class="pl-lista">' + lista + "</ul>" : '<p class="pl-vacio">Todavía no hay sellos en este pasaporte. El primero llega con tu primera charla.</p>') +
         '<span class="pl-num">4</span>' +
@@ -148,8 +156,7 @@
     }).join("");
     var final =
       '<div class="pl-interior">' +
-        '<svg class="pe-trama pl-trama" aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 600 460"></svg>' +
-        '<div class="pl-armilar">' + ARMILAR + "</div>" +
+        FONDO +
         '<div class="pl-cab"><span>Rifa y niveles</span><span></span></div>' +
         '<p class="pl-destacado">' + rifa + "</p>" +
         "<p>" + siguiente + "</p>" +

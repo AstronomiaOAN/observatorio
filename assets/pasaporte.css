@@ -194,11 +194,11 @@ button.pe-casilla{cursor:pointer}
   repeating-linear-gradient(115deg,rgba(255,255,255,.018) 0 2px,transparent 2px 5px),var(--pl-tapa);
   box-shadow:inset 10px 0 14px -8px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.06),0 22px 40px -18px rgba(10,15,30,.7)}
 .pl-cielo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.pl-logo{width:44cqw;height:auto;filter:drop-shadow(0 2px 8px rgba(0,0,0,.35))}
+.pl-logo{width:19cqw;height:auto;opacity:.42;display:block;margin:0 auto 1.6cqh}
 .pl-portada{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;
   padding:9cqh 8cqw 7cqh;color:var(--pl-oro);font-family:Arial,sans-serif}
 .pl-portada-arriba{font-size:3.6cqw;letter-spacing:.18em;text-transform:uppercase;line-height:1.5}
-.pl-portada-emblema svg{width:30cqw;height:30cqw;filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
+.pl-portada-emblema svg{display:block;width:34cqw;height:auto;filter:drop-shadow(0 1px 0 rgba(0,0,0,.4))}
 .pl-portada-titulo{font-family:var(--pe-display);font-weight:800;font-size:15cqw;line-height:.86;letter-spacing:.06em;text-transform:uppercase;
   text-shadow:0 1px 0 rgba(0,0,0,.45),0 -1px 0 rgba(255,235,180,.25)}
 .pl-portada-sub{font-size:3.8cqw;letter-spacing:.08em}
@@ -273,8 +273,6 @@ button.pe-casilla{cursor:pointer}
 .pl-interior p{color:inherit}
 
 /* Esfera armilar como marca de agua en las páginas interiores */
-.pl-interior>.pl-armilar{position:absolute;right:-10cqw;bottom:9cqh;width:64cqw;color:#18233f;opacity:.11;pointer-events:none}
-.pl-armilar svg{display:block;width:100%;height:auto}
 .pl-foto{overflow:hidden}
 .pl-foto img{width:100%;height:100%;object-fit:cover;display:block}
 
@@ -297,3 +295,6 @@ button.pe-casilla{cursor:pointer}
   .pl-pagina-impresa .pl-abrir{display:none}
   .pl-pagina-impresa .pl-interior{box-shadow:none}
 }
+
+/* Fondo integrado de las páginas interiores: órbitas, una constelación y la esfera armilar */
+.pl-interior>.pl-fondo{position:absolute;inset:0;width:100%;height:100%;color:#18233f;opacity:.11;pointer-events:none}
