@@ -252,7 +252,7 @@ button.pe-casilla{cursor:pointer}
 
 /* ---------- Registro de esta semana (jueves.html) ---------- */
 .pe-semana{background:var(--pe-hoja);padding:56px 24px}
-.pe-semana[hidden]{display:none}
+.pe-semana [hidden]{display:none!important}
 .pe-semana-in{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:center}
 .pe-semana h3{margin-bottom:10px}
 .pe-semana-charla{color:var(--pe-tinta)!important;font-family:var(--pe-display);font-weight:800;font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.02;margin:6px 0 10px}

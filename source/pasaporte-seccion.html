@@ -9,19 +9,30 @@
   </div>
 </div>
 
-<div class="pe-semana" id="pe-semana" hidden>
+<div class="pe-semana" id="pe-semana">
   <div class="pe-semana-in">
     <div>
       <h3>Registro de esta semana</h3>
-      <p class="pe-semana-charla" id="pe-semana-charla"></p>
-      <p class="pe-semana-meta" id="pe-semana-meta"></p>
-      <p>Durante la charla diremos la palabra secreta de la noche. Escanea el código o abre el formulario y escríbela junto con tu nombre y tu correo. El registro cuenta el día de la charla, durante el horario del evento.</p>
-      <div class="pe-semana-acciones">
-        <a class="pe-boton" id="pe-semana-form" href="#" target="_blank" rel="noopener">Abrir el formulario</a>
-        <button type="button" class="pe-boton pe-boton-claro" id="pe-semana-proyectar">Proyectar el código</button>
+      <div id="pe-semana-anuncio">
+        <p class="pe-semana-charla">Comenzamos en febrero de 2027</p>
+        <p>Ya tenemos todo listo para que empieces a usar tu Pasaporte Estelar. Desde la primera charla, aquí encontrarás cada semana el formulario de registro y su código QR.</p>
+        <p class="pe-semana-meta" id="pe-semana-proxima"></p>
+        <div class="pe-semana-acciones">
+          <a class="pe-boton" href="mi-pasaporte.html#demo">Ver un pasaporte de ejemplo</a>
+          <a class="pe-boton pe-boton-claro" href="#pe-como">Cómo funciona</a>
+        </div>
+      </div>
+      <div id="pe-semana-activo" hidden>
+        <p class="pe-semana-charla" id="pe-semana-charla"></p>
+        <p class="pe-semana-meta" id="pe-semana-meta"></p>
+        <p>Durante la charla diremos la palabra secreta de la noche. Escanea el código o abre el formulario y escríbela junto con tu nombre y tu correo. El registro cuenta el día de la charla, durante el horario del evento.</p>
+        <div class="pe-semana-acciones">
+          <a class="pe-boton" id="pe-semana-form" href="#" target="_blank" rel="noopener">Abrir el formulario</a>
+          <button type="button" class="pe-boton pe-boton-claro" id="pe-semana-proyectar">Proyectar el código</button>
+        </div>
       </div>
     </div>
-    <div class="pe-qr" id="pe-semana-qr"></div>
+    <div class="pe-qr" id="pe-semana-qr" hidden></div>
   </div>
 </div>
 <div class="pe-proyeccion" id="pe-proyeccion" role="dialog" aria-modal="true" aria-labelledby="pe-proy-titulo" hidden>
@@ -43,7 +54,7 @@
 <div class="pe-papel">
  <div class="pe-in">
 
-  <div class="pe-uso">
+  <div class="pe-uso" id="pe-como">
     <div>
       <h3>Cómo sellar tu pasaporte</h3>
       <ol class="pe-pasos">
@@ -78,7 +89,6 @@
       <h3>Puntos extra</h3>
       <p>Para el ranking de la temporada también cuenta:</p>
       <ul class="pe-filas">
-        <li><span>Traer a alguien que venga por primera vez</span><b>+2</b></li>
         <li><span>Compartir una foto del evento en redes</span><b>+1</b></li>
       </ul>
     </div>
@@ -88,6 +98,7 @@
         <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7c4-1.5 8-1.5 12 1 4-2.5 8-2.5 12-1v18c-4-1.5-8-1.5-12 1-4-2.5-8-2.5-12-1z"/><path d="M16 8v18"/></svg>Libros de astronomía</li>
         <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="1.5"/><path d="M17 11v10M20 12h6M20 16h6M20 20h4"/><path d="M6 19l3-4 3 3 2-2"/></svg>Postales del Observatorio</li>
         <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 26h22M8 26V15a8 8 0 0 1 16 0v11"/><path d="M16 7v8l5-3"/></svg>Visitas guiadas al Observatorio</li>
+        <li><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="5" y="13" width="22" height="14" rx="1"/><path d="M3 9h26v4H3zM16 9v18"/><path d="M16 9c-2-4-7-5-7-2s5 2 7 2c2 0 7 1 7-2s-5-2-7 2z"/></svg>Y otras sorpresas</li>
       </ul>
       <p style="margin-top:16px">Se entregan en la última charla a los primeros puestos del ranking y en una rifa final. A la rifa entran quienes tengan al menos 6 sellos, y cada sello es un boleto: aunque llegues a mitad de temporada, tienes opción.</p>
     </div>

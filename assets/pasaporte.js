@@ -49,22 +49,36 @@
     return (hh % 12 || 12) + ":" + mm + (hh < 12 ? " a. m." : " p. m.");
   }
 
+  function diasHasta(iso) {
+    var p = iso.split("-");
+    var dia = new Date(+p[0], +p[1] - 1, +p[2]);
+    var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+    return Math.round((dia - hoy) / 86400000);
+  }
+
+  /* Sin charla en los próximos 6 días se ve el anuncio; con charla, el formulario y su QR. */
   function mostrarSemana(s) {
-    var bloque = document.getElementById("pe-semana");
-    if (!bloque || !s || !s.formulario) return;
+    if (!document.getElementById("pe-semana") || !s || !s.fecha) return;
+    var cuando = fechaLarga(s.fecha) + (s.horaInicio ? ", " + hora(s.horaInicio) : "");
+    var faltan = diasHasta(s.fecha);
+    if (!s.formulario || faltan > 6 || faltan < 0) {
+      document.getElementById("pe-semana-proxima").textContent = (s.n === 1 ? "Primera charla: " : "Próxima charla: ") + cuando + (s.titulo ? "\n" + s.titulo : "");
+      return;
+    }
     var titulo = "Charla " + s.n + (s.titulo ? ": " + s.titulo : "");
     document.getElementById("pe-semana-charla").textContent = titulo;
-    var meta = [];
-    if (s.fecha) meta.push(fechaLarga(s.fecha) + (s.horaInicio ? ", " + hora(s.horaInicio) + (s.horaFin ? " a " + hora(s.horaFin) : "") : ""));
+    var meta = [fechaLarga(s.fecha) + (s.horaInicio ? ", " + hora(s.horaInicio) + (s.horaFin ? " a " + hora(s.horaFin) : "") : "")];
     if (s.ponente) meta.push(s.ponente);
     document.getElementById("pe-semana-meta").textContent = meta.join("\n");
-    var enlace = document.getElementById("pe-semana-form");
-    enlace.href = s.formulario;
+    document.getElementById("pe-semana-form").href = s.formulario;
     var svg = qrSVG(s.formulario);
-    document.getElementById("pe-semana-qr").innerHTML = svg + '<p>Charla ' + s.n + "</p>";
+    var qr = document.getElementById("pe-semana-qr");
+    qr.innerHTML = svg + "<p>Charla " + s.n + "</p>";
+    qr.hidden = false;
     document.getElementById("pe-proy-titulo").textContent = titulo;
     document.getElementById("pe-proy-qr").innerHTML = svg;
-    bloque.hidden = false;
+    document.getElementById("pe-semana-anuncio").hidden = true;
+    document.getElementById("pe-semana-activo").hidden = false;
 
     var proy = document.getElementById("pe-proyeccion");
     var abrir = document.getElementById("pe-semana-proyectar");
