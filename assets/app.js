@@ -39,3 +39,27 @@ document.querySelectorAll('iframe[data-youtube-src]').forEach(frame=>{
   box.append(message,online,direct);frame.replaceWith(box);
  }
 });
+
+// Jueves bajo las estrellas: reproducir cada conferencia dentro de la página.
+// Sin JavaScript, la miniatura sigue enlazando al video en YouTube.
+document.querySelectorAll('.talk-image[href*="youtube.com/watch?v="]').forEach(link=>{
+  const id=new URL(link.href).searchParams.get('v');
+  if(!id)return;
+  const title=link.querySelector('img')?.alt||'Conferencia';
+  link.setAttribute('aria-label',(isEnglish?'Play here: ':'Reproducir aquí: ')+title);
+  link.addEventListener('click',event=>{
+    if(event.ctrlKey||event.metaKey||event.shiftKey||event.button===1)return;
+    event.preventDefault();
+    const frame=document.createElement('iframe');
+    frame.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+    frame.title=title;
+    frame.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+    frame.allowFullscreen=true;
+    frame.referrerPolicy='strict-origin-when-cross-origin';
+    const box=document.createElement('div');
+    box.className='talk-image talk-player';
+    box.appendChild(frame);
+    link.replaceWith(box);
+    frame.focus();
+  });
+});
