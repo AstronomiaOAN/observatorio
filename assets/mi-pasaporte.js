@@ -132,7 +132,7 @@
 
   /* ---------- Pasaporte ---------- */
   function pasaporte(d, persona, esDemo, clave) {
-    document.title = "Pasaporte de " + persona.nombre + " · OAN Colombia";
+    document.title = "Pasaporte de " + (persona.corto || persona.nombre) + " · OAN Colombia";
     var foto = leerFoto(clave);
     raiz.innerHTML =
       '<div id="pe-libro"></div>' +
