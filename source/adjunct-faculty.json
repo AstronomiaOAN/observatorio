@@ -1,6 +1,6 @@
 {
   "source": "Listado de docentes adjuntos suministrado por el OAN",
-  "updated": "2026-11-07",
+  "updated": "2026-12-17",
   "appointments": [
     {
       "name": "Juan Carlos Martínez Oliveros",
@@ -108,11 +108,35 @@
       "courses": "Astrofísica Computacional  2028035-01, codirección de tesis 2018969-01"
     },
     {
-      "name": "Juan Sebastian Castellanos",
+      "name": "Juan Sebastián Castellanos Durán",
       "period": "2026-2",
       "start": "2026-08-27",
       "end": "2026-12-16",
       "courses": "Astrofísica 2018038-01, codirección de tesis 2018969-01"
+    },
+    {
+      "name": "Andrés Balaguera Antolínez",
+      "period": "2027-1",
+      "start": "2027-02-01",
+      "end": "2027-06-04",
+      "courses": "Tópicos selectos en Astronomía y Astrofísica 2029203-01 (modalidad virtual)",
+      "resolution": "Resolución 3449 de 2026, Decanatura de la Facultad de Ciencias"
+    },
+    {
+      "name": "Jonhatan Herney Bernal Salinas",
+      "period": "2027-1",
+      "start": "2027-02-01",
+      "end": "2027-06-04",
+      "courses": "Temas selectos en Enseñanza de la Astronomía 2024622-01",
+      "resolution": "Resolución 3450 de 2026, Decanatura de la Facultad de Ciencias"
+    },
+    {
+      "name": "Juan Sebastián Castellanos Durán",
+      "period": "2027-1",
+      "start": "2027-02-01",
+      "end": "2027-06-04",
+      "courses": "Estructura Estelar 2018042-01 (clase híbrida), codirección de tesis 2018969-01",
+      "resolution": "Resolución 3451 de 2026, Decanatura de la Facultad de Ciencias"
     }
   ]
 }
