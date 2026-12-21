@@ -1,7 +1,8 @@
 /* Service worker de la app del OAN: funciona sin conexión con la última versión descargada. */
-const VERSION = 'oan-app-v1';
-const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest', 'data/es.json', 'data/en.json',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', '../assets/logo-oan-fondo-oscuro.png',
+const VERSION = 'oan-app-v2';
+const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest', 'data/es.json', 'data/en.json', 'data/cielo.json',
+  'fonts/atkinson-hyperlegible-latin-400-normal.woff2', 'fonts/atkinson-hyperlegible-latin-700-normal.woff2', 'fonts/atkinson-hyperlegible-latin-400-italic.woff2',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', '../assets/logo-oan.png',
   '../assets/favicon.svg', '../assets/fonts/big-shoulders-display-latin-800-normal.woff2', '../assets/fonts/big-shoulders-display-latin-600-normal.woff2',
   ...['historic', 'sede-academica', 'domo-planetario', 'solar', 'pillars', 'rho-ophiuchi', 'deep-field', 'galaxy-m74', 'abell2744',
     'observatory-garden', 'isleia-blue', 'cosmic-cliffs', 'campus', 'observatory-archive-restored', 'espectra-cover'].map(n => `img/${n}.webp`)];

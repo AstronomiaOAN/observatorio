@@ -6,12 +6,16 @@ App web instalable (PWA) del Observatorio Astronómico Nacional de Colombia. Se 
 - **Android (Chrome):** menú ⋮ → «Instalar app» (o el botón «Instalar app» en la pestaña Más).
 - **iPhone (Safari):** botón Compartir → «Añadir a pantalla de inicio».
 
+## Diseño
+
+Sistema visual «cianotipo»: papel frío, tinta azul de Prusia y fotografías viradas al azul, en referencia al proceso fotográfico del archivo y el cuarto oscuro del Observatorio. Tipografías: Big Shoulders Display (titulares y cifras, ya usada en el portal) y Atkinson Hyperlegible (texto, licencia SIL OFL, en `fonts/`). La portada es un planisferio del cielo de Bogotá calculado en el teléfono con el catálogo Hipparcos (`data/cielo.json`, a partir de d3-celestial de Olaf Frohn, licencia BSD-3-Clause). Respeta el modo oscuro del teléfono.
+
 ## Qué incluye
 
-- **Inicio:** cielo animado, fase de la Luna y horas de amanecer y atardecer en Bogotá (calculadas en el teléfono), accesos rápidos, sedes, últimas charlas, eventos y comunidad.
-- **Explorar:** las 16 páginas del portal (profesores, academia, investigación, laboratorios, instrumentos, visitas, patrimonio, divulgación, Jueves, eSPECTRA, medios, isleIA, eventos, egresados, amigos, fuentes) con su contenido completo, índice de secciones y botón para compartir.
+- **Inicio:** planisferio del cielo de Bogotá con control de hora, fase de la Luna, salida y puesta del Sol, charlas recientes, sedes y encuentros.
+- **Índice:** las 16 páginas del portal (profesores, academia, investigación, laboratorios, instrumentos, visitas, patrimonio, divulgación, Jueves, eSPECTRA, medios, isleIA, eventos, egresados, amigos, fuentes) con su contenido completo, índice de secciones y botón para compartir.
 - **Charlas:** las conferencias de Jueves bajo las estrellas con búsqueda, filtro por año y charlas guardadas.
-- **Visítanos:** solicitar visita, llamar, escribir, cómo llegar, horarios y preguntas frecuentes.
+- **Visitar:** solicitar visita, llamar, escribir, cómo llegar, horarios y preguntas frecuentes.
 - **Más:** idioma, instalación, Pasaporte Estelar, FACSAT-2, contacto y redes.
 - Búsqueda en todo el contenido, versión en español e inglés y funcionamiento sin conexión.
 

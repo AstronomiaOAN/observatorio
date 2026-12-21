@@ -111,6 +111,9 @@ def clean(node, lang):
         if t.name == 'img':
             t['src'] = asset(t.get('src'))
             t['loading'] = 'lazy'
+    # la app marca los enlaces externos con su propio icono
+    for tx in node.find_all(string=re.compile('↗')):
+        tx.replace_with(re.sub(r'\s*↗', '', str(tx)))
     # quitar contenedores vacíos
     for t in reversed(node.find_all(['div', 'span', 'p', 'section', 'article'])):
         if not t.get_text(strip=True) and not t.find('img'):
