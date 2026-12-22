@@ -25,7 +25,7 @@
   --sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);
 }
 @media (prefers-color-scheme:dark){
-  :root{--paper:#0b1f45;--paper2:#10295a;--ink:#eef3fa;--prussian:#9dbdf0;--sky:#081a3d;--rule:#2b4a80;--soft:#a9bddb}
+  :root{--paper:#000;--paper2:#161616;--ink:#fff;--prussian:#a9c6f5;--sky:#000;--rule:#333;--soft:#d0d0d0}
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{background:var(--paper)}
@@ -67,7 +67,7 @@ body.ready #splash{opacity:0;visibility:hidden}
 .tabbar{position:fixed;inset:auto 0 0;z-index:30;height:calc(var(--tab) + var(--sb));padding-bottom:var(--sb);display:grid;grid-template-columns:repeat(5,1fr);background:var(--paper);border-top:1px solid var(--rule)}
 .tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--soft)}
 .tabbar a.on{color:var(--paper);background:var(--prussian)}
-@media (prefers-color-scheme:dark){.tabbar a.on{color:#0b1f45}}
+@media (prefers-color-scheme:dark){.tabbar a.on{color:#000}}
 
 main{padding:calc(var(--top) + var(--st)) 0 calc(var(--tab) + var(--sb) + 40px);min-height:100vh;outline:0}
 .pad{padding-left:20px;padding-right:20px}
@@ -90,7 +90,7 @@ main{padding:calc(var(--top) + var(--st)) 0 calc(var(--tab) + var(--sb) + 40px);
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;font-weight:700;font-size:16px;background:var(--prussian);color:var(--paper);border:2px solid var(--prussian)}
 .btn.line{background:transparent;color:var(--prussian)}
 .btn svg{width:19px;height:19px}
-@media (prefers-color-scheme:dark){.btn{color:#0b1f45}.btn.line{color:var(--prussian)}}
+@media (prefers-color-scheme:dark){.btn{color:#000}.btn.line{color:var(--prussian)}}
 
 /* secciones con filete */
 .part{margin-top:40px;padding:0 20px}
@@ -239,7 +239,7 @@ main{padding:calc(var(--top) + var(--st)) 0 calc(var(--tab) + var(--sb) + 40px);
 .do b{display:block}.do span{font-size:14.5px;color:var(--soft)}
 .do.main{background:var(--prussian);color:var(--paper);padding:18px 16px;border:0;margin-bottom:6px}
 .do.main svg,.do.main span{color:var(--paper)}
-@media (prefers-color-scheme:dark){.do.main,.do.main svg,.do.main span{color:#0b1f45}}
+@media (prefers-color-scheme:dark){.do.main,.do.main svg,.do.main span{color:#000}}
 
 /* más */
 .install{margin:24px 20px 0;padding:18px;background:var(--paper2)}
@@ -293,7 +293,7 @@ main{padding:calc(var(--top) + var(--st)) 0 calc(var(--tab) + var(--sb) + 40px);
 .pass-promo .stamps svg{width:62px;height:62px;background:#fbf7ee;border-radius:50%;padding:2px}
 .pass-promo .go{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .pass-promo .go svg{width:16px;height:16px}
-@media (prefers-color-scheme:dark){.pass-promo{color:#0b1f45}}
+@media (prefers-color-scheme:dark){.pass-promo{color:#000}}
 
 /* planisferio dentro de una sección */
 .part .planis{margin:0 -20px}
@@ -422,7 +422,7 @@ main{padding:calc(var(--top) + var(--st)) 0 calc(var(--tab) + var(--sb) + 40px);
 /* recordatorio de la próxima charla */
 .today .remind{display:flex;align-items:center;gap:8px;justify-content:center;font-weight:700;color:var(--paper);background:var(--prussian);border:0;margin:10px 0 0;padding:12px}
 .today .remind svg{width:19px;height:19px}
-@media (prefers-color-scheme:dark){.today .remind{color:#0b1f45}}
+@media (prefers-color-scheme:dark){.today .remind{color:#000}}
 #ppCal .star{color:var(--prussian)}
 
 /* imagen al comienzo de cada pestaña */
