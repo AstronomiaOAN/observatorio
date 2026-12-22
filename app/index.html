@@ -15,8 +15,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/logo-64.png" type="image/png">
 <link rel="apple-touch-icon" href="icons/logo-apple-180.png">
-<link rel="preload" href="../assets/fonts/big-shoulders-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/atkinson-hyperlegible-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ancizar-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ancizar-sans-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/pasaporte.css">
 <link rel="stylesheet" href="app.css">
 <script>window.PASAPORTE_RAIZ = "../";</script>
@@ -35,6 +35,7 @@
     <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-oan-fondo-oscuro.png"><img src="../assets/logo-oan.png" alt="Observatorio Astronómico Nacional de Colombia" width="47" height="44"></picture><span id="brandSub">Observatorio Astronómico Nacional</span>
   </a>
   <span class="top-title" id="topTitle"></span>
+  <button class="icon-btn" id="nightBtn" aria-label="Modo nocturno con luz roja" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 8 8 6 6 0 0 1-8-8z"/></svg></button>
   <button class="icon-btn" id="langBtn" aria-label="Cambiar idioma">EN</button>
   <button class="icon-btn" id="searchBtn" aria-label="Buscar"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
 </header>
