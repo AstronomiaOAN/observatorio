@@ -215,7 +215,7 @@ def build(lang):
         if f.exists():
             out['pages'][slug] = page_data(f, lang)
     # Nombres que la app muestra distinto al sitio.
-    nombres = {'es': {'espectra': 'Revista eSPECTRA'}, 'en': {'espectra': 'eSPECTRA Magazine'}}[lang]
+    nombres = {'es': {'espectra': 'Revista eSPECTRA'}, 'en': {'espectra': 'eSPECTRA Journal'}}[lang]
     for slug, nombre in nombres.items():
         if slug in out['pages']:
             out['pages'][slug]['title'] = out['pages'][slug]['h1'] = nombre
