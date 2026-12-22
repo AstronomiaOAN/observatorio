@@ -760,8 +760,8 @@ function passport() {
   const niveles = PP?.DEMO?.niveles || [];
   view.innerHTML = `<section class="pp-hero"><img src="../assets/mapa-celeste-azul.svg" alt=""><h1>${t('promo_t')}</h1><p class="lead">${t('pp_lead')}</p><div class="stamps">${PP ? [1, 4, 7, 10].map(n => PP.selloSVG(n, PP.tinta(n))).join('') : ''}</div></section>
   <section class="pp-card week"><h2>${t('pp_week')}</h2><div id="ppWeek"><p>${t('pp_week_none')}</p></div></section>
-  <section class="pp-card" id="ppCal" hidden></section>
   <div class="pp-card" id="ppMine"></div>
+  <section class="pp-card" id="ppCal" hidden></section>
   <section class="pp-card"><h2>${t('pp_how')}</h2><ol class="pp-steps">${t('pp_steps').map(([a, b]) => `<li><div><b>${a}</b><span>${b}</span></div></li>`).join('')}</ol></section>
   <section class="pp-card"><h2>${t('pp_levels')}</h2><p>${t('pp_levels_d')}</p><div class="pp-levels">${niveles.map((n, i) => `<div>${esc(n.nombre)}<span>${t('pp_range')(n.desde, niveles[i + 1] ? niveles[i + 1].desde - 1 : 12)}</span></div>`).join('')}</div><p style="margin-top:12px">${t('pp_extra')}</p></section>
   <section class="pp-card"><h2>${t('pp_prizes')}</h2><div class="pp-prizes">${t('pp_prize_list').map(p => `<div>${p}</div>`).join('')}</div><p style="margin-top:12px">${t('pp_prizes_d')}</p></section>
