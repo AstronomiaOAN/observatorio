@@ -2,7 +2,24 @@
 (() => {
 'use strict';
 const SITE = 'https://astronomiaoan.co/observatorio/';
-const LAT = 4.6383, LON = -74.0833; // 04° 38′ N, 74° 05′ O
+/* Lugares para el mapa del cielo: el Observatorio en Bogotá, las capitales departamentales y sitios de cielo oscuro.
+   Toda Colombia comparte la hora UTC−5. */
+const PLACES = [
+  ['Bogotá (Observatorio)', 4.6383, -74.0833],
+  ['Arauca', 7.0847, -70.7591], ['Armenia', 4.5339, -75.6811], ['Barranquilla', 10.9685, -74.7813], ['Bucaramanga', 7.1193, -73.1227],
+  ['Cali', 3.4516, -76.532], ['Cartagena', 10.391, -75.4794], ['Cúcuta', 7.8939, -72.5078], ['Florencia', 1.6144, -75.6062],
+  ['Ibagué', 4.4389, -75.2322], ['Inírida', 3.8653, -67.9239], ['Leticia', -4.2153, -69.9406], ['Manizales', 5.0703, -75.5138],
+  ['Medellín', 6.2442, -75.5812], ['Mitú', 1.2536, -70.2346], ['Mocoa', 1.1528, -76.646], ['Montería', 8.7479, -75.8814],
+  ['Neiva', 2.9273, -75.2819], ['Pasto', 1.2136, -77.2811], ['Pereira', 4.8133, -75.6961], ['Popayán', 2.4448, -76.6147],
+  ['Puerto Carreño', 6.189, -67.4859], ['Quibdó', 5.6947, -76.6611], ['Riohacha', 11.5444, -72.9072], ['San Andrés', 12.5847, -81.7006],
+  ['San José del Guaviare', 2.5729, -72.6459], ['Santa Marta', 11.2408, -74.199], ['Sincelejo', 9.3047, -75.3978], ['Tunja', 5.5353, -73.3678],
+  ['Valledupar', 10.4631, -73.2532], ['Villavicencio', 4.142, -73.6266], ['Yopal', 5.3378, -72.3959],
+  ['Desierto de la Tatacoa', 3.2266, -75.1681], ['Villa de Leyva', 5.6333, -73.5236], ['Punta Gallinas, La Guajira', 12.458, -71.668],
+  ['Providencia', 13.35, -81.37], ['Parque Nacional Chingaza', 4.5167, -73.75], ['Sierra Nevada de El Cocuy', 6.45, -72.3]
+];
+let PLACE = 0, LAT = PLACES[0][1], LON = PLACES[0][2];
+function setPlace(i) { if (!PLACES[i]) i = 0; PLACE = i; LAT = PLACES[i][1]; LON = PLACES[i][2]; }
+const placeName = () => PLACE === 0 ? 'Bogotá' : PLACES[PLACE][0];
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const store = {
@@ -17,14 +34,14 @@ const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '
 const T = {
   es: {
     tab_home: 'Inicio', tab_explore: 'Explorar', tab_pass: 'Pasaporte', tab_talks: 'Charlas', tab_more: 'Más', visit: 'Visitar',
-    brand: 'Observatorio Astronómico Nacional', close: 'Cerrar', search_ph: 'Buscar en el Observatorio', back: 'Volver', lang_btn: 'EN', lang_label: 'Ver en inglés', home: 'Inicio',
-    sky_now: 'El cielo sobre Bogotá, ahora', sky_at: 'El cielo sobre Bogotá a las', now: 'Volver a ahora', sky_hint: 'Desliza para cambiar la hora', sky_day: 'Ahora es de día: así se vería el cielo sin la luz del Sol.',
-    sky_label: 'Mapa del cielo visible desde Bogotá', sky_title: 'Mira el cielo de Bogotá', north: 'N', east: 'E', south: 'S', west: 'O', moon: 'Luna', sun: 'Sol',
+    brand: 'Observatorio Astronómico Nacional', official: 'Página oficial del Observatorio', official_d: 'Facultad de Ciencias, Universidad Nacional de Colombia, sede Bogotá', close: 'Cerrar', search_ph: 'Buscar en el Observatorio', back: 'Volver', lang_btn: 'EN', lang_label: 'Ver en inglés', home: 'Inicio',
+    sky_now: p => `El cielo sobre ${p}, ahora`, sky_at: p => `El cielo sobre ${p} a las`, sky_place: 'Lugar', now: 'Volver a ahora', sky_hint: 'Desliza para cambiar la hora', sky_day: 'Ahora es de día: así se vería el cielo sin la luz del Sol.',
+    sky_label: 'Mapa del cielo visible desde el lugar elegido', sky_title: 'Mira el cielo', north: 'N', east: 'E', south: 'S', west: 'O', moon: 'Luna', sun: 'Sol',
     h1: 'Un lugar para mirar más lejos',
     lead: 'Exploramos el universo, formamos nuevas generaciones y compartimos un patrimonio que une la ciencia con la historia de Colombia.',
     plan: 'Planear una visita', pass_btn: 'Mi Pasaporte Estelar',
     promo_t: 'Pasaporte Estelar', promo_d: 'Doce jueves, doce sellos. Junta sellos en las charlas y gana premios.', promo_go: 'Ver mi pasaporte',
-    today: 'Hoy en Bogotá', illum: n => `${n} % iluminada`, sunrise: 'Sale el Sol', sunset: 'Se oculta el Sol', talks_when: 'Jueves bajo las estrellas', talks_when_d: 'Jueves, 6:30 p. m.', talks_where: 'Auditorio del OAN. Confirma cada sesión en los canales oficiales.',
+    today: p => `Hoy en ${p}`, illum: n => `${n} % iluminada`, sunrise: 'Sale el Sol', sunset: 'Se oculta el Sol', talks_when: 'Jueves bajo las estrellas', talks_when_d: 'Jueves, 6:30 p. m.', talks_where: 'Auditorio del OAN. Confirma cada sesión en los canales oficiales.',
     phases: ['Luna nueva', 'Luna creciente', 'Cuarto creciente', 'Gibosa creciente', 'Luna llena', 'Gibosa menguante', 'Cuarto menguante', 'Luna menguante'],
     latest: 'Charlas recientes', all: 'Ver todas', sites: 'Las dos sedes', events: 'Encuentros', areas: 'Explora el Observatorio',
     hist: 'Sede histórica', hist_d: 'La torre de 1803 y sus instrumentos, en el centro de Bogotá.',
@@ -56,7 +73,7 @@ const T = {
     locale: 'es-CO', months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
     /* Pasaporte Estelar: textos del portal (jueves.html y mi-pasaporte.html) */
     pp_lead: 'Doce jueves, doce sellos. Cada charla a la que vienes al auditorio del OAN queda sellada en tu pasaporte, y quienes más sellos junten se llevan libros, postales y visitas guiadas al Observatorio.',
-    pp_week: 'Registro de esta semana', pp_week_none: 'El formulario de registro y su código QR aparecen aquí la semana de cada charla.', pp_next: 'Próxima charla', pp_first: 'Primera charla', pp_open_form: 'Abrir el formulario', pp_qr: 'Escanea el código en la charla y escribe tu nombre, tu correo y la palabra secreta.', pp_talk: n => `Charla ${n}`,
+    pp_week: 'Registro de esta semana', pp_cal: t => `Calendario de la temporada ${t}`, pp_cal_d: 'Todas las charlas son los jueves a las 6:30 p. m. en el auditorio del OAN.', pp_next_line: (f, n, k) => `Próxima charla (${n} de ${k}): ${f}.`, pp_week_none: 'El formulario de registro y su código QR aparecen aquí la semana de cada charla.', pp_next: 'Próxima charla', pp_first: 'Primera charla', pp_open_form: 'Abrir el formulario', pp_qr: 'Escanea el código en la charla y escribe tu nombre, tu correo y la palabra secreta.', pp_talk: n => `Charla ${n}`,
     pp_mine: 'Mi pasaporte', pp_mine_d: 'Escribe el correo que usaste al escanear el código QR en las charlas.', pp_email: 'nombre@correo.com', pp_see: 'Ver mis sellos', pp_demo: 'Ver un pasaporte de ejemplo',
     pp_privacy: 'Tu correo no se envía a ningún lado: se convierte en un código dentro de tu teléfono.', pp_bad: 'Escribe el correo completo, por ejemplo nombre@correo.com.',
     pp_looking: 'Buscando tu pasaporte…', pp_notfound: 'No encontramos sellos para ese correo. Revisa que sea el mismo que usaste al escanear el código. Si fuiste a tu primera charla hace poco, tu sello aparecerá en la próxima actualización.',
@@ -73,14 +90,14 @@ const T = {
   },
   en: {
     tab_home: 'Home', tab_explore: 'Explore', tab_pass: 'Passport', tab_talks: 'Talks', tab_more: 'More', visit: 'Visit',
-    brand: 'National Astronomical Observatory', close: 'Close', search_ph: 'Search the Observatory', back: 'Back', lang_btn: 'ES', lang_label: 'View in Spanish', home: 'Home',
-    sky_now: 'The sky over Bogotá, now', sky_at: 'The sky over Bogotá at', now: 'Back to now', sky_hint: 'Slide to change the time', sky_day: 'It is daytime: this is the sky without the Sun’s glare.',
-    sky_label: 'Map of the sky visible from Bogotá', sky_title: 'Look at Bogotá’s sky', north: 'N', east: 'E', south: 'S', west: 'W', moon: 'Moon', sun: 'Sun',
+    brand: 'National Astronomical Observatory', official: 'Official Observatory page', official_d: 'Faculty of Science, Universidad Nacional de Colombia, Bogotá (in Spanish)', close: 'Close', search_ph: 'Search the Observatory', back: 'Back', lang_btn: 'ES', lang_label: 'View in Spanish', home: 'Home',
+    sky_now: p => `The sky over ${p}, now`, sky_at: p => `The sky over ${p} at`, sky_place: 'Place', now: 'Back to now', sky_hint: 'Slide to change the time', sky_day: 'It is daytime: this is the sky without the Sun’s glare.',
+    sky_label: 'Map of the sky visible from the chosen place', sky_title: 'Look at the sky', north: 'N', east: 'E', south: 'S', west: 'W', moon: 'Moon', sun: 'Sun',
     h1: 'A place to look further',
     lead: 'We explore the universe, educate new generations and share a heritage that connects science with Colombia’s history.',
     plan: 'Plan a visit', pass_btn: 'My Star Passport',
     promo_t: 'Star Passport', promo_d: 'Twelve Thursdays, twelve stamps. Collect stamps at the talks and win prizes.', promo_go: 'See my passport',
-    today: 'Today in Bogotá', illum: n => `${n}% illuminated`, sunrise: 'Sunrise', sunset: 'Sunset', talks_when: 'Thursdays under the Stars', talks_when_d: 'Thursdays, 6:30 p.m.', talks_where: 'OAN auditorium. Check each session on the official channels.',
+    today: p => `Today in ${p}`, illum: n => `${n}% illuminated`, sunrise: 'Sunrise', sunset: 'Sunset', talks_when: 'Thursdays under the Stars', talks_when_d: 'Thursdays, 6:30 p.m.', talks_where: 'OAN auditorium. Check each session on the official channels.',
     phases: ['New Moon', 'Waxing crescent', 'First quarter', 'Waxing gibbous', 'Full Moon', 'Waning gibbous', 'Last quarter', 'Waning crescent'],
     latest: 'Recent talks', all: 'See all', sites: 'Two locations', events: 'Meetings', areas: 'Explore the Observatory',
     hist: 'Historic observatory', hist_d: 'The 1803 tower and its instruments, in central Bogotá.',
@@ -111,7 +128,7 @@ const T = {
     sr_pages: 'Page', sr_talk: 'Talk', sr_event: 'Meeting', suggestions: ['Black holes', 'Moon', 'Visits', 'Passport', 'Cúmulo', 'Thesis', 'Telescope', 'Sun'],
     locale: 'en-GB', months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     pp_lead: 'Twelve Thursdays, twelve stamps. Every talk you attend in the OAN auditorium is stamped in your passport, and those with the most stamps win books, postcards and guided visits to the Observatory.',
-    pp_week: 'This week’s check-in', pp_week_none: 'The check-in form and its QR code appear here in the week of each talk.', pp_next: 'Next talk', pp_first: 'First talk', pp_open_form: 'Open the form', pp_qr: 'Scan the code at the talk and enter your name, email and the secret word.', pp_talk: n => `Talk ${n}`,
+    pp_week: 'This week’s check-in', pp_cal: t => `Season ${t} calendar`, pp_cal_d: 'All talks are on Thursdays at 6:30 p.m. in the OAN auditorium.', pp_next_line: (f, n, k) => `Next talk (${n} of ${k}): ${f}.`, pp_week_none: 'The check-in form and its QR code appear here in the week of each talk.', pp_next: 'Next talk', pp_first: 'First talk', pp_open_form: 'Open the form', pp_qr: 'Scan the code at the talk and enter your name, email and the secret word.', pp_talk: n => `Talk ${n}`,
     pp_mine: 'My passport', pp_mine_d: 'Enter the email you used when you scanned the QR code at the talks.', pp_email: 'name@email.com', pp_see: 'See my stamps', pp_demo: 'See a sample passport',
     pp_privacy: 'Your email is not sent anywhere: it becomes a code on your phone.', pp_bad: 'Enter the full email, for example name@email.com.',
     pp_looking: 'Looking for your passport…', pp_notfound: 'We found no stamps for that email. Check that it is the one you used to scan the code. If you went to your first talk recently, your stamp will appear in the next update.',
@@ -130,12 +147,13 @@ const T = {
 
 /* ---------- páginas y áreas ---------- */
 const PAGES = {
-  profesores: { img: 'abell2744', g: 'conoce' }, academia: { img: 'deep-field', g: 'ciencia' }, investigacion: { img: 'pillars', g: 'ciencia' },
-  egresados: { img: 'observatory-garden', g: 'ciencia' }, laboratorios: { img: 'sede-academica', g: 'observa' }, instrumentos: { img: 'campus', g: 'observa' },
-  servicios: { img: 'domo-planetario', g: 'observa' }, patrimonio: { img: 'observatory-archive-restored', g: 'historia' },
-  divulgacion: { img: 'solar', g: 'divulga' }, jueves: { img: 'rho-ophiuchi', g: 'divulga' }, espectra: { img: 'espectra-cover', g: 'divulga' },
-  medios: { img: 'galaxy-m74', g: 'divulga' }, isleia: { img: 'isleia-blue', g: 'divulga' },
-  eventos: { img: 'cosmic-cliffs', g: 'comunidad' }, amigos: { img: 'historic', g: 'comunidad' }, fuentes: { img: 'deep-field', g: 'comunidad' }
+  // Cada página tiene una imagen propia, distinta de las que ya aparecen dentro de su contenido.
+  profesores: { img: 'galaxy-m74', g: 'conoce' }, academia: { img: 'abell2744', g: 'ciencia' }, investigacion: { img: 'cosmic-cliffs', g: 'ciencia' },
+  egresados: { img: 'deep-field', g: 'ciencia' }, laboratorios: { img: 'sede-academica', g: 'observa' }, instrumentos: { img: 'campus', g: 'observa' },
+  servicios: { img: 'sede-historica', g: 'observa' }, patrimonio: { img: 'observatory-garden', g: 'historia' },
+  divulgacion: { img: 'solar', g: 'divulga' }, jueves: { img: 'rho-ophiuchi', g: 'divulga' }, espectra: { img: 'pillars', g: 'divulga' },
+  medios: { img: 'domo-planetario', g: 'divulga' }, isleia: { img: 'isleia-blue', g: 'divulga' },
+  eventos: { img: 'historic', g: 'comunidad' }, amigos: { img: 'observatory-archive', g: 'comunidad' }, fuentes: { img: '', g: 'comunidad' }
 };
 const FILTERS = {
   investigacion: { item: '.publication', group: '.publication-year', facet: el => el.querySelector('.pub-meta span')?.textContent },
@@ -165,7 +183,7 @@ const logo = (cls, w = 150) => `<picture><source media="(prefers-color-scheme: d
 const kind = slug => 'k-' + (PAGES[slug]?.g || 'observa');
 
 /* ---------- estado ---------- */
-let lang = store.get('lang', (navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es');
+let lang = store.get('lang', 'es');
 let DATA = null, SKY = null, INDEX = null, deferredInstall = null;
 const t = k => T[lang][k];
 const favs = new Set(store.get('favs', []));
@@ -190,7 +208,7 @@ function fmtDate(iso, long = false) {
 }
 function dateCol(iso) {
   const d = new Date(iso + 'T12:00:00'); if (isNaN(d)) return '<span class="date"></span>';
-  return `<span class="date"><b>${d.getDate()}</b><span>${t('months')[d.getMonth()]} ${String(d.getFullYear()).slice(2)}</span></span>`;
+  return `<span class="date"><b>${d.getDate()}</b><span>${t('months')[d.getMonth()]} ${d.getFullYear()}</span></span>`;
 }
 const vid = k => `<a class="vid" href="${esc(k.url)}" target="_blank" rel="noopener"><div class="th"><img src="${esc(k.thumb)}" alt="" loading="lazy"><i>${ic('play')}</i>${k.duration ? `<em>${esc(k.duration)}</em>` : ''}</div><h3>${esc(k.title)}</h3><p>${esc(k.who)}</p></a>`;
 function talkRow(k) {
@@ -204,7 +222,7 @@ function eventRow(e) {
 }
 function pageRow(slug) {
   const p = DATA.pages[slug]; if (!p) return '';
-  return `<li class="${kind(slug)}"><a href="#/p/${slug}"><span class="th"><img src="${img(PAGES[slug].img)}" alt="" loading="lazy"></span><div><div class="t">${esc(p.title)}</div><div class="s">${esc(p.intro)}</div></div>${ic('chev', 'go')}</a></li>`;
+  return `<li class="${kind(slug)}"><a href="#/p/${slug}"><span class="th">${PAGES[slug].img ? `<img src="${img(PAGES[slug].img)}" alt="" loading="lazy">` : ''}</span><div><div class="t">${esc(p.title)}</div><div class="s">${esc(p.intro)}</div></div>${ic('chev', 'go')}</a></li>`;
 }
 
 /* ---------- astronomía ---------- */
@@ -307,10 +325,19 @@ function setTop({ title = '', sub = false, tab = '', k = '' }) {
 }
 const stampsHTML = (ns, cls = '') => window.Pasaporte ? ns.map((n, i) => `<span style="${cls ? '' : `left:${[0, 46, 14][i]}px;top:${[0, 26, 58][i]}px;`}transform:rotate(${Pasaporte.giro(n)}deg);display:block;${cls ? '' : 'position:absolute'}">${Pasaporte.selloSVG(n, ['#2a0b3d', '#4b3a99', '#b8322b'][i % 3])}</span>`).join('') : '';
 
+function todayHTML() {
+  const m = moonPhase(), sv = sunEvents();
+  return `<header><h2 class="d3">${t('today')(placeName())}</h2></header>
+    <div class="today">
+      <div class="wide moon">${moonGlyph(m.frac, 44)}<div><small>${t('illum')(Math.round(m.illum * 100))}</small><b>${esc(m.name)}</b></div></div>
+      <div class="rise"><small>${t('sunrise')}</small><b>${sv.rise ? fmtTime(sv.rise) : ''}</b></div>
+      <div class="set"><small>${t('sunset')}</small><b>${sv.set ? fmtTime(sv.set) : ''}</b></div>
+      <a class="wide thu" href="#/pasaporte" style="display:block"><small>${t('talks_when')}</small><b>${t('talks_when_d')}</b><small id="nextTalk">${t('talks_where')}</small></a>
+    </div>`;
+}
 function home() {
   setTop({ tab: 'home' });
   document.title = 'OAN';
-  const m = moonPhase(), sv = sunEvents();
   const area = (slug, big) => { const p = DATA.pages[slug]; return p ? `<a class="area ${kind(slug)}${big ? ' big' : ''}" href="#/p/${slug}"><img src="${img(PAGES[slug].img)}" alt="" loading="lazy"><h3>${esc(p.title)}</h3><p>${esc(p.intro)}</p></a>` : ''; };
   view.innerHTML = `
   <section class="hero">
@@ -320,19 +347,14 @@ function home() {
     <div class="actions"><a class="btn" href="#/visitar">${ic('pin')}${t('plan')}</a><a class="btn line" href="#/pasaporte">${ic('star')}${t('pass_btn')}</a></div>
   </section>
   <section class="part"><header><h2 class="d3">${t('sky_title')}</h2></header>
+    <label class="field place">${ic('pin')}<span class="sr-only">${t('sky_place')}</span><select id="skyPlace" aria-label="${esc(t('sky_place'))}">${PLACES.map((p, i) => `<option value="${i}"${i === PLACE ? ' selected' : ''}>${esc(p[0])}</option>`).join('')}</select></label>
     <div class="planis"><canvas role="img" aria-label="${esc(t('sky_label'))}"></canvas>
-      <div class="cap"><div><p id="skyTitle">${t('sky_now')}</p><strong id="skyTime"></strong></div><button class="now" id="skyNow" aria-pressed="false" hidden>${t('now')}</button></div>
+      <div class="cap"><div><p id="skyTitle">${t('sky_now')(placeName())}</p><strong id="skyTime"></strong></div><button class="now" id="skyNow" aria-pressed="false" hidden>${t('now')}</button></div>
       <input type="range" id="skyHour" min="-12" max="12" step="0.25" value="0" aria-label="${esc(t('sky_hint'))}">
       <div class="scale"><span>−12 h</span><span>${t('sky_hint')}</span><span>+12 h</span></div>
       <p class="note" id="skyDay" hidden>${t('sky_day')}</p></div>
   </section>
-  <section class="part"><header><h2 class="d3">${t('today')}</h2></header>
-    <div class="today">
-      <div class="wide moon">${moonGlyph(m.frac, 44)}<div><small>${t('illum')(Math.round(m.illum * 100))}</small><b>${esc(m.name)}</b></div></div>
-      <div class="rise"><small>${t('sunrise')}</small><b>${sv.rise ? fmtTime(sv.rise) : ''}</b></div>
-      <div class="set"><small>${t('sunset')}</small><b>${sv.set ? fmtTime(sv.set) : ''}</b></div>
-      <a class="wide thu" href="#/charlas" style="display:block"><small>${t('talks_when')}</small><b>${t('talks_when_d')}</b><small>${t('talks_where')}</small></a>
-    </div></section>
+  <section class="part" id="today">${todayHTML()}</section>
   <section class="part"><a class="pass-promo" href="#/pasaporte"><div><h2>${t('promo_t')}</h2><p>${t('promo_d')}</p><span class="go">${t('promo_go')}${ic('chev')}</span></div><div class="stamps">${stampsHTML([3, 7, 12])}</div></a></section>
   <section class="part"><header><h2 class="d3">${t('latest')}</h2><a href="#/charlas">${t('all')}</a></header>
     <div class="hscroll">${DATA.talks.slice(0, 8).map(vid).join('')}</div></section>
@@ -348,6 +370,7 @@ function home() {
     <ul class="rows">${DATA.events.slice(0, 3).map(eventRow).join('')}</ul></section>
   <footer class="colophon">${logo('logo-foot', 130)}<p>${t('about')}</p><p>${t('motto')}</p></footer>`;
   mountSky();
+  nextTalkLine();
 }
 
 async function mountSky() {
@@ -361,12 +384,13 @@ async function mountSky() {
     if (!document.body.contains(canvas)) return;
     const day = draw();
     $('#skyTime').textContent = fmtTime(when());
-    $('#skyTitle').textContent = offset ? t('sky_at') : t('sky_now');
+    $('#skyTitle').textContent = offset ? t('sky_at')(placeName()) : t('sky_now')(placeName());
     $('#skyNow').hidden = offset === 0;
     $('#skyDay').hidden = !day;
   };
   $('#skyHour').addEventListener('input', e => { offset = +e.target.value; cancelAnimationFrame(raf); raf = requestAnimationFrame(update); });
   $('#skyNow').onclick = () => { offset = 0; $('#skyHour').value = 0; update(); };
+  $('#skyPlace').onchange = e => { setPlace(+e.target.value); update(); $('#today').innerHTML = todayHTML(); nextTalkLine(); };
   update();
   document.fonts?.ready.then(update);
   clearInterval(mountSky.timer); mountSky.timer = setInterval(() => { if (!offset) update(); }, 60000);
@@ -378,10 +402,10 @@ function explore() {
   document.title = t('tab_explore') + ' | OAN';
   const groups = {};
   for (const [slug, cfg] of Object.entries(PAGES)) if (DATA.pages[slug]) (groups[cfg.g] ||= []).push(slug);
-  view.innerHTML = `<section class="hero" style="padding-bottom:10px"><img class="bg" src="${img('pillars')}" alt=""><h1 class="d1">${t('explore_title')}</h1><p class="lead">${t('explore_lead')}</p>
+  view.innerHTML = `<section class="hero" style="padding-bottom:10px"><h1 class="d1">${t('explore_title')}</h1><p class="lead">${t('explore_lead')}</p>
     <div class="actions"><a class="btn" href="#/visitar">${ic('pin')}${t('visit')}</a><a class="btn line" href="#/pasaporte">${ic('star')}${t('tab_pass')}</a><a class="btn line" href="#/charlas">${t('tab_talks')}</a></div></section>
   ${Object.entries(T[lang].groups).filter(([g]) => groups[g]).map(([g, name]) => `<section class="group k-${g}"><h2>${esc(name)}</h2><ul class="rows">${groups[g].map(pageRow).join('')}</ul></section>`).join('')}
-  <section class="group k-observa"><h2>${t('facsat')}</h2><ul class="rows"><li><a href="${SITE}facsat2.html" target="_blank" rel="noopener"><span class="th"><img src="${img('solar')}" alt="" loading="lazy"></span><div><div class="t">${t('facsat')}</div><div class="s">${t('facsat_d')}</div></div><span class="ext">${t('web_badge')}</span></a></li></ul></section>`;
+  <section class="group k-observa"><h2>${t('facsat')}</h2><ul class="rows"><li><a href="${SITE}facsat2.html" target="_blank" rel="noopener"><span class="th"></span><div><div class="t">${t('facsat')}</div><div class="s">${t('facsat_d')}</div></div><span class="ext">${t('web_badge')}</span></a></li></ul></section>`;
 }
 
 function page(slug, sec, query) {
@@ -397,7 +421,7 @@ function page(slug, sec, query) {
     return `<section class="psec" id="sec-${esc(s.id)}" data-sec="${esc(s.id)}">${s.title ? `<h2 class="d3">${esc(s.title)}</h2>` : ''}<div class="rich">${html}</div></section>`;
   }).join('');
   const titled = p.sections.filter(s => s.title);
-  view.innerHTML = `<header class="p-hero"><img src="${img(cfg.img || 'deep-field')}" alt=""><span class="tag">${esc(T[lang].groups[cfg.g] || '')}</span><h1 class="d2">${esc(p.h1 || p.title)}</h1>${p.intro ? `<p class="lead">${esc(p.intro)}</p>` : ''}</header>
+  view.innerHTML = `<header class="p-hero">${cfg.img ? `<img src="${img(cfg.img)}" alt="">` : ''}<span class="tag">${esc(T[lang].groups[cfg.g] || '')}</span><h1 class="d2">${esc(p.h1 || p.title)}</h1>${p.intro ? `<p class="lead">${esc(p.intro)}</p>` : ''}</header>
   ${titled.length > 1 ? `<nav class="p-nav" aria-label="${esc(t('sections'))}">${titled.map(s => `<button data-go="${esc(s.id)}">${esc(s.title.length > 30 ? s.title.slice(0, 28) + '…' : s.title)}</button>`).join('')}</nav>` : ''}
   ${sections}
   <div class="foot-actions"><a class="btn line" href="${pageUrl(slug)}" target="_blank" rel="noopener">${ic('globe')}${t('open_web')}</a><button class="btn line" id="sharePage">${ic('share')}${t('share')}</button></div>`;
@@ -446,7 +470,7 @@ function talks() {
   document.title = t('tab_talks') + ' | OAN';
   const years = [...new Set(DATA.talks.map(k => k.year).filter(Boolean))];
   const f = DATA.talks[0];
-  view.innerHTML = `<section class="hero" style="padding-bottom:12px"><img class="bg" src="${img('rho-ophiuchi')}" alt=""><h1 class="d1">${t('talks_title')}</h1><p class="lead">${t('talks_lead')}</p></section>
+  view.innerHTML = `<section class="hero" style="padding-bottom:12px"><h1 class="d1">${t('talks_title')}</h1><p class="lead">${t('talks_lead')}</p></section>
   ${f ? `<section class="part" style="margin-top:14px"><header><h2 class="d3">${t('newest')}</h2></header><a class="feat" href="${esc(f.url)}" target="_blank" rel="noopener"><div class="th"><img src="${esc(f.thumb)}" alt=""><i>${ic('play')}</i></div><div class="tx"><div class="t">${esc(f.title)}</div><p class="s">${esc(f.who)}</p><div class="meta"><span>${esc(fmtDate(f.date, true))}</span><span>${esc(f.duration)}</span><span>${t('watch')}</span></div></div></a></section>` : ''}
   <section class="part"><header><h2 class="d3">${t('all_t')}</h2></header>
     <label class="field">${ic('search')}<input type="search" id="tq" placeholder="${esc(t('talks_search'))}" aria-label="${esc(t('talks_search'))}" value="${esc(talkState.q)}"></label>
@@ -479,7 +503,7 @@ function visit() {
   const form = [...tmp.querySelectorAll('a[href^="http"]')].find(a => /solicit|request|disponib|availab/i.test(a.textContent))?.href || pageUrl('servicios');
   const maps = q => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
   const row = (href, icon, b, s, ext = true, cls = 'do') => `<a class="${cls}" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}>${ic(icon)}<span><b>${b}</b><span>${s}</span></span>${ic(ext ? 'ext' : 'chev', 'go')}</a>`;
-  view.innerHTML = `<header class="p-hero"><img src="${img('domo-planetario')}" alt=""><span class="tag">${esc(T[lang].groups.observa)}</span><h1 class="d2">${esc(p.h1)}</h1><p class="lead">${t('visit_lead')}</p></header>
+  view.innerHTML = `<header class="p-hero"><img src="${img(PAGES.servicios.img)}" alt=""><span class="tag">${esc(T[lang].groups.observa)}</span><h1 class="d2">${esc(p.h1)}</h1><p class="lead">${t('visit_lead')}</p></header>
   <section class="part" style="margin-top:20px">
     ${row(form, 'cal', t('request'), t('request_d'), true, 'do main')}
     ${row('tel:+576013165000,11021', 'phone', t('call'), t('call_d'), false)}
@@ -494,7 +518,28 @@ function visit() {
 /* ---------- Pasaporte Estelar ---------- */
 const PP = window.Pasaporte;
 function ppHora(h) { if (!h) return ''; const [hh, mm = '00'] = h.split(':'); return new Date(2000, 0, 1, +hh, +mm).toLocaleTimeString(t('locale'), { hour: 'numeric', minute: '2-digit' }); }
-function ppFecha(iso) { const [y, m, d] = iso.split('-'); return new Date(+y, +m - 1, +d).toLocaleDateString(t('locale'), { weekday: 'long', day: 'numeric', month: 'long' }); }
+function ppFecha(iso) { const [y, m, d] = iso.split('-'); return new Date(+y, +m - 1, +d).toLocaleDateString(t('locale'), { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }); }
+// Datos de la temporada (hoja de Google del pasaporte), compartidos por Inicio y Pasaporte
+let SEASON = null;
+function season() { if (!window.PASAPORTE_SCRIPT) return Promise.resolve(null); return SEASON ||= getJSON(window.PASAPORTE_SCRIPT).catch(() => { SEASON = null; return null; }); }
+const realName = v => v && !/^(conferencia|conferencista)\s*\d+$/i.test(String(v).trim()) ? String(v).trim() : '';
+const isoHoy = () => { const d = new Date(Date.now() - 5 * 36e5); return d.toISOString().slice(0, 10); };
+const nextTalk = d => (d && d.charlas || []).find(c => c.fecha >= isoHoy());
+async function nextTalkLine() {
+  const el = $('#nextTalk'); if (!el) return;
+  const d = await season(), c = nextTalk(d);
+  if (c && document.body.contains(el)) el.textContent = t('pp_next_line')(ppFecha(c.fecha), c.n, d.charlas.length);
+}
+async function ppCalendar() {
+  const box = $('#ppCal'); if (!box) return;
+  const d = await season(); if (!d || !d.charlas || !d.charlas.length || !document.body.contains(box)) return;
+  const hoy = isoHoy();
+  box.innerHTML = `<h2>${t('pp_cal')(esc(d.temporada || ''))}</h2><p>${t('pp_cal_d')}</p><ul class="rows">${d.charlas.map(c => {
+    const extra = [realName(c.titulo), realName(c.ponente)].filter(Boolean).join('. ');
+    return `<li${c.fecha < hoy ? ' class="past"' : ''}><div class="r">${dateCol(c.fecha)}<div><div class="t">${esc(t('pp_talk')(c.n))}</div><div class="s">${esc(ppFecha(c.fecha))}${extra ? '. ' + esc(extra) : ''}</div></div><span></span></div></li>`;
+  }).join('')}</ul>`;
+  box.hidden = false;
+}
 function ppQR(text) {
   if (typeof window.qrcode !== 'function') return '';
   const qr = window.qrcode(0, 'M'); qr.addData(text); qr.make();
@@ -506,13 +551,14 @@ function ppQR(text) {
 async function ppWeek() {
   const box = $('#ppWeek'); if (!box || !window.PASAPORTE_SCRIPT) return;
   try {
-    const d = await getJSON(window.PASAPORTE_SCRIPT), s = d && d.semana;
+    const d = await season(), s = d && d.semana;
     if (!s || !s.fecha || !document.body.contains(box)) return;
     const [y, mo, da] = s.fecha.split('-'); const dia = new Date(+y, +mo - 1, +da), hoy = new Date(); hoy.setHours(0, 0, 0, 0);
     const faltan = Math.round((dia - hoy) / 864e5);
     const cuando = ppFecha(s.fecha) + (s.horaInicio ? ', ' + ppHora(s.horaInicio) : '');
-    if (!s.formulario || faltan > 6 || faltan < 0) { box.innerHTML = `<p>${s.n === 1 ? t('pp_first') : t('pp_next')}</p><strong>${esc(cuando)}</strong>${s.titulo ? `<p>${esc(s.titulo)}</p>` : ''}`; return; }
-    box.innerHTML = `<strong>${esc(t('pp_talk')(s.n) + (s.titulo ? ': ' + s.titulo : ''))}</strong><p>${esc(cuando)}${s.ponente ? '. ' + esc(s.ponente) : ''}</p>
+    const tit = realName(s.titulo), pon = realName(s.ponente);
+    if (!s.formulario || faltan > 6 || faltan < 0) { box.innerHTML = `<p>${s.n === 1 ? t('pp_first') : t('pp_next')}</p><strong>${esc(cuando)}</strong>${tit || pon ? `<p>${esc([tit, pon].filter(Boolean).join('. '))}</p>` : ''}`; return; }
+    box.innerHTML = `<strong>${esc(t('pp_talk')(s.n) + (tit ? ': ' + tit : ''))}</strong><p>${esc(cuando)}${pon ? '. ' + esc(pon) : ''}</p>
       <div class="pp-qr">${ppQR(s.formulario)}<p>${t('pp_qr')}</p></div><div class="actions"><a class="btn" href="${esc(s.formulario)}" target="_blank" rel="noopener">${t('pp_open_form')}</a></div>`;
   } catch { /* sin bloque semanal si el script no responde */ }
 }
@@ -570,8 +616,9 @@ function passport() {
   setTop({ tab: 'pass', title: t('promo_t'), k: 'k-observa' });
   document.title = t('promo_t') + ' | OAN';
   const niveles = PP?.DEMO?.niveles || [];
-  view.innerHTML = `<section class="pp-hero"><img src="${img('rho-ophiuchi')}" alt=""><h1>${t('promo_t')}</h1><p class="lead">${t('pp_lead')}</p><div class="stamps">${PP ? [1, 4, 7, 10].map(n => PP.selloSVG(n, PP.tinta(n))).join('') : ''}</div></section>
+  view.innerHTML = `<section class="pp-hero"><img src="../assets/mapa-celeste-azul.svg" alt=""><h1>${t('promo_t')}</h1><p class="lead">${t('pp_lead')}</p><div class="stamps">${PP ? [1, 4, 7, 10].map(n => PP.selloSVG(n, PP.tinta(n))).join('') : ''}</div></section>
   <section class="pp-card week"><h2>${t('pp_week')}</h2><div id="ppWeek"><p>${t('pp_week_none')}</p></div></section>
+  <section class="pp-card" id="ppCal" hidden></section>
   <div class="pp-card" id="ppMine"></div>
   <section class="pp-card"><h2>${t('pp_how')}</h2><ol class="pp-steps">${t('pp_steps').map(([a, b]) => `<li><div><b>${a}</b><span>${b}</span></div></li>`).join('')}</ol></section>
   <section class="pp-card"><h2>${t('pp_levels')}</h2><p>${t('pp_levels_d')}</p><div class="pp-levels">${niveles.map((n, i) => `<div>${esc(n.nombre)}<span>${t('pp_range')(n.desde, niveles[i + 1] ? niveles[i + 1].desde - 1 : 12)}</span></div>`).join('')}</div><p style="margin-top:12px">${t('pp_extra')}</p></section>
@@ -580,6 +627,7 @@ function passport() {
   const code = store.get('pase', null);
   code ? ppLookup(code) : ppForm();
   ppWeek();
+  ppCalendar();
 }
 
 function more() {
@@ -656,6 +704,10 @@ function openSearch(q = '') { $('#searchSheet').hidden = false; const i = $('#se
 function closeSearch() { $('#searchSheet').hidden = true; }
 
 /* ---------- navegación ---------- */
+const OFFICIAL = 'https://ciencias.bogota.unal.edu.co/departamentos_e_institutos/observatorio_astronomico_nacional/';
+function officialFooter() {
+  return `<footer class="official"><a href="${OFFICIAL}" target="_blank" rel="noopener"><span><b>${t('official')}</b><span>${t('official_d')}</span></span>${ic('ext')}</a></footer>`;
+}
 function route() {
   closeSearch();
   const h = location.hash.replace(/^#\/?/, '');
@@ -672,6 +724,7 @@ function route() {
     case 'p': page(parts[1], parts[2], query); break;
     default: home();
   }
+  view.insertAdjacentHTML('beforeend', officialFooter());
   view.focus({ preventScroll: true });
 }
 async function toggleLang() {
