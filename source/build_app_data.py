@@ -214,6 +214,11 @@ def build(lang):
         f = base / f'{slug}.html'
         if f.exists():
             out['pages'][slug] = page_data(f, lang)
+    # Nombres que la app muestra distinto al sitio.
+    nombres = {'es': {'espectra': 'Revista eSPECTRA'}, 'en': {'espectra': 'eSPECTRA Magazine'}}[lang]
+    for slug, nombre in nombres.items():
+        if slug in out['pages']:
+            out['pages'][slug]['title'] = out['pages'][slug]['h1'] = nombre
     out['talks'] = talks(base / 'jueves.html')
     out['events'] = events(base / 'eventos.html')
     OUT.mkdir(parents=True, exist_ok=True)

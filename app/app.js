@@ -34,7 +34,7 @@ const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '
 const T = {
   es: {
     tab_home: 'Inicio', tab_explore: 'Explorar', tab_pass: 'Pasaporte', tab_talks: 'Charlas', tab_more: 'Más', visit: 'Visitar',
-    brand: 'Observatorio Astronómico Nacional', night_label: 'Modo nocturno con luz roja', night_t: 'Modo nocturno', night_d: 'Luz roja para no perder la adaptación de los ojos a la oscuridad mientras observas.', night_on: 'Modo nocturno activado', night_off: 'Modo nocturno desactivado', on: 'Activado', off: 'Desactivado', official: 'Página oficial del Observatorio', official_d: 'Facultad de Ciencias, Universidad Nacional de Colombia, sede Bogotá', close: 'Cerrar', search_ph: 'Buscar en el Observatorio', back: 'Volver', lang_btn: 'EN', lang_label: 'Ver en inglés', home: 'Inicio',
+    brand: 'Observatorio Astronómico Nacional', night_label: 'Modo nocturno con luz roja', night_t: 'Modo nocturno', night_d: 'Luz roja para no perder la adaptación de los ojos a la oscuridad mientras observas.', sound_t: 'Sonidos', sound_d: 'Efectos suaves al tocar el menú, pasar las hojas del pasaporte y guardar recordatorios.', sound_on: 'Sonidos activados', sound_off: 'Sonidos desactivados', night_on: 'Modo nocturno activado', night_off: 'Modo nocturno desactivado', on: 'Activado', off: 'Desactivado', official: 'Página oficial del Observatorio', official_d: 'Facultad de Ciencias, Universidad Nacional de Colombia, sede Bogotá', close: 'Cerrar', search_ph: 'Buscar en el Observatorio', back: 'Volver', lang_btn: 'EN', lang_label: 'Ver en inglés', home: 'Inicio',
     sky_now: p => `El cielo sobre ${p}, ahora`, sky_at: p => `El cielo sobre ${p} a las`, sky_place: 'Lugar', now: 'Volver a ahora', sky_hint: 'Desliza para cambiar la hora', sky_day: 'Ahora es de día: así se vería el cielo sin la luz del Sol.',
     sky_label: 'Mapa del cielo visible desde el lugar elegido', sky_title: 'Mira el cielo', north: 'N', east: 'E', south: 'S', west: 'O', moon: 'Luna', sun: 'Sol',
     h1: 'Un lugar para mirar más lejos',
@@ -90,7 +90,7 @@ const T = {
   },
   en: {
     tab_home: 'Home', tab_explore: 'Explore', tab_pass: 'Passport', tab_talks: 'Talks', tab_more: 'More', visit: 'Visit',
-    brand: 'National Astronomical Observatory', night_label: 'Night mode with red light', night_t: 'Night mode', night_d: 'Red light, so your eyes stay adapted to the dark while you observe.', night_on: 'Night mode on', night_off: 'Night mode off', on: 'On', off: 'Off', official: 'Official Observatory page', official_d: 'Faculty of Science, Universidad Nacional de Colombia, Bogotá (in Spanish)', close: 'Close', search_ph: 'Search the Observatory', back: 'Back', lang_btn: 'ES', lang_label: 'View in Spanish', home: 'Home',
+    brand: 'National Astronomical Observatory', night_label: 'Night mode with red light', night_t: 'Night mode', night_d: 'Red light, so your eyes stay adapted to the dark while you observe.', sound_t: 'Sounds', sound_d: 'Soft effects when you tap the menu, turn passport pages and save reminders.', sound_on: 'Sounds on', sound_off: 'Sounds off', night_on: 'Night mode on', night_off: 'Night mode off', on: 'On', off: 'Off', official: 'Official Observatory page', official_d: 'Faculty of Science, Universidad Nacional de Colombia, Bogotá (in Spanish)', close: 'Close', search_ph: 'Search the Observatory', back: 'Back', lang_btn: 'ES', lang_label: 'View in Spanish', home: 'Home',
     sky_now: p => `The sky over ${p}, now`, sky_at: p => `The sky over ${p} at`, sky_place: 'Place', now: 'Back to now', sky_hint: 'Slide to change the time', sky_day: 'It is daytime: this is the sky without the Sun’s glare.',
     sky_label: 'Map of the sky visible from the chosen place', sky_title: 'Look at the sky', north: 'N', east: 'E', south: 'S', west: 'W', moon: 'Moon', sun: 'Sun',
     h1: 'A place to look further',
@@ -172,6 +172,7 @@ const ICONS = {
   share: '<path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v8h14v-8"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/>',
   chev: '<path d="M9 5l7 7-7 7"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>', down: '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>',
   eye: '<path d="M12 4a8 8 0 1 0 8 8 6 6 0 0 1-8-8z"/>',
+  sound: '<path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>', sunrise: '<path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 9V3M9 6l3-3 3 3"/>', sunset: '<path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 3v6M9 6l3 3 3-3"/>',
   lang: '<path d="M4 5h9M8.5 3v2c0 4-2 7-5 8.5M6 9c1 2.4 3.2 4 6 4.6"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/>', heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
   cap: '<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6V16c1.6 1.5 3.5 2.2 5.5 2.2s3.9-.7 5.5-2.2v-4.4"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/>',
@@ -192,8 +193,61 @@ function applyNight() {
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', night ? '#000000' : (m.media.includes('dark') ? '#0b1f45' : '#f1f4f6')));
   const b = document.getElementById('nightBtn'); if (b) { b.setAttribute('aria-pressed', String(night)); b.setAttribute('aria-label', T[lang].night_label); }
 }
-function toggleNight() { night = !night; store.set('noche', night); applyNight(); toast(night ? t('night_on') : t('night_off')); if (location.hash === '#/mas') more(); }
+function toggleNight() { night = !night; store.set('noche', night); snd.interruptor(night); applyNight(); toast(night ? t('night_on') : t('night_off')); if (location.hash === '#/mas') more(); }
 applyNight();
+
+/* ---------- sonidos ----------
+   Sintetizados con Web Audio: no hay archivos que descargar y funcionan sin conexión. */
+let sonido = store.get('sonido', true);
+const snd = (() => {
+  let ctx = null, ruido = null;
+  const ac = () => {
+    if (!sonido) return null;
+    try { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); } catch { return null; }
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  };
+  const tono = (c, f, t0, dur, vol, tipo = 'sine', f2) => {
+    const o = c.createOscillator(), g = c.createGain();
+    o.type = tipo; o.frequency.setValueAtTime(f, t0); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(c.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  };
+  const soplo = (c, t0, dur, vol, desde, hasta, q = 0.9) => {
+    if (!ruido) { ruido = c.createBuffer(1, c.sampleRate, c.sampleRate); const d = ruido.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+    const n = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    n.buffer = ruido; f.type = 'bandpass'; f.Q.value = q;
+    f.frequency.setValueAtTime(desde, t0); f.frequency.exponentialRampToValueAtTime(hasta, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + dur * 0.35); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    n.connect(f).connect(g).connect(c.destination); n.start(t0, Math.random() * 0.5); n.stop(t0 + dur + 0.02);
+  };
+  return {
+    // toque suave al elegir una opción
+    tap() { const c = ac(); if (c) tono(c, 1320, c.currentTime, 0.05, 0.05, 'sine', 880); },
+    // pestaña del menú inferior: dos notas cortas, como un reloj de péndulo pequeño
+    tab() { const c = ac(); if (!c) return; const t0 = c.currentTime; tono(c, 988, t0, 0.07, 0.05, 'triangle'); tono(c, 1480, t0 + 0.045, 0.09, 0.035, 'triangle'); },
+    // hoja de papel que se pasa
+    hoja(lenta) { const c = ac(); if (!c) return; const t0 = c.currentTime, d = lenta ? 1.3 : 0.55; soplo(c, t0, d, 0.13, 1800, 5200, 0.7); soplo(c, t0 + d * 0.7, 0.12, 0.08, 3000, 1400, 1.4); },
+    // sello del pasaporte o confirmación: campanita de observatorio
+    campana() { const c = ac(); if (!c) return; const t0 = c.currentTime; [784, 1175, 1568].forEach((f, i) => tono(c, f, t0 + i * 0.09, 0.9, 0.05 - i * 0.012)); },
+    // interruptor (modo nocturno, idioma)
+    interruptor(on) { const c = ac(); if (!c) return; const t0 = c.currentTime; tono(c, on ? 520 : 780, t0, 0.06, 0.06, 'square', on ? 780 : 520); },
+    // estrella marcada o desmarcada
+    estrella(on) { const c = ac(); if (!c) return; const t0 = c.currentTime; on ? (tono(c, 1568, t0, 0.18, 0.05), tono(c, 2093, t0 + 0.06, 0.25, 0.04)) : tono(c, 880, t0, 0.12, 0.04, 'sine', 660); },
+    // aviso de error
+    error() { const c = ac(); if (!c) return; const t0 = c.currentTime; tono(c, 330, t0, 0.14, 0.05, 'triangle'); tono(c, 262, t0 + 0.12, 0.2, 0.05, 'triangle'); },
+  };
+})();
+function toggleSound() { sonido = !sonido; store.set('sonido', sonido); if (sonido) snd.campana(); toast(sonido ? t('sound_on') : t('sound_off')); if (location.hash === '#/mas') more(); }
+// Un solo oyente decide qué sonido lleva cada toque; las acciones con sonido propio se marcan con data-snd.
+document.addEventListener('click', e => {
+  const el = e.target.closest('a, button, select, summary, [role="button"]'); if (!el || el.disabled) return;
+  if (el.matches('.pl-sig, .pl-ant')) return snd.hoja(!!el.closest('.pp-book.demo'));
+  if (el.closest('[data-snd]') || el.matches('[data-fav], [data-rem], #remAll, #nightBtn, #nightItem, #langBtn, #langItem, #soundItem')) return;
+  if (el.closest('#tabbar')) return snd.tab();
+  snd.tap();
+}, true);
+
 let DATA = null, SKY = null, INDEX = null, deferredInstall = null;
 const t = k => T[lang][k];
 const favs = new Set(store.get('favs', []));
@@ -511,7 +565,7 @@ function talks() {
   $$('[data-y]').forEach(b => b.onclick = () => { talkState.year = b.dataset.y; render(); });
   $('#tlist').addEventListener('click', e => {
     const b = e.target.closest('[data-fav]'); if (!b) return;
-    const id = b.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); store.set('favs', [...favs]);
+    const id = b.dataset.fav; favs.has(id) ? favs.delete(id) : favs.add(id); snd.estrella(favs.has(id)); store.set('favs', [...favs]);
     toast(favs.has(id) ? t('saved_t') : t('unsaved_t')); render();
   });
   render();
@@ -595,7 +649,7 @@ function saveICS(list, d, name) {
 // Una charla: en Android abre Google Calendar con el evento listo; en iPhone y en computador, el archivo de calendario con sus avisos.
 function remindTalk(c, d) {
   if (isAndroid) { open(gcalLink(c, d), '_blank', 'noopener'); return; }
-  saveICS([c], d, `charla-${c.n}.ics`); toast(t('rem_done'));
+  saveICS([c], d, `charla-${c.n}.ics`); snd.campana(); toast(t('rem_done'));
 }
 async function ppCalendar() {
   const box = $('#ppCal'); if (!box) return;
@@ -608,7 +662,7 @@ async function ppCalendar() {
   }).join('')}</ul>`;
   const futuras = d.charlas.filter(c => c.fecha >= hoy);
   if (futuras.length) box.querySelector('p').insertAdjacentHTML('afterend', `<div class="actions"><button class="btn" id="remAll">${ic('bell')}${t('rem_all')}</button></div><p class="pp-msg">${t('rem_all_d')}</p>`);
-  $('#remAll')?.addEventListener('click', () => { saveICS(futuras, d, `jueves-bajo-las-estrellas-${d.temporada || ''}.ics`); toast(t('rem_done_all')); });
+  $('#remAll')?.addEventListener('click', () => { saveICS(futuras, d, `jueves-bajo-las-estrellas-${d.temporada || ''}.ics`); snd.campana(); toast(t('rem_done_all')); });
   box.addEventListener('click', e => { const b = e.target.closest('[data-rem]'); if (!b) return; const c = d.charlas.find(x => String(x.n) === b.dataset.rem); if (c) remindTalk(c, d); });
   box.hidden = false;
 }
@@ -657,9 +711,9 @@ async function ppLookup(code) {
       const url = window.PASAPORTE_SCRIPT + (window.PASAPORTE_SCRIPT.includes('?') ? '&' : '?') + 'p=' + encodeURIComponent(code);
       const r = await fetch(url); if (!r.ok) throw 0; datos = await r.json(); if (!datos || datos.ok === false) throw 0; persona = datos.persona || null;
     } else { datos = await getJSON('../pasaporte/temporada.json', { cache: 'no-cache' }); persona = datos.personas?.[code] || null; }
-    if (persona) ppBook(datos, persona, false, code);
-    else { store.set('pase', null); ppForm(t('pp_notfound'), true); }
-  } catch { ppForm(t('pp_neterr'), true); }
+    if (persona) { ppBook(datos, persona, false, code); snd.campana(); }
+    else { store.set('pase', null); snd.error(); ppForm(t('pp_notfound'), true); }
+  } catch { snd.error(); ppForm(t('pp_neterr'), true); }
 }
 // En el pasaporte de ejemplo las páginas pasan solas y despacio, como al hojear un libro; se detiene al primer toque.
 function demoFlip() {
@@ -728,6 +782,7 @@ function more() {
   <div class="install"><h2 class="d3">${t('install_t')}</h2><p>${standalone ? t('installed') : t('install_d')}</p>${standalone ? '' : deferredInstall ? `<button class="btn" id="installBtn">${ic('down')}${t('install_btn')}</button>` : `<ol>${(ios ? t('ios_steps') : t('android_steps')).map(s => `<li>${s}</li>`).join('')}</ol>`}</div>
   <section class="part"><header><h2 class="d3">${t('app_t')}</h2></header><ul class="rows">
     <li class="k-conoce"><button class="r" id="nightItem" style="width:100%;text-align:left"><span class="date" style="height:46px;width:46px;border-radius:14px">${ic('eye')}</span><div><div class="t">${t('night_t')}</div><div class="s">${t('night_d')}</div></div><span style="font-weight:700;color:var(--prussian)">${night ? t('on') : t('off')}</span></button></li>
+    <li class="k-conoce"><button class="r" id="soundItem" style="width:100%;text-align:left"><span class="date" style="height:46px;width:46px;border-radius:14px">${ic('sound')}</span><div><div class="t">${t('sound_t')}</div><div class="s">${t('sound_d')}</div></div><span style="font-weight:700;color:var(--prussian)">${sonido ? t('on') : t('off')}</span></button></li>
     <li class="k-conoce"><button class="r" id="langItem" style="width:100%;text-align:left"><span class="date" style="height:46px;width:46px;border-radius:14px">${ic('lang')}</span><div><div class="t">${t('language')}</div><div class="s">${t('lang_name')}</div></div><span style="font-weight:700;color:var(--star)">${t('other_lang')}</span></button></li>
     ${item('#/charlas', 'star', t('saved_talks'), String(favs.size), false, 'k-divulga')}
     ${item('#/pasaporte', 'star', t('promo_t'), t('promo_d'), false, 'k-observa')}
@@ -748,6 +803,7 @@ function more() {
   <footer class="colophon"><p>${t('about')}</p><p>${t('address')}</p><p>${t('motto')}</p><p>${t('data_from')(fmtDate(DATA.built, true))}</p><p>${t('sky_credit')}</p></footer>`;
   $('#langItem').onclick = toggleLang;
   $('#nightItem').onclick = toggleNight;
+  $('#soundItem').onclick = toggleSound;
   $('#shareApp').onclick = () => share(t('share_text'), SITE + 'app/');
   $('#installBtn') && ($('#installBtn').onclick = async () => { deferredInstall.prompt(); await deferredInstall.userChoice.catch(() => {}); deferredInstall = null; more(); });
 }
@@ -818,6 +874,7 @@ function route() {
   view.focus({ preventScroll: true });
 }
 async function toggleLang() {
+  snd.interruptor(lang === 'es');
   const prev = lang; lang = lang === 'es' ? 'en' : 'es';
   try { await loadData(); store.set('lang', lang); } catch { lang = prev; return toast(t('load_err')); }
   route();
