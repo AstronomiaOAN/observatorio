@@ -402,3 +402,18 @@ main{padding:calc(var(--top) + var(--st)) 0 calc(var(--tab) + var(--sb) + 40px);
 .search-head .field{flex:1;border:0}
 .install h2{font:600 25px/1.05 var(--display)}
 .colophon .logo-foot{width:130px;margin-bottom:12px}
+
+/* lugar del mapa del cielo */
+.field.place{margin:0 0 14px;border-bottom:2px solid var(--ink)}
+.field.place select{flex:1;min-width:0;border:0;outline:0;background:transparent;font:700 17px var(--text);color:var(--ink);appearance:none;-webkit-appearance:none;padding-right:20px;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);background-position:calc(100% - 9px) 52%,calc(100% - 4px) 52%;background-size:5px 5px;background-repeat:no-repeat}
+.field.place svg{color:var(--prussian)}
+/* calendario del pasaporte */
+#ppCal .rows{margin-top:10px}
+#ppCal li.past{opacity:.55}
+#ppCal .date{width:76px}
+/* página oficial */
+.official{margin:40px 20px 0}
+.official a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)}
+.official b{display:block;color:var(--prussian)}
+.official a>span>span{display:block;font-size:14px;color:var(--soft)}
+.official svg{color:var(--prussian)}
