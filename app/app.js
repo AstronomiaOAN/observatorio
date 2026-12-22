@@ -73,7 +73,7 @@ const T = {
     locale: 'es-CO', months: ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'],
     /* Pasaporte Estelar: textos del portal (jueves.html y mi-pasaporte.html) */
     pp_lead: 'Doce jueves, doce sellos. Cada charla a la que vienes al auditorio del OAN queda sellada en tu pasaporte, y quienes más sellos junten se llevan libros, postales y visitas guiadas al Observatorio.',
-    pp_week: 'Registro de esta semana', pp_cal: t => `Calendario de la temporada ${t}`, pp_cal_d: 'Todas las charlas son los jueves a las 6:30 p. m. en el auditorio del OAN.', pp_next_line: (f, n, k) => `Próxima charla (${n} de ${k}): ${f}.`, pp_week_none: 'El formulario de registro y su código QR aparecen aquí la semana de cada charla.', pp_next: 'Próxima charla', pp_first: 'Primera charla', pp_open_form: 'Abrir el formulario', pp_qr: 'Escanea el código en la charla y escribe tu nombre, tu correo y la palabra secreta.', pp_talk: n => `Charla ${n}`,
+    pp_week: 'Registro de esta semana', rem_all: 'Agregar todas a mi calendario', rem_all_d: 'Con avisos un día antes y dos horas antes de cada charla.', rem_one: n => `Recordarme la charla ${n}`, rem_done: 'Abre el archivo para agregar la charla a tu calendario.', rem_done_all: 'Abre el archivo para agregar las charlas a tu calendario.', rem_next: 'Recordarme', next_full: 'Próxima luna llena', next_new: 'Próxima luna nueva', ev_title: n => `Jueves bajo las estrellas: charla ${n}`, ev_desc: 'Charla del Observatorio Astronómico Nacional. Escanea el código QR de la charla para sellar tu Pasaporte Estelar.', ev_place: 'Auditorio del Observatorio Astronómico Nacional, edificio 413, Universidad Nacional de Colombia, Bogotá', pp_cal: t => `Calendario de la temporada ${t}`, pp_cal_d: 'Todas las charlas son los jueves a las 6:30 p. m. en el auditorio del OAN.', pp_next_line: (f, n, k) => `Próxima charla (${n} de ${k}): ${f}.`, pp_week_none: 'El formulario de registro y su código QR aparecen aquí la semana de cada charla.', pp_next: 'Próxima charla', pp_first: 'Primera charla', pp_open_form: 'Abrir el formulario', pp_qr: 'Escanea el código en la charla y escribe tu nombre, tu correo y la palabra secreta.', pp_talk: n => `Charla ${n}`,
     pp_mine: 'Mi pasaporte', pp_mine_d: 'Escribe el correo que usaste al escanear el código QR en las charlas.', pp_email: 'nombre@correo.com', pp_see: 'Ver mis sellos', pp_demo: 'Ver un pasaporte de ejemplo',
     pp_privacy: 'Tu correo no se envía a ningún lado: se convierte en un código dentro de tu teléfono.', pp_bad: 'Escribe el correo completo, por ejemplo nombre@correo.com.',
     pp_looking: 'Buscando tu pasaporte…', pp_notfound: 'No encontramos sellos para ese correo. Revisa que sea el mismo que usaste al escanear el código. Si fuiste a tu primera charla hace poco, tu sello aparecerá en la próxima actualización.',
@@ -128,7 +128,7 @@ const T = {
     sr_pages: 'Page', sr_talk: 'Talk', sr_event: 'Meeting', suggestions: ['Black holes', 'Moon', 'Visits', 'Passport', 'Cúmulo', 'Thesis', 'Telescope', 'Sun'],
     locale: 'en-GB', months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
     pp_lead: 'Twelve Thursdays, twelve stamps. Every talk you attend in the OAN auditorium is stamped in your passport, and those with the most stamps win books, postcards and guided visits to the Observatory.',
-    pp_week: 'This week’s check-in', pp_cal: t => `Season ${t} calendar`, pp_cal_d: 'All talks are on Thursdays at 6:30 p.m. in the OAN auditorium.', pp_next_line: (f, n, k) => `Next talk (${n} of ${k}): ${f}.`, pp_week_none: 'The check-in form and its QR code appear here in the week of each talk.', pp_next: 'Next talk', pp_first: 'First talk', pp_open_form: 'Open the form', pp_qr: 'Scan the code at the talk and enter your name, email and the secret word.', pp_talk: n => `Talk ${n}`,
+    pp_week: 'This week’s check-in', rem_all: 'Add all to my calendar', rem_all_d: 'With alerts one day and two hours before each talk.', rem_one: n => `Remind me of talk ${n}`, rem_done: 'Open the file to add the talk to your calendar.', rem_done_all: 'Open the file to add the talks to your calendar.', rem_next: 'Remind me', next_full: 'Next full Moon', next_new: 'Next new Moon', ev_title: n => `Thursdays under the Stars: talk ${n}`, ev_desc: 'Talk at the National Astronomical Observatory. Scan the talk’s QR code to stamp your Star Passport.', ev_place: 'Auditorio del Observatorio Astronómico Nacional, edificio 413, Universidad Nacional de Colombia, Bogotá', pp_cal: t => `Season ${t} calendar`, pp_cal_d: 'All talks are on Thursdays at 6:30 p.m. in the OAN auditorium.', pp_next_line: (f, n, k) => `Next talk (${n} of ${k}): ${f}.`, pp_week_none: 'The check-in form and its QR code appear here in the week of each talk.', pp_next: 'Next talk', pp_first: 'First talk', pp_open_form: 'Open the form', pp_qr: 'Scan the code at the talk and enter your name, email and the secret word.', pp_talk: n => `Talk ${n}`,
     pp_mine: 'My passport', pp_mine_d: 'Enter the email you used when you scanned the QR code at the talks.', pp_email: 'name@email.com', pp_see: 'See my stamps', pp_demo: 'See a sample passport',
     pp_privacy: 'Your email is not sent anywhere: it becomes a code on your phone.', pp_bad: 'Enter the full email, for example name@email.com.',
     pp_looking: 'Looking for your passport…', pp_notfound: 'We found no stamps for that email. Check that it is the one you used to scan the code. If you went to your first talk recently, your stamp will appear in the next update.',
@@ -171,7 +171,7 @@ const ICONS = {
   tower: '<path d="M8 21V9l4-4 4 4v12"/><path d="M5 21h14M10.5 21v-4h3v4"/>', cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   share: '<path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v8h14v-8"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/>',
   chev: '<path d="M9 5l7 7-7 7"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>', down: '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>',
-  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', sunrise: '<path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 9V3M9 6l3-3 3 3"/>', sunset: '<path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 3v6M9 6l3 3 3-3"/>',
+  search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>', sunrise: '<path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 9V3M9 6l3-3 3 3"/>', sunset: '<path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 3v6M9 6l3 3 3-3"/>',
   lang: '<path d="M4 5h9M8.5 3v2c0 4-2 7-5 8.5M6 9c1 2.4 3.2 4 6 4.6"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/>', heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
   cap: '<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6V16c1.6 1.5 3.5 2.2 5.5 2.2s3.9-.7 5.5-2.2v-4.4"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',
@@ -260,6 +260,15 @@ function sunEvents(now = new Date()) {
   }
   return { rise, set };
 }
+function nextPhase(target) {
+  // primer día (hora local de Bogotá) en que la fracción del ciclo cruza el objetivo: 0,5 = llena, 0 = nueva
+  const now = Date.now();
+  for (let h = 1; h < 24 * 31; h++) {
+    const a = moonPhase(new Date(now + (h - 1) * 36e5)).frac, b = moonPhase(new Date(now + h * 36e5)).frac;
+    if ((target === 0 && b < a) || (target > 0 && a < target && b >= target)) return new Date(now + h * 36e5);
+  }
+  return null;
+}
 function moonGlyph(frac, size = 30) {
   const r = size / 2 - 1, c = size / 2, k = Math.cos(2 * Math.PI * frac), rx = Math.abs(k) * r, wax = frac < .5;
   const lit = wax ? `M${c} ${c - r}A${r} ${r} 0 0 1 ${c} ${c + r}A${rx} ${r} 0 0 ${k > 0 ? 0 : 1} ${c} ${c - r}`
@@ -330,6 +339,8 @@ function todayHTML() {
   return `<header><h2 class="d3">${t('today')(placeName())}</h2></header>
     <div class="today">
       <div class="wide moon">${moonGlyph(m.frac, 44)}<div><small>${t('illum')(Math.round(m.illum * 100))}</small><b>${esc(m.name)}</b></div></div>
+      ${(() => { const f = nextPhase(.5), n = nextPhase(0), o = { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'America/Bogota' };
+        return `<div class="rise"><small>${t('next_full')}</small><b>${f ? f.toLocaleDateString(t('locale'), o) : ''}</b></div><div class="set"><small>${t('next_new')}</small><b>${n ? n.toLocaleDateString(t('locale'), o) : ''}</b></div>`; })()}
       <div class="rise"><small>${t('sunrise')}</small><b>${sv.rise ? fmtTime(sv.rise) : ''}</b></div>
       <div class="set"><small>${t('sunset')}</small><b>${sv.set ? fmtTime(sv.set) : ''}</b></div>
       <a class="wide thu" href="#/pasaporte" style="display:block"><small>${t('talks_when')}</small><b>${t('talks_when_d')}</b><small id="nextTalk">${t('talks_where')}</small></a>
@@ -528,7 +539,52 @@ const nextTalk = d => (d && d.charlas || []).find(c => c.fecha >= isoHoy());
 async function nextTalkLine() {
   const el = $('#nextTalk'); if (!el) return;
   const d = await season(), c = nextTalk(d);
-  if (c && document.body.contains(el)) el.textContent = t('pp_next_line')(ppFecha(c.fecha), c.n, d.charlas.length);
+  if (!c || !document.body.contains(el)) return;
+  el.textContent = t('pp_next_line')(ppFecha(c.fecha), c.n, d.charlas.length);
+  const thu = el.closest('.thu');
+  if (thu && !thu.nextElementSibling?.classList.contains('remind')) {
+    thu.insertAdjacentHTML('afterend', `<button class="wide remind">${ic('bell')}${t('rem_one')(c.n)}</button>`);
+    thu.nextElementSibling.onclick = () => remindTalk(c, d);
+  }
+}
+/* ---------- recordatorios de las charlas ---------- */
+const isAndroid = /android/i.test(navigator.userAgent);
+const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+function talkTimes(c, d) {
+  const h = (d && d.semana && d.semana.horaInicio) || '18:30', f = (d && d.semana && d.semana.horaFin) || '20:00';
+  const toUTC = (iso, hm) => { const [y, m, dd] = iso.split('-').map(Number), [H, M] = hm.split(':').map(Number); return new Date(Date.UTC(y, m - 1, dd, H + 5, M)); }; // Bogotá = UTC−5
+  return [toUTC(c.fecha, h), toUTC(c.fecha, f)];
+}
+const icsDate = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+const icsText = v => String(v).replace(/\\/g, '\\\\').replace(/[,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
+function talkTitle(c) { const x = realName(c.titulo); return t('ev_title')(c.n) + (x ? ': ' + x : ''); }
+function icsFor(list, d) {
+  const out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Observatorio Astronomico Nacional//Jueves bajo las estrellas//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:Jueves bajo las estrellas'];
+  for (const c of list) {
+    const [a, b] = talkTimes(c, d), pon = realName(c.ponente);
+    out.push('BEGIN:VEVENT', `UID:oan-${(d && d.temporada) || 'temporada'}-charla-${c.n}@astronomiaoan.co`, `DTSTAMP:${icsDate(new Date())}`, `DTSTART:${icsDate(a)}`, `DTEND:${icsDate(b)}`,
+      `SUMMARY:${icsText(talkTitle(c))}`, `LOCATION:${icsText(t('ev_place'))}`, `DESCRIPTION:${icsText((pon ? pon + '. ' : '') + t('ev_desc'))}`, `URL:${SITE}app/#/pasaporte`,
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsText(talkTitle(c))}`, 'TRIGGER:-P1D', 'END:VALARM',
+      'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${icsText(talkTitle(c))}`, 'TRIGGER:-PT2H', 'END:VALARM', 'END:VEVENT');
+  }
+  out.push('END:VCALENDAR');
+  return out.join('\r\n') + '\r\n';
+}
+function gcalLink(c, d) {
+  const [a, b] = talkTimes(c, d), pon = realName(c.ponente);
+  return 'https://calendar.google.com/calendar/render?' + new URLSearchParams({ action: 'TEMPLATE', text: talkTitle(c), dates: icsDate(a) + '/' + icsDate(b), details: (pon ? pon + '. ' : '') + t('ev_desc') + ' ' + SITE + 'app/#/pasaporte', location: t('ev_place'), ctz: 'America/Bogota' });
+}
+function saveICS(list, d, name) {
+  const text = icsFor(list, d);
+  if (isIOS) { location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(text); return; }
+  const url = URL.createObjectURL(new Blob([text], { type: 'text/calendar;charset=utf-8' }));
+  const a = document.createElement('a'); a.href = url; a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+// Una charla: en Android abre Google Calendar con el evento listo; en iPhone y en computador, el archivo de calendario con sus avisos.
+function remindTalk(c, d) {
+  if (isAndroid) { open(gcalLink(c, d), '_blank', 'noopener'); return; }
+  saveICS([c], d, `charla-${c.n}.ics`); toast(t('rem_done'));
 }
 async function ppCalendar() {
   const box = $('#ppCal'); if (!box) return;
@@ -536,8 +592,13 @@ async function ppCalendar() {
   const hoy = isoHoy();
   box.innerHTML = `<h2>${t('pp_cal')(esc(d.temporada || ''))}</h2><p>${t('pp_cal_d')}</p><ul class="rows">${d.charlas.map(c => {
     const extra = [realName(c.titulo), realName(c.ponente)].filter(Boolean).join('. ');
-    return `<li${c.fecha < hoy ? ' class="past"' : ''}><div class="r">${dateCol(c.fecha)}<div><div class="t">${esc(t('pp_talk')(c.n))}</div><div class="s">${esc(ppFecha(c.fecha))}${extra ? '. ' + esc(extra) : ''}</div></div><span></span></div></li>`;
+    const past = c.fecha < hoy;
+    return `<li${past ? ' class="past"' : ''}><div class="r">${dateCol(c.fecha)}<div><div class="t">${esc(t('pp_talk')(c.n))}</div><div class="s">${esc(ppFecha(c.fecha))}${extra ? '. ' + esc(extra) : ''}</div></div>${past ? '<span></span>' : `<button class="star" data-rem="${c.n}" aria-label="${esc(t('rem_one')(c.n))}">${ic('bell')}</button>`}</div></li>`;
   }).join('')}</ul>`;
+  const futuras = d.charlas.filter(c => c.fecha >= hoy);
+  if (futuras.length) box.querySelector('p').insertAdjacentHTML('afterend', `<div class="actions"><button class="btn" id="remAll">${ic('bell')}${t('rem_all')}</button></div><p class="pp-msg">${t('rem_all_d')}</p>`);
+  $('#remAll')?.addEventListener('click', () => { saveICS(futuras, d, `jueves-bajo-las-estrellas-${d.temporada || ''}.ics`); toast(t('rem_done_all')); });
+  box.addEventListener('click', e => { const b = e.target.closest('[data-rem]'); if (!b) return; const c = d.charlas.find(x => String(x.n) === b.dataset.rem); if (c) remindTalk(c, d); });
   box.hidden = false;
 }
 function ppQR(text) {

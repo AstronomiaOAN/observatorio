@@ -417,3 +417,9 @@ main{padding:calc(var(--top) + var(--st)) 0 calc(var(--tab) + var(--sb) + 40px);
 .official b{display:block;color:var(--prussian)}
 .official a>span>span{display:block;font-size:14px;color:var(--soft)}
 .official svg{color:var(--prussian)}
+
+/* recordatorio de la próxima charla */
+.today .remind{display:flex;align-items:center;gap:8px;justify-content:center;font-weight:700;color:var(--paper);background:var(--prussian);border:0;margin:10px 0 0;padding:12px}
+.today .remind svg{width:19px;height:19px}
+@media (prefers-color-scheme:dark){.today .remind{color:#0b1f45}}
+#ppCal .star{color:var(--prussian)}
