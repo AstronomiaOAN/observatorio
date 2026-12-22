@@ -40,7 +40,7 @@ const T = {
     visit_lead: 'Las visitas requieren solicitud previa. El equipo de servicios confirma fechas, aforo y tarifas.',
     request: 'Solicitar una visita', request_d: 'Formulario de servicios del Observatorio',
     call: 'Llamar', call_d: '601 316 5000, extensión 11021', mail: 'Escribir un correo', mail_d: 'serviciosoan_fcbog@unal.edu.co',
-    map_acad: 'Cómo llegar a la sede académica', map_acad_d: 'Carrera 45 # 26-85, edificio 413', map_hist: 'Cómo llegar a la sede histórica', map_hist_d: 'Abrir en Google Maps',
+    map_acad: 'Cómo llegar a la sede académica', map_acad_d: 'Carrera 45 # 26-85, edificio 413', map_hist: 'Cómo llegar a la sede histórica', map_hist_d: 'Predios de la Casa de Nariño, carrera 8 con calle 8',
     address: 'Ciudad Universitaria, edificio 413. Carrera 45 # 26-85, Bogotá.',
     more_title: 'Más', install_t: 'Instala la app', install_d: 'Ábrela desde tu pantalla de inicio y úsala sin conexión.',
     install_btn: 'Instalar', ios_steps: ['Toca Compartir en Safari.', 'Elige «Añadir a pantalla de inicio».'],
@@ -96,7 +96,7 @@ const T = {
     visit_lead: 'Visits must be requested in advance. The services team confirms dates, capacity and fees.',
     request: 'Request a visit', request_d: 'The Observatory’s services form',
     call: 'Call', call_d: '+57 601 316 5000, ext. 11021', mail: 'Send an email', mail_d: 'serviciosoan_fcbog@unal.edu.co',
-    map_acad: 'Directions to the campus observatory', map_acad_d: 'Carrera 45 # 26-85, building 413', map_hist: 'Directions to the historic observatory', map_hist_d: 'Open in Google Maps',
+    map_acad: 'Directions to the campus observatory', map_acad_d: 'Carrera 45 # 26-85, building 413', map_hist: 'Directions to the historic observatory', map_hist_d: 'Casa de Nariño grounds, Carrera 8 and Calle 8',
     address: 'University campus, building 413. Carrera 45 # 26-85, Bogotá.',
     more_title: 'More', install_t: 'Install the app', install_d: 'Open it from your home screen and use it offline.',
     install_btn: 'Install', ios_steps: ['Tap Share in Safari.', 'Choose “Add to Home Screen”.'],
@@ -485,7 +485,7 @@ function visit() {
     ${row('tel:+576013165000,11021', 'phone', t('call'), t('call_d'), false)}
     ${row('mailto:serviciosoan_fcbog@unal.edu.co', 'mail', t('mail'), t('mail_d'), false)}
     ${row(maps('Observatorio Astronómico Nacional, Edificio 413, Universidad Nacional de Colombia, Bogotá'), 'map', t('map_acad'), t('map_acad_d'))}
-    ${row(maps('Observatorio Astronómico Nacional sede histórica, Bogotá'), 'tower', t('map_hist'), t('map_hist_d'))}
+    ${row(maps('Observatorio Astronómico Nacional, Casa de Nariño, Carrera 8 con Calle 8, La Candelaria, Bogotá'), 'tower', t('map_hist'), t('map_hist_d'))}
   </section>
   ${p.sections.map(s => `<section class="psec" id="sec-${esc(s.id)}">${s.title ? `<h2 class="d3">${esc(s.title)}</h2>` : ''}<div class="rich">${s.html}</div></section>`).join('')}
   <section class="part"><header><h2 class="d3">${t('sites')}</h2></header><ul class="rows">${['laboratorios', 'instrumentos', 'patrimonio'].map(pageRow).join('')}</ul></section>`;

@@ -1,5 +1,5 @@
 /* Service worker de la app del OAN: funciona sin conexión con la última versión descargada. */
-const VERSION = 'oan-app-v4';
+const VERSION = 'oan-app-v5';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest', 'data/es.json', 'data/en.json', 'data/cielo.json',
   'fonts/atkinson-hyperlegible-latin-400-normal.woff2', 'fonts/atkinson-hyperlegible-latin-700-normal.woff2', 'fonts/atkinson-hyperlegible-latin-400-italic.woff2',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', '../assets/logo-oan.png', '../assets/logo-oan-fondo-oscuro.png', '../assets/pasaporte.css', '../assets/pasaporte-comun.js', '../assets/pasaporte-libro.js', '../assets/vendor/qrcode.js', '../pasaporte/config.js',
