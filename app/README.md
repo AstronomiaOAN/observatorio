@@ -8,7 +8,7 @@ App web instalable (PWA) del Observatorio Astronómico Nacional de Colombia. Se 
 
 ## Diseño
 
-Sistema visual «cianotipo»: papel frío, tinta azul de Prusia y fotografías viradas al azul, en referencia al proceso fotográfico del archivo y el cuarto oscuro del Observatorio. Tipografías: Big Shoulders Display (titulares y cifras, ya usada en el portal) y Atkinson Hyperlegible (texto, licencia SIL OFL, en `fonts/`). La portada es un planisferio del cielo de Bogotá calculado en el teléfono con el catálogo Hipparcos (`data/cielo.json`, a partir de d3-celestial de Olaf Frohn, licencia BSD-3-Clause). Respeta el modo oscuro del teléfono.
+Papel frío, tinta azul de Prusia y filetes de almanaque, con las fotografías y el logo del Observatorio en su color original. Respeta el modo oscuro del teléfono (usa entonces el logo para fondo oscuro). Tipografías: Big Shoulders Display (titulares, la del portal) y Atkinson Hyperlegible (texto, licencia SIL OFL, en `fonts/`). Incluye un planisferio del cielo de Bogotá calculado en el teléfono con el catálogo Hipparcos (`data/cielo.json`, a partir de d3-celestial de Olaf Frohn, licencia BSD-3-Clause).
 
 ## Qué incluye
 

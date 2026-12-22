@@ -161,6 +161,7 @@ const ICONS = {
 };
 const ic = (k, cls = '') => `<svg viewBox="0 0 24 24"${cls ? ` class="${cls}"` : ''} aria-hidden="true">${ICONS[k] || ''}</svg>`;
 const img = n => `img/${n}.webp`;
+const logo = (cls, w = 150) => `<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-oan-fondo-oscuro.png"><img class="${cls}" src="../assets/logo-oan.png" alt="Observatorio Astronómico Nacional de Colombia" width="${w}"></picture>`;
 const kind = slug => 'k-' + (PAGES[slug]?.g || 'observa');
 
 /* ---------- estado ---------- */
@@ -245,7 +246,7 @@ function moonGlyph(frac, size = 30) {
   const r = size / 2 - 1, c = size / 2, k = Math.cos(2 * Math.PI * frac), rx = Math.abs(k) * r, wax = frac < .5;
   const lit = wax ? `M${c} ${c - r}A${r} ${r} 0 0 1 ${c} ${c + r}A${rx} ${r} 0 0 ${k > 0 ? 0 : 1} ${c} ${c - r}`
                   : `M${c} ${c - r}A${r} ${r} 0 0 0 ${c} ${c + r}A${rx} ${r} 0 0 ${k > 0 ? 1 : 0} ${c} ${c - r}`;
-  return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="#2d2490" stroke="rgba(255,255,255,.25)"/><path d="${lit}" fill="#ffc93c"/></svg>`;
+  return `<svg viewBox="0 0 ${size} ${size}" aria-hidden="true"><circle cx="${c}" cy="${c}" r="${r}" fill="var(--paper2)" stroke="var(--rule)"/><path d="${lit}" fill="var(--lamp)"/></svg>`;
 }
 
 /* ---------- planisferio ---------- */
@@ -259,17 +260,17 @@ function planisphere(canvas, getDate) {
     const P = (ra, dec) => { const [alt, az] = altAz(ra, dec, L); if (alt < -1) return null; const r = R * (90 - alt) / 90, a = az * RAD; return [cx - r * Math.sin(a), cyy - r * Math.cos(a), alt]; };
     ctx.clearRect(0, 0, W, W);
     const glow = ctx.createRadialGradient(cx, cyy, R * .1, cx, cyy, R);
-    glow.addColorStop(0, 'rgba(107,116,255,.28)'); glow.addColorStop(1, 'rgba(107,116,255,0)');
+    glow.addColorStop(0, 'rgba(255,255,255,.06)'); glow.addColorStop(1, 'rgba(255,255,255,0)');
     ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(cx, cyy, R, 0, 7); ctx.fill();
     ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 1; ctx.setLineDash([2, 5]);
     for (const a of [30, 60]) { ctx.beginPath(); ctx.arc(cx, cyy, R * (90 - a) / 90, 0, 7); ctx.stroke(); }
     ctx.setLineDash([]);
-    ctx.strokeStyle = '#ffc93c'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cyy, R, 0, 7); ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(cx, cyy, R, 0, 7); ctx.stroke();
     ctx.lineWidth = 1.2;
     for (let a = 0; a < 360; a += 10) { const q = a * RAD, l = a % 90 === 0 ? 10 : 4; ctx.beginPath(); ctx.moveTo(cx - R * Math.sin(q), cyy - R * Math.cos(q)); ctx.lineTo(cx - (R + l) * Math.sin(q), cyy - (R + l) * Math.cos(q)); ctx.stroke(); }
-    ctx.fillStyle = '#ffc93c'; ctx.font = '800 18px "Big Shoulders", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#fff'; ctx.font = '800 17px "Big Shoulders", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     [[0, t('north')], [90, t('east')], [180, t('south')], [270, t('west')]].forEach(([a, s]) => { const q = a * RAD; ctx.fillText(s, cx - (R + 19) * Math.sin(q), cyy - (R + 19) * Math.cos(q)); });
-    ctx.strokeStyle = 'rgba(46,230,201,.6)'; ctx.lineWidth = 1.1;
+    ctx.strokeStyle = 'rgba(190,212,250,.55)'; ctx.lineWidth = 1;
     for (const segs of Object.values(SKY.lines)) for (const seg of segs) {
       ctx.beginPath(); let pen = false;
       for (const [ra, dec] of seg) { const p = P(ra, dec); if (!p) { pen = false; continue; } pen ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); pen = true; }
@@ -278,16 +279,15 @@ function planisphere(canvas, getDate) {
     for (const [ra, dec, mag] of SKY.stars) {
       const p = P(ra, dec); if (!p || p[2] < 0) continue;
       const r = Math.max(.5, 3.1 - mag * .58);
-      if (mag < 1.5) { ctx.fillStyle = 'rgba(255,230,170,.18)'; ctx.beginPath(); ctx.arc(p[0], p[1], r * 3.2, 0, 7); ctx.fill(); }
-      ctx.fillStyle = `rgba(255,255,255,${Math.min(1, 1.25 - mag * .16)})`; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 7); ctx.fill();
+            ctx.fillStyle = `rgba(255,255,255,${Math.min(1, 1.25 - mag * .16)})`; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 7); ctx.fill();
     }
-    ctx.font = '700 11px Atkinson, sans-serif'; ctx.fillStyle = '#d9cbff';
+    ctx.font = '400 11px Atkinson, sans-serif'; ctx.fillStyle = 'rgba(214,228,252,.9)';
     for (const id of SHOW_CONST) { const n = SKY.names[id]; if (!n) continue; const p = P(n.p[0], n.p[1]); if (p && p[2] > 8) ctx.fillText(n[lang] || n.es, p[0], p[1] + 14); }
     const sun = P(...sunPos(d)), moon = P(...moonPos(d));
-    ctx.font = '700 13px Atkinson, sans-serif';
-    if (moon && moon[2] > 0) { const g = ctx.createRadialGradient(moon[0], moon[1], 2, moon[0], moon[1], 22); g.addColorStop(0, 'rgba(255,201,60,.6)'); g.addColorStop(1, 'rgba(255,201,60,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(moon[0], moon[1], 22, 0, 7); ctx.fill(); ctx.fillStyle = '#ffc93c'; ctx.beginPath(); ctx.arc(moon[0], moon[1], 8, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(t('moon'), moon[0], moon[1] - 19); }
+    ctx.font = '700 12px Atkinson, sans-serif';
+    if (moon && moon[2] > 0) { const g = ctx.createRadialGradient(moon[0], moon[1], 2, moon[0], moon[1], 22); g.addColorStop(0, 'rgba(233,167,60,.5)'); g.addColorStop(1, 'rgba(233,167,60,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(moon[0], moon[1], 22, 0, 7); ctx.fill(); ctx.fillStyle = '#e9a73c'; ctx.beginPath(); ctx.arc(moon[0], moon[1], 7, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(t('moon'), moon[0], moon[1] - 19); }
     const day = !!(sun && sun[2] > 0);
-    if (day) { const g = ctx.createRadialGradient(sun[0], sun[1], 2, sun[0], sun[1], 30); g.addColorStop(0, 'rgba(255,138,61,.8)'); g.addColorStop(1, 'rgba(255,138,61,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sun[0], sun[1], 30, 0, 7); ctx.fill(); ctx.fillStyle = '#ff8a3d'; ctx.beginPath(); ctx.arc(sun[0], sun[1], 10, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(t('sun'), sun[0], sun[1] - 22); }
+    if (day) { const g = ctx.createRadialGradient(sun[0], sun[1], 2, sun[0], sun[1], 30); g.addColorStop(0, 'rgba(233,167,60,.7)'); g.addColorStop(1, 'rgba(233,167,60,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sun[0], sun[1], 30, 0, 7); ctx.fill(); ctx.fillStyle = '#e9a73c'; ctx.beginPath(); ctx.arc(sun[0], sun[1], 9, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(t('sun'), sun[0], sun[1] - 22); }
     return day;
   };
 }
@@ -305,7 +305,7 @@ function setTop({ title = '', sub = false, tab = '', k = '' }) {
   $('#back').setAttribute('aria-label', t('back')); $('#searchBtn').setAttribute('aria-label', t('search_ph'));
   $('#searchInput').placeholder = t('search_ph'); $('#searchInput').setAttribute('aria-label', t('search_ph')); $('#searchClose').textContent = t('close');
 }
-const stampsHTML = (ns, cls = '') => window.Pasaporte ? ns.map((n, i) => `<span style="${cls ? '' : `left:${[0, 62, 20][i]}px;top:${[0, 30, 74][i]}px;`}transform:rotate(${Pasaporte.giro(n)}deg);display:block;${cls ? '' : 'position:absolute'}">${Pasaporte.selloSVG(n, ['#2a0b3d', '#4b3a99', '#b8322b'][i % 3])}</span>`).join('') : '';
+const stampsHTML = (ns, cls = '') => window.Pasaporte ? ns.map((n, i) => `<span style="${cls ? '' : `left:${[0, 46, 14][i]}px;top:${[0, 26, 58][i]}px;`}transform:rotate(${Pasaporte.giro(n)}deg);display:block;${cls ? '' : 'position:absolute'}">${Pasaporte.selloSVG(n, ['#2a0b3d', '#4b3a99', '#b8322b'][i % 3])}</span>`).join('') : '';
 
 function home() {
   setTop({ tab: 'home' });
@@ -313,40 +313,40 @@ function home() {
   const m = moonPhase(), sv = sunEvents();
   const area = (slug, big) => { const p = DATA.pages[slug]; return p ? `<a class="area ${kind(slug)}${big ? ' big' : ''}" href="#/p/${slug}"><img src="${img(PAGES[slug].img)}" alt="" loading="lazy"><h3>${esc(p.title)}</h3><p>${esc(p.intro)}</p></a>` : ''; };
   view.innerHTML = `
-  <section class="hero"><img class="bg" src="${img('cosmic-cliffs')}" alt="">
-    <img class="logo" src="../assets/logo-oan-fondo-oscuro.png" alt="Observatorio Astronómico Nacional de Colombia" width="150" height="148">
+  <section class="hero">
+    ${logo('logo-big')}
     <h1 class="d1">${t('h1')}</h1>
     <p class="lead">${t('lead')}</p>
-    <div class="actions"><a class="btn" href="#/visitar">${ic('pin')}${t('plan')}</a><a class="btn pink" href="#/pasaporte">${ic('star')}${t('pass_btn')}</a></div>
+    <div class="actions"><a class="btn" href="#/visitar">${ic('pin')}${t('plan')}</a><a class="btn line" href="#/pasaporte">${ic('star')}${t('pass_btn')}</a></div>
   </section>
-  <section class="part"><a class="pass-promo" href="#/pasaporte"><div class="stamps">${stampsHTML([3, 7, 12])}</div><h2>${t('promo_t')}</h2><p>${t('promo_d')}</p><span class="go">${t('promo_go')}${ic('chev')}</span></a></section>
-  <section class="part k-conoce"><header><h2 class="d3">${t('sky_title')}</h2></header>
-    <div class="planis" style="margin:0"><canvas role="img" aria-label="${esc(t('sky_label'))}"></canvas>
-      <div class="cap"><div><p id="skyTitle">${t('sky_now')}</p><strong id="skyTime"></strong></div><button class="now" id="skyNow" aria-pressed="true" hidden>${t('now')}</button></div>
+  <section class="part"><header><h2 class="d3">${t('sky_title')}</h2></header>
+    <div class="planis"><canvas role="img" aria-label="${esc(t('sky_label'))}"></canvas>
+      <div class="cap"><div><p id="skyTitle">${t('sky_now')}</p><strong id="skyTime"></strong></div><button class="now" id="skyNow" aria-pressed="false" hidden>${t('now')}</button></div>
       <input type="range" id="skyHour" min="-12" max="12" step="0.25" value="0" aria-label="${esc(t('sky_hint'))}">
       <div class="scale"><span>−12 h</span><span>${t('sky_hint')}</span><span>+12 h</span></div>
       <p class="note" id="skyDay" hidden>${t('sky_day')}</p></div>
   </section>
-  <section class="part k-observa"><header><h2 class="d3">${t('today')}</h2></header>
+  <section class="part"><header><h2 class="d3">${t('today')}</h2></header>
     <div class="today">
-      <div class="wide moon">${moonGlyph(m.frac, 58)}<div><small>${t('illum')(Math.round(m.illum * 100))}</small><b>${esc(m.name)}</b></div></div>
+      <div class="wide moon">${moonGlyph(m.frac, 44)}<div><small>${t('illum')(Math.round(m.illum * 100))}</small><b>${esc(m.name)}</b></div></div>
       <div class="rise"><small>${t('sunrise')}</small><b>${sv.rise ? fmtTime(sv.rise) : ''}</b></div>
       <div class="set"><small>${t('sunset')}</small><b>${sv.set ? fmtTime(sv.set) : ''}</b></div>
       <a class="wide thu" href="#/charlas" style="display:block"><small>${t('talks_when')}</small><b>${t('talks_when_d')}</b><small>${t('talks_where')}</small></a>
     </div></section>
-  <section class="part k-divulga"><header><h2 class="d3">${t('latest')}</h2><a href="#/charlas">${t('all')}</a></header>
+  <section class="part"><a class="pass-promo" href="#/pasaporte"><div><h2>${t('promo_t')}</h2><p>${t('promo_d')}</p><span class="go">${t('promo_go')}${ic('chev')}</span></div><div class="stamps">${stampsHTML([3, 7, 12])}</div></a></section>
+  <section class="part"><header><h2 class="d3">${t('latest')}</h2><a href="#/charlas">${t('all')}</a></header>
     <div class="hscroll">${DATA.talks.slice(0, 8).map(vid).join('')}</div></section>
-  <section class="part k-historia"><header><h2 class="d3">${t('sites')}</h2></header>
+  <section class="part"><header><h2 class="d3">${t('sites')}</h2></header>
     <div class="hscroll">
-      <a class="site k-historia" href="#/p/patrimonio"><img src="${img('historic')}" alt="" loading="lazy"><div><h3>${t('hist')}</h3><p>${t('hist_d')}</p></div></a>
-      <a class="site k-observa" href="#/p/laboratorios"><img src="${img('sede-academica')}" alt="" loading="lazy"><div><h3>${t('acad')}</h3><p>${t('acad_d')}</p></div></a>
-      <a class="site k-divulga" href="#/p/servicios/domo"><img src="${img('domo-planetario')}" alt="" loading="lazy"><div><h3>${t('domo')}</h3><p>${t('domo_d')}</p></div></a>
+      <a class="site" href="#/p/patrimonio"><img src="${img('historic')}" alt="" loading="lazy"><h3>${t('hist')}</h3><p>${t('hist_d')}</p></a>
+      <a class="site" href="#/p/laboratorios"><img src="${img('sede-academica')}" alt="" loading="lazy"><h3>${t('acad')}</h3><p>${t('acad_d')}</p></a>
+      <a class="site" href="#/p/servicios/domo"><img src="${img('domo-planetario')}" alt="" loading="lazy"><h3>${t('domo')}</h3><p>${t('domo_d')}</p></a>
     </div></section>
-  <section class="part k-ciencia"><header><h2 class="d3">${t('areas')}</h2><a href="#/indice">${t('all')}</a></header>
+  <section class="part"><header><h2 class="d3">${t('areas')}</h2><a href="#/indice">${t('all')}</a></header>
     <div class="areas">${area('investigacion', true)}${area('profesores')}${area('academia')}${area('divulgacion')}${area('espectra')}${area('patrimonio', true)}</div></section>
-  <section class="part k-comunidad"><header><h2 class="d3">${t('events')}</h2><a href="#/p/eventos">${t('all')}</a></header>
+  <section class="part"><header><h2 class="d3">${t('events')}</h2><a href="#/p/eventos">${t('all')}</a></header>
     <ul class="rows">${DATA.events.slice(0, 3).map(eventRow).join('')}</ul></section>
-  <footer class="colophon"><img src="../assets/logo-oan-fondo-oscuro.png" alt="" loading="lazy"><p>${t('about')}</p><p>${t('motto')}</p></footer>`;
+  <footer class="colophon">${logo('logo-foot', 130)}<p>${t('about')}</p><p>${t('motto')}</p></footer>`;
   mountSky();
 }
 
@@ -379,7 +379,7 @@ function explore() {
   const groups = {};
   for (const [slug, cfg] of Object.entries(PAGES)) if (DATA.pages[slug]) (groups[cfg.g] ||= []).push(slug);
   view.innerHTML = `<section class="hero" style="padding-bottom:10px"><img class="bg" src="${img('pillars')}" alt=""><h1 class="d1">${t('explore_title')}</h1><p class="lead">${t('explore_lead')}</p>
-    <div class="actions"><a class="btn" href="#/visitar">${ic('pin')}${t('visit')}</a><a class="btn pink" href="#/pasaporte">${ic('star')}${t('tab_pass')}</a><a class="btn line" href="#/charlas">${t('tab_talks')}</a></div></section>
+    <div class="actions"><a class="btn" href="#/visitar">${ic('pin')}${t('visit')}</a><a class="btn line" href="#/pasaporte">${ic('star')}${t('tab_pass')}</a><a class="btn line" href="#/charlas">${t('tab_talks')}</a></div></section>
   ${Object.entries(T[lang].groups).filter(([g]) => groups[g]).map(([g, name]) => `<section class="group k-${g}"><h2>${esc(name)}</h2><ul class="rows">${groups[g].map(pageRow).join('')}</ul></section>`).join('')}
   <section class="group k-observa"><h2>${t('facsat')}</h2><ul class="rows"><li><a href="${SITE}facsat2.html" target="_blank" rel="noopener"><span class="th"><img src="${img('solar')}" alt="" loading="lazy"></span><div><div class="t">${t('facsat')}</div><div class="s">${t('facsat_d')}</div></div><span class="ext">${t('web_badge')}</span></a></li></ul></section>`;
 }
@@ -393,7 +393,7 @@ function page(slug, sec, query) {
   const sections = p.sections.map(s => {
     let html = s.html;
     if (slug === 'jueves' && s.id === 'biblioteca') html = `<a class="feat" href="#/charlas"><div class="th"><img src="${esc(DATA.talks[0]?.thumb || img('rho-ophiuchi'))}" alt=""><i>${ic('play')}</i></div><div class="tx"><div class="t">${t('talks_cta')}</div><p class="s">${t('talks_cta_d')(DATA.talks.length)}</p></div></a>`;
-    if (slug === 'jueves' && s.id === 'pasaporte-estelar') html = `<a class="pass-promo" href="#/pasaporte"><div class="stamps">${stampsHTML([1, 5, 9])}</div><h2>${t('promo_t')}</h2><p>${t('promo_d')}</p><span class="go">${t('promo_go')}${ic('chev')}</span></a>`;
+    if (slug === 'jueves' && s.id === 'pasaporte-estelar') html = `<a class="pass-promo" href="#/pasaporte"><div><h2>${t('promo_t')}</h2><p>${t('promo_d')}</p><span class="go">${t('promo_go')}${ic('chev')}</span></div><div class="stamps">${stampsHTML([1, 5, 9])}</div></a>`;
     return `<section class="psec" id="sec-${esc(s.id)}" data-sec="${esc(s.id)}">${s.title ? `<h2 class="d3">${esc(s.title)}</h2>` : ''}<div class="rich">${html}</div></section>`;
   }).join('');
   const titled = p.sections.filter(s => s.title);
@@ -453,7 +453,7 @@ function talks() {
     <div class="seg"><button data-y="">${t('all_t')}</button><button data-y="fav">★ ${t('saved')}</button>${years.map(y => `<button data-y="${y}">${y}</button>`).join('')}</div>
     <span class="count" id="tcount" role="status"></span>
     <ul class="rows" id="tlist"></ul></section>
-  <div class="foot-actions"><a class="btn pink" href="https://www.youtube.com/@astronomiaoan" target="_blank" rel="noopener">${ic('yt')}${t('channel')}</a><a class="btn line" href="https://www.youtube.com/@astronomiaoan/streams" target="_blank" rel="noopener">${t('streams')}</a></div>`;
+  <div class="foot-actions"><a class="btn line" href="https://www.youtube.com/@astronomiaoan" target="_blank" rel="noopener">${ic('yt')}${t('channel')}</a><a class="btn line" href="https://www.youtube.com/@astronomiaoan/streams" target="_blank" rel="noopener">${t('streams')}</a></div>`;
   const render = () => {
     const q = norm(talkState.q);
     const list = DATA.talks.filter(k => (!q || norm(k.title + ' ' + k.who).includes(q)) && (!talkState.year || (talkState.year === 'fav' ? favs.has(k.id) : k.year === talkState.year)));
@@ -588,7 +588,7 @@ function more() {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const item = (href, icon, label, sub = '', ext = false, k = '') => `<li class="${k}"><a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="date" style="height:46px;width:46px;border-radius:14px">${ic(icon)}</span><div><div class="t">${label}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>${ic(ext ? 'ext' : 'chev', 'go')}</a></li>`;
-  view.innerHTML = `<section class="hero" style="padding-bottom:6px"><img class="logo" src="../assets/logo-oan-fondo-oscuro.png" alt="Observatorio Astronómico Nacional de Colombia"><h1 class="d1">${t('more_title')}</h1></section>
+  view.innerHTML = `<section class="hero">${logo('logo-big')}<h1 class="d1">${t('more_title')}</h1></section>
   <div class="install"><h2 class="d3">${t('install_t')}</h2><p>${standalone ? t('installed') : t('install_d')}</p>${standalone ? '' : deferredInstall ? `<button class="btn" id="installBtn">${ic('down')}${t('install_btn')}</button>` : `<ol>${(ios ? t('ios_steps') : t('android_steps')).map(s => `<li>${s}</li>`).join('')}</ol>`}</div>
   <section class="part"><header><h2 class="d3">${t('app_t')}</h2></header><ul class="rows">
     <li class="k-conoce"><button class="r" id="langItem" style="width:100%;text-align:left"><span class="date" style="height:46px;width:46px;border-radius:14px">${ic('lang')}</span><div><div class="t">${t('language')}</div><div class="s">${t('lang_name')}</div></div><span style="font-weight:700;color:var(--star)">${t('other_lang')}</span></button></li>
