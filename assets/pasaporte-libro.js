@@ -6,6 +6,8 @@
   var P = window.Pasaporte;
   if (!P) return;
   var esc = P.escapar;
+  /* Prefijo de rutas: la app móvil (app/) lo fija en "../"; en el sitio queda vacío. */
+  var RAIZ = window.PASAPORTE_RAIZ || "";
 
   /* ---------- Datos de ejemplo (jueves.html y mi-pasaporte.html#demo) ---------- */
   P.DEMO = {
@@ -48,9 +50,9 @@
   /* Mapa celeste antiguo (assets/mapa-celeste-*.svg, generado con source/generar_mapa_celeste.py).
      Tinta azul sobre papel azul pálido; cada página muestra otro encuadre del mismo planisferio. */
   function mapa(x, y) {
-    return '<img class="pl-mapa" src="assets/mapa-celeste-azul.svg" alt="" aria-hidden="true" style="left:' + x + 'cqw;top:' + y + 'cqh">';
+    return '<img class="pl-mapa" src="' + RAIZ + 'assets/mapa-celeste-azul.svg" alt="" aria-hidden="true" style="left:' + x + 'cqw;top:' + y + 'cqh">';
   }
-  var CIELO = '<img class="pl-mapa-portada" src="assets/mapa-celeste-oro.svg" alt="" aria-hidden="true">';
+  var CIELO = '<img class="pl-mapa-portada" src="' + RAIZ + 'assets/mapa-celeste-oro.svg" alt="" aria-hidden="true">';
 
   /* ---------- Páginas ---------- */
   function paginas(d, persona, ejemplo, foto) {
@@ -73,7 +75,7 @@
         '<div class="pl-portada-titulo">Pasaporte<br>Estelar</div>' +
         '<div class="pl-portada-sub">Jueves bajo las estrellas</div>' +
         '<div class="pl-portada-pie">' +
-          '<img class="pl-logo" src="assets/logo-oan-fondo-oscuro.png" alt="Observatorio Astronómico Nacional de Colombia">' +
+          '<img class="pl-logo" src="' + RAIZ + 'assets/logo-oan-fondo-oscuro.png" alt="Observatorio Astronómico Nacional de Colombia">' +
           "<span>" + (ejemplo ? "Ejemplo" : temporada) + "</span>" +
         "</div>" +
         '<span class="pl-abrir">Toca para abrir</span>' +

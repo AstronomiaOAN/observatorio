@@ -8,8 +8,8 @@
   "id": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#123a85",
-  "theme_color": "#123a85",
+  "background_color": "#f1f4f6",
+  "theme_color": "#f1f4f6",
   "categories": ["education", "science"],
   "icons": [
     {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png"},

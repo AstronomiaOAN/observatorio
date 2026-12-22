@@ -1,8 +1,9 @@
 /* Service worker de la app del OAN: funciona sin conexión con la última versión descargada. */
-const VERSION = 'oan-app-v2';
+const VERSION = 'oan-app-v5';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest', 'data/es.json', 'data/en.json', 'data/cielo.json',
   'fonts/atkinson-hyperlegible-latin-400-normal.woff2', 'fonts/atkinson-hyperlegible-latin-700-normal.woff2', 'fonts/atkinson-hyperlegible-latin-400-italic.woff2',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', '../assets/logo-oan.png',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', '../assets/logo-oan.png', '../assets/logo-oan-fondo-oscuro.png', '../assets/pasaporte.css', '../assets/pasaporte-comun.js', '../assets/pasaporte-libro.js', '../assets/vendor/qrcode.js', '../pasaporte/config.js',
+  '../assets/mapa-celeste-azul.svg', '../assets/mapa-celeste-oro.svg', '../assets/cosmic-cliffs.jpg', '../assets/rho-ophiuchi.jpg',
   '../assets/favicon.svg', '../assets/fonts/big-shoulders-display-latin-800-normal.woff2', '../assets/fonts/big-shoulders-display-latin-600-normal.woff2',
   ...['historic', 'sede-academica', 'domo-planetario', 'solar', 'pillars', 'rho-ophiuchi', 'deep-field', 'galaxy-m74', 'abell2744',
     'observatory-garden', 'isleia-blue', 'cosmic-cliffs', 'campus', 'observatory-archive-restored', 'espectra-cover'].map(n => `img/${n}.webp`)];
@@ -18,9 +19,9 @@ self.addEventListener('fetch', e => {
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   // datos y código: red primero, copia guardada si no hay conexión
-  if (url.origin === location.origin && /\/app\/(data\/|app\.js|app\.css|index\.html|$)/.test(url.pathname)) {
+  if (url.origin === location.origin && req.destination !== 'image' && req.destination !== 'font') {
     e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(VERSION).then(c => c.put(req, copy)); return r; })
-      .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || caches.match('index.html'))));
+      .catch(() => caches.match(req, { ignoreSearch: true }).then(r => r || (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
     return;
   }
   // imágenes: caché primero

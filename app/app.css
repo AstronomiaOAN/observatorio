@@ -1,5 +1,5 @@
-/* App OAN · sistema visual «cianotipo»
-   Papel frío, tinta azul de Prusia, fotografías viradas al azul y filetes de almanaque. */
+/* App OAN · papel frío, tinta azul de Prusia y filetes de almanaque.
+   Las fotografías y el logo se muestran en su color original. */
 @font-face{font-family:"Big Shoulders";src:url(../assets/fonts/big-shoulders-display-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 @font-face{font-family:"Big Shoulders";src:url(../assets/fonts/big-shoulders-display-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Big Shoulders";src:url(../assets/fonts/big-shoulders-display-latin-ext-800-normal.woff2) format("woff2");font-weight:800;font-display:swap;unicode-range:U+0100-024F}
@@ -20,7 +20,7 @@
   --lamp:#e9a73c;       /* sodio: solo Luna, Sol y "ahora" */
   --display:"Big Shoulders","Arial Narrow",sans-serif;
   --text:"Atkinson",system-ui,sans-serif;
-  --top:56px;--tab:62px;
+  --top:60px;--tab:62px;
   --sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);
 }
 @media (prefers-color-scheme:dark){
@@ -47,15 +47,15 @@ h1,h2,h3,h4,p{margin:0}
 .lead{font-size:19px;line-height:1.45;color:var(--soft);max-width:34ch}
 .small{font-size:14px;color:var(--soft)}
 
-#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--sky);transition:opacity .4s,visibility .4s}
-#splash svg{width:120px;height:120px;stroke:#fff;stroke-width:1}
+#splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--paper);transition:opacity .4s,visibility .4s}
+#splash img{width:170px}
 body.ready #splash{opacity:0;visibility:hidden}
 
 /* barra superior */
 .topbar{position:fixed;inset:0 0 auto;z-index:30;height:calc(var(--top) + var(--st));padding:var(--st) 6px 0 16px;display:flex;align-items:center;gap:4px;background:var(--paper);border-bottom:1px solid var(--rule)}
-.brand{display:flex;align-items:baseline;gap:9px;flex:1;min-width:0}
-.brand b{font:800 27px/1 var(--display);color:var(--prussian)}
-.brand span{font-size:13px;color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.brand img{height:44px;width:auto}
+.brand span{font-size:13.5px;line-height:1.2;color:var(--ink);font-weight:700;max-width:20ch}
 .top-title{display:none;flex:1;min-width:0;font:800 22px/1 var(--display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .topbar.sub .brand{display:none}.topbar.sub .top-title{display:block}
 .icon-btn{width:44px;height:44px;display:grid;place-items:center;flex:none}
@@ -116,9 +116,8 @@ main{padding:calc(var(--top) + var(--st)) 0 calc(var(--tab) + var(--sb) + 40px);
 .date span{font-size:12.5px;color:var(--soft)}
 
 /* fotografía virada al cianotipo */
-.cy{position:relative;background:var(--prussian);overflow:hidden;isolation:isolate}
+.cy{position:relative;background:var(--paper2);overflow:hidden}
 .cy img{width:100%;height:100%;object-fit:cover;color:transparent;filter:grayscale(1) contrast(1.15) brightness(1.04);mix-blend-mode:screen}
-@media (prefers-color-scheme:dark){.cy{background:#163b86}}
 .thumb{width:64px;height:64px}
 .sede{display:grid;gap:6px;margin-top:16px}
 .sede .cy{aspect-ratio:3/2}
@@ -274,3 +273,132 @@ main{padding:calc(var(--top) + var(--st)) 0 calc(var(--tab) + var(--sb) + 40px);
   .topbar,.tabbar{max-width:600px;margin:0 auto}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* ---------- piezas de la versión con logo y pasaporte ---------- */
+.k-conoce,.k-ciencia,.k-observa,.k-historia,.k-divulga,.k-comunidad{--c:var(--prussian)}
+.logo-big{width:150px;margin-bottom:22px}
+.hero{padding:28px 20px 6px}
+.hero>img.bg{display:none}
+.hero h1{margin-bottom:14px}
+.btn.pink{background:transparent;color:var(--prussian)}
+.part>header h2::after,.psec>h2::after{content:none}
+
+/* pasaporte en portada y en la página de Jueves */
+.pass-promo{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;background:var(--prussian);color:var(--paper);padding:20px 18px}
+.pass-promo h2{font:800 34px/.95 var(--display)}
+.pass-promo p{margin-top:8px;font-size:15.5px;opacity:.92}
+.pass-promo .stamps{position:relative;width:110px;height:120px;grid-row:span 3;grid-column:2}
+.pass-promo .stamps span{transform-origin:center}
+.pass-promo .stamps svg{width:62px;height:62px;background:#fbf7ee;border-radius:50%;padding:2px}
+.pass-promo .go{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.pass-promo .go svg{width:16px;height:16px}
+@media (prefers-color-scheme:dark){.pass-promo{color:#0b1f45}}
+
+/* planisferio dentro de una sección */
+.part .planis{margin:0 -20px}
+.planis .note{padding:8px 20px 0;font-size:14px;color:#cddcf3}
+.planis .now[hidden]{display:none}
+
+/* hoy en Bogotá */
+.today{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--rule)}
+.today>*{padding:12px 0;border-bottom:1px solid var(--rule)}
+.today .wide{grid-column:1/-1;display:flex;gap:14px;align-items:center}
+.today small{display:block;font-size:14px;color:var(--soft)}
+.today b{display:block;font:800 25px/1.1 var(--display);color:var(--ink)}
+.today .moon svg{width:44px;height:44px;stroke:none}
+.today .set{padding-left:14px;border-left:1px solid var(--rule)}
+.today .thu b{color:var(--prussian)}
+
+/* carruseles con fotografía en color */
+.hscroll{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 6px;margin:0 -20px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll>*{scroll-snap-align:start;flex:none}
+.vid{width:240px}
+.vid .th{position:relative;aspect-ratio:16/9;background:var(--paper2);overflow:hidden}
+.vid .th img{width:100%;height:100%;object-fit:cover;color:transparent}
+.vid .th i{position:absolute;left:8px;bottom:8px;width:36px;height:36px;border-radius:50%;background:var(--prussian);display:grid;place-items:center}
+.vid .th i svg{fill:#fff;stroke:none;width:15px;height:15px;margin-left:2px}
+.vid .th em{position:absolute;right:6px;bottom:6px;font-style:normal;font-size:12px;font-weight:700;color:#fff;background:rgba(13,38,84,.85);padding:1px 6px}
+.vid h3{font-size:15.5px;line-height:1.3;margin-top:9px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vid p{font-size:14px;color:var(--soft);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.site{width:76vw;max-width:320px}
+.site img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.site h3{font:800 25px/1.05 var(--display);margin-top:10px}
+.site p{font-size:14.5px;color:var(--soft);margin-top:4px}
+
+/* áreas */
+.areas{display:grid;grid-template-columns:1fr 1fr;gap:18px 14px}
+.area img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.area h3{font:800 22px/1.05 var(--display);margin-top:8px}
+.area p{font-size:14px;color:var(--soft);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.area.big{grid-column:1/-1}
+.area.big img{aspect-ratio:16/9}
+
+/* filas */
+.rows .th{width:64px;height:64px;overflow:hidden;background:var(--paper2)}
+.rows .th img{width:100%;height:100%;object-fit:cover;color:transparent}
+.group{margin-top:34px;padding:0 20px}
+.group>h2{font-size:15px;font-weight:700;color:var(--soft);padding-bottom:8px;border-bottom:3px solid var(--ink)}
+.group .t{font:800 23px/1.05 var(--display)}
+.ext{font-size:12.5px;font-weight:700;color:var(--prussian);border:1.5px solid var(--prussian);padding:2px 7px}
+.rows .date{width:56px}
+
+/* página */
+.p-hero{display:block;min-height:0;padding:0}
+.p-hero>img{width:100%;height:210px;object-fit:cover}
+.p-hero .tag{display:block;margin:20px 20px 6px;font-size:14px;font-weight:700;color:var(--prussian)}
+.p-hero h1{margin:0 20px 10px}
+.p-hero .lead{margin:0 20px}
+.rich img{filter:none}
+
+/* charlas */
+.feat{display:block}
+.feat .th{position:relative;aspect-ratio:16/9;background:var(--paper2);overflow:hidden}
+.feat .th img{width:100%;height:100%;object-fit:cover;color:transparent}
+.feat .th i{position:absolute;left:12px;bottom:12px;width:52px;height:52px;border-radius:50%;background:var(--prussian);display:grid;place-items:center}
+.feat .th i svg{fill:#fff;stroke:none;width:22px;height:22px;margin-left:3px}
+.feat .tx{padding:0}
+.feat .meta span{font-weight:700}
+
+/* visitar: icono del área */
+.do>svg:first-child{color:var(--prussian)}
+
+/* pasaporte */
+.pp-hero{padding:0}
+.pp-hero>img{width:100%;height:220px;object-fit:cover}
+.pp-hero h1{font:800 61px/.9 var(--display);margin:22px 20px 0;color:var(--ink)}
+.pp-hero .lead{margin:12px 20px 0}
+.pp-hero .stamps{display:flex;gap:6px;margin:16px 20px 0}
+.pp-hero .stamps svg{width:52px;height:52px}
+.pp-card{margin:34px 20px 0;padding-top:10px;border-top:3px solid var(--ink)}
+.pp-card h2{font:800 31px/1 var(--display);margin-bottom:8px}
+.pp-card>p,.pp-card p{color:var(--soft)}
+.pp-card.week strong{display:block;font:800 25px/1.1 var(--display);color:var(--prussian);margin:6px 0}
+.pp-qr{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;margin-top:14px}
+.pp-qr svg{width:120px;height:120px;background:#fff}
+.pp-form{display:grid;gap:10px;margin-top:14px}
+.pp-form .btn{justify-content:center}
+.pp-msg{font-size:14.5px;color:var(--soft);margin-top:10px}
+.pp-msg.err{color:#b8322b}
+@media (prefers-color-scheme:dark){.pp-msg.err{color:#ffb3a8}}
+.pp-steps{list-style:none;padding:0;margin:12px 0 0;counter-reset:s}
+.pp-steps li{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);counter-increment:s}
+.pp-steps li::before{content:counter(s);font:800 39px/1 var(--display);color:var(--prussian)}
+.pp-steps b{display:block}.pp-steps span{color:var(--soft);font-size:15.5px}
+.pp-levels{margin-top:10px;border-top:1px solid var(--rule)}
+.pp-levels div{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--rule);font-weight:700}
+.pp-levels div span{font-weight:400;color:var(--soft);font-size:15px}
+.pp-prizes{display:grid;grid-template-columns:1fr 1fr;margin-top:10px;border-top:1px solid var(--rule)}
+.pp-prizes div{padding:12px 10px 12px 0;border-bottom:1px solid var(--rule);font-weight:700}
+.pp-book{margin:30px 0 0}
+.pp-book .pe{margin:0 12px;padding:16px 0 18px;background:#f6f1e6;color:#18233f;overflow:hidden}
+.pp-tools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 20px 0}
+.pp-tools input[type=file]{display:none}
+
+/* pestaña del pasaporte */
+.tabbar a.pass b{display:grid;place-items:center}
+.tabbar a.pass b svg{width:22px;height:22px}
+
+.search-head .field{flex:1;border:0}
+.install h2{font:600 25px/1.05 var(--display)}
+.colophon .logo-foot{width:130px;margin-bottom:12px}
