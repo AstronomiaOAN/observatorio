@@ -442,3 +442,12 @@ html.night .vid .th em,html.night .vid .th i,html.night .feat .th i{background:#
 #nightBtn[aria-pressed=true]{color:var(--prussian)}
 #nightBtn svg{width:20px;height:20px}
 html.night .btn.line{color:var(--prussian);background:transparent}
+
+/* pasaporte de ejemplo: las hojas pasan despacio, se levantan hacia quien mira y se sombrean al girar */
+.pp-book.demo .pl-escena{perspective:1000px}
+.pp-book.demo .pl-hoja{transition:transform 3.2s cubic-bezier(.65,0,.35,1)}
+.pp-book.demo .pl-libro{transition:transform 3.2s cubic-bezier(.65,0,.35,1)}
+.pp-book.demo .pl-frente::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(10,20,40,.38),rgba(10,20,40,0) 55%);opacity:0;transition:opacity 1.6s ease-in}
+.pp-book.demo .pl-hoja.volteada .pl-frente::after{opacity:1}
+.pp-book.demo .pl-hoja:not(.volteada) .pl-frente::after{transition:opacity .4s}
+@media (prefers-reduced-motion:reduce){.pp-book.demo .pl-hoja,.pp-book.demo .pl-libro{transition:none}}

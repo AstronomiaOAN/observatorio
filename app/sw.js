@@ -1,10 +1,10 @@
 /* Service worker de la app del OAN: funciona sin conexión con la última versión descargada. */
-const VERSION = 'oan-app-v9';
+const VERSION = 'oan-app-v10';
 const SHELL = ['./', 'index.html', 'app.css', 'app.js', 'manifest.webmanifest', 'data/es.json', 'data/en.json', 'data/cielo.json',
   'fonts/ancizar-sans-latin-400-normal.woff2', 'fonts/ancizar-sans-latin-700-normal.woff2', 'fonts/ancizar-sans-latin-800-normal.woff2', 'fonts/ancizar-sans-latin-400-italic.woff2',
   'icons/logo-192.png', 'icons/logo-512.png', 'icons/logo-maskable-512.png', 'icons/logo-apple-180.png', 'icons/logo-64.png', '../assets/logo-oan.png', '../assets/logo-oan-fondo-oscuro.png', '../assets/pasaporte.css', '../assets/pasaporte-comun.js', '../assets/pasaporte-libro.js', '../assets/vendor/qrcode.js', '../pasaporte/config.js',
   '../assets/mapa-celeste-azul.svg', '../assets/mapa-celeste-oro.svg', '../assets/cosmic-cliffs.jpg', '../assets/rho-ophiuchi.jpg',
-  '../assets/favicon.svg', ...['historic', 'sede-academica', 'domo-planetario', 'solar', 'pillars', 'rho-ophiuchi', 'deep-field', 'galaxy-m74', 'abell2744', 'observatory-garden', 'observatory-archive', 'sede-historica', 'isleia-blue', 'cosmic-cliffs', 'campus'].map(n => `img/${n}.webp`)];
+  '../assets/favicon.svg', ...['historic', 'sede-academica', 'domo-planetario', 'solar', 'pillars', 'rho-ophiuchi', 'deep-field', 'galaxy-m74', 'abell2744', 'observatory-garden', 'observatory-archive', 'sede-historica', 'isleia-blue', 'cosmic-cliffs', 'campus', 'tierra-espectra'].map(n => `img/${n}.webp`)];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

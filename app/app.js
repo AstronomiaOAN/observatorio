@@ -424,7 +424,7 @@ function explore() {
   document.title = t('tab_explore') + ' | OAN';
   const groups = {};
   for (const [slug, cfg] of Object.entries(PAGES)) if (DATA.pages[slug]) (groups[cfg.g] ||= []).push(slug);
-  view.innerHTML = `${tabImg('../assets/mapa-celeste-oro.svg')}<section class="hero" style="padding-bottom:10px"><h1 class="d1">${t('explore_title')}</h1><p class="lead">${t('explore_lead')}</p>
+  view.innerHTML = `${tabImg(img('tierra-espectra'))}<section class="hero" style="padding-bottom:10px"><h1 class="d1">${t('explore_title')}</h1><p class="lead">${t('explore_lead')}</p>
     <div class="actions"><a class="btn" href="#/visitar">${ic('pin')}${t('visit')}</a><a class="btn line" href="#/pasaporte">${ic('star')}${t('tab_pass')}</a><a class="btn line" href="#/charlas">${t('tab_talks')}</a></div></section>
   ${Object.entries(T[lang].groups).filter(([g]) => groups[g]).map(([g, name]) => `<section class="group k-${g}"><h2>${esc(name)}</h2><ul class="rows">${groups[g].map(pageRow).join('')}</ul></section>`).join('')}
   <section class="group k-observa"><h2>${t('facsat')}</h2><ul class="rows"><li><a href="${SITE}facsat2.html" target="_blank" rel="noopener"><span class="th"></span><div><div class="t">${t('facsat')}</div><div class="s">${t('facsat_d')}</div></div><span class="ext">${t('web_badge')}</span></a></li></ul></section>`;
@@ -661,19 +661,20 @@ async function ppLookup(code) {
     else { store.set('pase', null); ppForm(t('pp_notfound'), true); }
   } catch { ppForm(t('pp_neterr'), true); }
 }
-// En el pasaporte de ejemplo las páginas pasan solas, una cada 2,6 s; se detiene al primer toque.
+// En el pasaporte de ejemplo las páginas pasan solas y despacio, como al hojear un libro; se detiene al primer toque.
 function demoFlip() {
   const box = $('#ppLibro'); if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   box.closest('.pp-book').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  let stop = false; const halt = () => { stop = true; };
+  const book = box.closest('.pp-book'); book.classList.add('demo');
+  let stop = false; const halt = () => { stop = true; setTimeout(() => book.classList.remove('demo'), 2600); };
   ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => box.addEventListener(ev, halt, { once: true, passive: true, capture: true }));
   const step = () => {
     if (stop || !document.body.contains(box)) return;
     const sig = box.querySelector('.pl-sig');
     if (!sig || sig.disabled) return;
-    sig.click(); setTimeout(step, 2600);
+    sig.click(); setTimeout(step, 5800);
   };
-  setTimeout(step, 1400);
+  setTimeout(step, 1800);
 }
 function ppBook(d, persona, demo, key) {
   const box = $('#ppMine'); if (!box || !PP?.libro) return;
