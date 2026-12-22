@@ -34,7 +34,7 @@ const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '
 const T = {
   es: {
     tab_home: 'Inicio', tab_explore: 'Explorar', tab_pass: 'Pasaporte', tab_talks: 'Charlas', tab_more: 'Más', visit: 'Visitar',
-    brand: 'Observatorio Astronómico Nacional', official: 'Página oficial del Observatorio', official_d: 'Facultad de Ciencias, Universidad Nacional de Colombia, sede Bogotá', close: 'Cerrar', search_ph: 'Buscar en el Observatorio', back: 'Volver', lang_btn: 'EN', lang_label: 'Ver en inglés', home: 'Inicio',
+    brand: 'Observatorio Astronómico Nacional', night_label: 'Modo nocturno con luz roja', night_t: 'Modo nocturno', night_d: 'Luz roja para no perder la adaptación de los ojos a la oscuridad mientras observas.', night_on: 'Modo nocturno activado', night_off: 'Modo nocturno desactivado', on: 'Activado', off: 'Desactivado', official: 'Página oficial del Observatorio', official_d: 'Facultad de Ciencias, Universidad Nacional de Colombia, sede Bogotá', close: 'Cerrar', search_ph: 'Buscar en el Observatorio', back: 'Volver', lang_btn: 'EN', lang_label: 'Ver en inglés', home: 'Inicio',
     sky_now: p => `El cielo sobre ${p}, ahora`, sky_at: p => `El cielo sobre ${p} a las`, sky_place: 'Lugar', now: 'Volver a ahora', sky_hint: 'Desliza para cambiar la hora', sky_day: 'Ahora es de día: así se vería el cielo sin la luz del Sol.',
     sky_label: 'Mapa del cielo visible desde el lugar elegido', sky_title: 'Mira el cielo', north: 'N', east: 'E', south: 'S', west: 'O', moon: 'Luna', sun: 'Sol',
     h1: 'Un lugar para mirar más lejos',
@@ -90,7 +90,7 @@ const T = {
   },
   en: {
     tab_home: 'Home', tab_explore: 'Explore', tab_pass: 'Passport', tab_talks: 'Talks', tab_more: 'More', visit: 'Visit',
-    brand: 'National Astronomical Observatory', official: 'Official Observatory page', official_d: 'Faculty of Science, Universidad Nacional de Colombia, Bogotá (in Spanish)', close: 'Close', search_ph: 'Search the Observatory', back: 'Back', lang_btn: 'ES', lang_label: 'View in Spanish', home: 'Home',
+    brand: 'National Astronomical Observatory', night_label: 'Night mode with red light', night_t: 'Night mode', night_d: 'Red light, so your eyes stay adapted to the dark while you observe.', night_on: 'Night mode on', night_off: 'Night mode off', on: 'On', off: 'Off', official: 'Official Observatory page', official_d: 'Faculty of Science, Universidad Nacional de Colombia, Bogotá (in Spanish)', close: 'Close', search_ph: 'Search the Observatory', back: 'Back', lang_btn: 'ES', lang_label: 'View in Spanish', home: 'Home',
     sky_now: p => `The sky over ${p}, now`, sky_at: p => `The sky over ${p} at`, sky_place: 'Place', now: 'Back to now', sky_hint: 'Slide to change the time', sky_day: 'It is daytime: this is the sky without the Sun’s glare.',
     sky_label: 'Map of the sky visible from the chosen place', sky_title: 'Look at the sky', north: 'N', east: 'E', south: 'S', west: 'W', moon: 'Moon', sun: 'Sun',
     h1: 'A place to look further',
@@ -171,6 +171,7 @@ const ICONS = {
   tower: '<path d="M8 21V9l4-4 4 4v12"/><path d="M5 21h14M10.5 21v-4h3v4"/>', cal: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
   share: '<path d="M12 3v12M7.5 7.5L12 3l4.5 4.5"/><path d="M5 12v8h14v-8"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.7 5.6 3.7 9s-1.2 6.4-3.7 9c-2.5-2.6-3.7-5.6-3.7-9S9.5 5.6 12 3z"/>',
   chev: '<path d="M9 5l7 7-7 7"/>', ext: '<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>', down: '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>',
+  eye: '<path d="M12 4a8 8 0 1 0 8 8 6 6 0 0 1-8-8z"/>',
   search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>', bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>', sunrise: '<path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 9V3M9 6l3-3 3 3"/>', sunset: '<path d="M3 18h18M6.5 18a5.5 5.5 0 0 1 11 0M12 3v6M9 6l3 3 3-3"/>',
   lang: '<path d="M4 5h9M8.5 3v2c0 4-2 7-5 8.5M6 9c1 2.4 3.2 4 6 4.6"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/>', heart: '<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
   cap: '<path d="M2.5 9.5L12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6V16c1.6 1.5 3.5 2.2 5.5 2.2s3.9-.7 5.5-2.2v-4.4"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/>',
@@ -180,10 +181,19 @@ const ICONS = {
 const ic = (k, cls = '') => `<svg viewBox="0 0 24 24"${cls ? ` class="${cls}"` : ''} aria-hidden="true">${ICONS[k] || ''}</svg>`;
 const img = n => `img/${n}.webp`;
 const logo = (cls, w = 150) => `<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/logo-oan-fondo-oscuro.png"><img class="${cls}" src="../assets/logo-oan.png" alt="Observatorio Astronómico Nacional de Colombia" width="${w}"></picture>`;
+const tabImg = (src, alt = '') => `<figure class="tab-img"><img src="${src}" alt="${esc(alt)}"></figure>`;
 const kind = slug => 'k-' + (PAGES[slug]?.g || 'observa');
 
 /* ---------- estado ---------- */
 let lang = store.get('lang', 'es');
+let night = store.get('noche', false);
+function applyNight() {
+  document.documentElement.classList.toggle('night', night);
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', night ? '#000000' : (m.media.includes('dark') ? '#0b1f45' : '#f1f4f6')));
+  const b = document.getElementById('nightBtn'); if (b) { b.setAttribute('aria-pressed', String(night)); b.setAttribute('aria-label', T[lang].night_label); }
+}
+function toggleNight() { night = !night; store.set('noche', night); applyNight(); toast(night ? t('night_on') : t('night_off')); if (location.hash === '#/mas') more(); }
+applyNight();
 let DATA = null, SKY = null, INDEX = null, deferredInstall = null;
 const t = k => T[lang][k];
 const favs = new Set(store.get('favs', []));
@@ -295,7 +305,7 @@ function planisphere(canvas, getDate) {
     ctx.strokeStyle = 'rgba(255,255,255,.85)'; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(cx, cyy, R, 0, 7); ctx.stroke();
     ctx.lineWidth = 1.2;
     for (let a = 0; a < 360; a += 10) { const q = a * RAD, l = a % 90 === 0 ? 10 : 4; ctx.beginPath(); ctx.moveTo(cx - R * Math.sin(q), cyy - R * Math.cos(q)); ctx.lineTo(cx - (R + l) * Math.sin(q), cyy - (R + l) * Math.cos(q)); ctx.stroke(); }
-    ctx.fillStyle = '#fff'; ctx.font = '800 17px "Big Shoulders", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = '#fff'; ctx.font = '800 14px "Ancizar Sans", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     [[0, t('north')], [90, t('east')], [180, t('south')], [270, t('west')]].forEach(([a, s]) => { const q = a * RAD; ctx.fillText(s, cx - (R + 19) * Math.sin(q), cyy - (R + 19) * Math.cos(q)); });
     ctx.strokeStyle = 'rgba(190,212,250,.55)'; ctx.lineWidth = 1;
     for (const segs of Object.values(SKY.lines)) for (const seg of segs) {
@@ -308,10 +318,10 @@ function planisphere(canvas, getDate) {
       const r = Math.max(.5, 3.1 - mag * .58);
             ctx.fillStyle = `rgba(255,255,255,${Math.min(1, 1.25 - mag * .16)})`; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 7); ctx.fill();
     }
-    ctx.font = '400 11px Atkinson, sans-serif'; ctx.fillStyle = 'rgba(214,228,252,.9)';
+    ctx.font = '400 11px "Ancizar Sans", sans-serif'; ctx.fillStyle = 'rgba(214,228,252,.9)';
     for (const id of SHOW_CONST) { const n = SKY.names[id]; if (!n) continue; const p = P(n.p[0], n.p[1]); if (p && p[2] > 8) ctx.fillText(n[lang] || n.es, p[0], p[1] + 14); }
     const sun = P(...sunPos(d)), moon = P(...moonPos(d));
-    ctx.font = '700 12px Atkinson, sans-serif';
+    ctx.font = '700 12px "Ancizar Sans", sans-serif';
     if (moon && moon[2] > 0) { const g = ctx.createRadialGradient(moon[0], moon[1], 2, moon[0], moon[1], 22); g.addColorStop(0, 'rgba(233,167,60,.5)'); g.addColorStop(1, 'rgba(233,167,60,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(moon[0], moon[1], 22, 0, 7); ctx.fill(); ctx.fillStyle = '#e9a73c'; ctx.beginPath(); ctx.arc(moon[0], moon[1], 7, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(t('moon'), moon[0], moon[1] - 19); }
     const day = !!(sun && sun[2] > 0);
     if (day) { const g = ctx.createRadialGradient(sun[0], sun[1], 2, sun[0], sun[1], 30); g.addColorStop(0, 'rgba(233,167,60,.7)'); g.addColorStop(1, 'rgba(233,167,60,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sun[0], sun[1], 30, 0, 7); ctx.fill(); ctx.fillStyle = '#e9a73c'; ctx.beginPath(); ctx.arc(sun[0], sun[1], 9, 0, 7); ctx.fill(); ctx.fillStyle = '#fff'; ctx.fillText(t('sun'), sun[0], sun[1] - 22); }
@@ -329,6 +339,7 @@ function setTop({ title = '', sub = false, tab = '', k = '' }) {
   $$('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   $('#brandSub').textContent = t('brand'); $('.brand').setAttribute('aria-label', t('home'));
   $('#langBtn').textContent = t('lang_btn'); $('#langBtn').setAttribute('aria-label', t('lang_label'));
+  $('#nightBtn').setAttribute('aria-label', t('night_label')); $('#nightBtn').setAttribute('aria-pressed', String(night));
   $('#back').setAttribute('aria-label', t('back')); $('#searchBtn').setAttribute('aria-label', t('search_ph'));
   $('#searchInput').placeholder = t('search_ph'); $('#searchInput').setAttribute('aria-label', t('search_ph')); $('#searchClose').textContent = t('close');
 }
@@ -351,8 +362,8 @@ function home() {
   document.title = 'OAN';
   const area = (slug, big) => { const p = DATA.pages[slug]; return p ? `<a class="area ${kind(slug)}${big ? ' big' : ''}" href="#/p/${slug}"><img src="${img(PAGES[slug].img)}" alt="" loading="lazy"><h3>${esc(p.title)}</h3><p>${esc(p.intro)}</p></a>` : ''; };
   view.innerHTML = `
+  ${tabImg(img('deep-field'))}
   <section class="hero">
-    ${logo('logo-big')}
     <h1 class="d1">${t('h1')}</h1>
     <p class="lead">${t('lead')}</p>
     <div class="actions"><a class="btn" href="#/visitar">${ic('pin')}${t('plan')}</a><a class="btn line" href="#/pasaporte">${ic('star')}${t('pass_btn')}</a></div>
@@ -413,7 +424,7 @@ function explore() {
   document.title = t('tab_explore') + ' | OAN';
   const groups = {};
   for (const [slug, cfg] of Object.entries(PAGES)) if (DATA.pages[slug]) (groups[cfg.g] ||= []).push(slug);
-  view.innerHTML = `<section class="hero" style="padding-bottom:10px"><h1 class="d1">${t('explore_title')}</h1><p class="lead">${t('explore_lead')}</p>
+  view.innerHTML = `${tabImg('../assets/mapa-celeste-oro.svg')}<section class="hero" style="padding-bottom:10px"><h1 class="d1">${t('explore_title')}</h1><p class="lead">${t('explore_lead')}</p>
     <div class="actions"><a class="btn" href="#/visitar">${ic('pin')}${t('visit')}</a><a class="btn line" href="#/pasaporte">${ic('star')}${t('tab_pass')}</a><a class="btn line" href="#/charlas">${t('tab_talks')}</a></div></section>
   ${Object.entries(T[lang].groups).filter(([g]) => groups[g]).map(([g, name]) => `<section class="group k-${g}"><h2>${esc(name)}</h2><ul class="rows">${groups[g].map(pageRow).join('')}</ul></section>`).join('')}
   <section class="group k-observa"><h2>${t('facsat')}</h2><ul class="rows"><li><a href="${SITE}facsat2.html" target="_blank" rel="noopener"><span class="th"></span><div><div class="t">${t('facsat')}</div><div class="s">${t('facsat_d')}</div></div><span class="ext">${t('web_badge')}</span></a></li></ul></section>`;
@@ -481,7 +492,7 @@ function talks() {
   document.title = t('tab_talks') + ' | OAN';
   const years = [...new Set(DATA.talks.map(k => k.year).filter(Boolean))];
   const f = DATA.talks[0];
-  view.innerHTML = `<section class="hero" style="padding-bottom:12px"><h1 class="d1">${t('talks_title')}</h1><p class="lead">${t('talks_lead')}</p></section>
+  view.innerHTML = `${tabImg(img('rho-ophiuchi'))}<section class="hero" style="padding-bottom:12px"><h1 class="d1">${t('talks_title')}</h1><p class="lead">${t('talks_lead')}</p></section>
   ${f ? `<section class="part" style="margin-top:14px"><header><h2 class="d3">${t('newest')}</h2></header><a class="feat" href="${esc(f.url)}" target="_blank" rel="noopener"><div class="th"><img src="${esc(f.thumb)}" alt=""><i>${ic('play')}</i></div><div class="tx"><div class="t">${esc(f.title)}</div><p class="s">${esc(f.who)}</p><div class="meta"><span>${esc(fmtDate(f.date, true))}</span><span>${esc(f.duration)}</span><span>${t('watch')}</span></div></div></a></section>` : ''}
   <section class="part"><header><h2 class="d3">${t('all_t')}</h2></header>
     <label class="field">${ic('search')}<input type="search" id="tq" placeholder="${esc(t('talks_search'))}" aria-label="${esc(t('talks_search'))}" value="${esc(talkState.q)}"></label>
@@ -650,6 +661,20 @@ async function ppLookup(code) {
     else { store.set('pase', null); ppForm(t('pp_notfound'), true); }
   } catch { ppForm(t('pp_neterr'), true); }
 }
+// En el pasaporte de ejemplo las páginas pasan solas, una cada 2,6 s; se detiene al primer toque.
+function demoFlip() {
+  const box = $('#ppLibro'); if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  box.closest('.pp-book').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  let stop = false; const halt = () => { stop = true; };
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => box.addEventListener(ev, halt, { once: true, passive: true, capture: true }));
+  const step = () => {
+    if (stop || !document.body.contains(box)) return;
+    const sig = box.querySelector('.pl-sig');
+    if (!sig || sig.disabled) return;
+    sig.click(); setTimeout(step, 2600);
+  };
+  setTimeout(step, 1400);
+}
 function ppBook(d, persona, demo, key) {
   const box = $('#ppMine'); if (!box || !PP?.libro) return;
   let foto = ''; try { foto = localStorage.getItem('pe-foto-' + key) || ''; } catch {}
@@ -657,6 +682,7 @@ function ppBook(d, persona, demo, key) {
     <div class="pp-tools"><button class="btn" id="ppPrint">${t('pp_print')}</button><input type="file" id="ppFile" accept="image/*"><label class="btn line" for="ppFile" id="ppPut">${foto ? t('pp_photo2') : t('pp_photo')}</label><button class="btn line" id="ppDel"${foto ? '' : ' hidden'}>${t('pp_nophoto')}</button><button class="btn line" id="ppOther">${t('pp_other')}</button></div>
     <p class="pp-msg" id="ppNote" style="text-align:center;padding:0 20px">${demo ? t('pp_example') + ' ' : ''}${t('pp_photo_note')}${d.actualizado && !demo ? ' ' + t('pp_updated')(ppFecha(d.actualizado)) : ''} ${t('pp_lang_note')}</p></div>`;
   const libro = PP.libro($('#ppLibro'), d, persona, { ejemplo: demo, foto });
+  if (demo) demoFlip();
   $('#ppPrint').onclick = () => libro.imprimir();
   $('#ppOther').onclick = () => { store.set('pase', null); $('#ppMine').outerHTML = '<div class="pp-card" id="ppMine"></div>'; ppForm(); };
   $('#ppFile').onchange = () => {
@@ -697,9 +723,10 @@ function more() {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   const item = (href, icon, label, sub = '', ext = false, k = '') => `<li class="${k}"><a href="${href}"${ext ? ' target="_blank" rel="noopener"' : ''}><span class="date" style="height:46px;width:46px;border-radius:14px">${ic(icon)}</span><div><div class="t">${label}</div>${sub ? `<div class="s">${sub}</div>` : ''}</div>${ic(ext ? 'ext' : 'chev', 'go')}</a></li>`;
-  view.innerHTML = `<section class="hero">${logo('logo-big')}<h1 class="d1">${t('more_title')}</h1></section>
+  view.innerHTML = `${tabImg(img('campus'))}<section class="hero"><h1 class="d1">${t('more_title')}</h1></section>
   <div class="install"><h2 class="d3">${t('install_t')}</h2><p>${standalone ? t('installed') : t('install_d')}</p>${standalone ? '' : deferredInstall ? `<button class="btn" id="installBtn">${ic('down')}${t('install_btn')}</button>` : `<ol>${(ios ? t('ios_steps') : t('android_steps')).map(s => `<li>${s}</li>`).join('')}</ol>`}</div>
   <section class="part"><header><h2 class="d3">${t('app_t')}</h2></header><ul class="rows">
+    <li class="k-conoce"><button class="r" id="nightItem" style="width:100%;text-align:left"><span class="date" style="height:46px;width:46px;border-radius:14px">${ic('eye')}</span><div><div class="t">${t('night_t')}</div><div class="s">${t('night_d')}</div></div><span style="font-weight:700;color:var(--prussian)">${night ? t('on') : t('off')}</span></button></li>
     <li class="k-conoce"><button class="r" id="langItem" style="width:100%;text-align:left"><span class="date" style="height:46px;width:46px;border-radius:14px">${ic('lang')}</span><div><div class="t">${t('language')}</div><div class="s">${t('lang_name')}</div></div><span style="font-weight:700;color:var(--star)">${t('other_lang')}</span></button></li>
     ${item('#/charlas', 'star', t('saved_talks'), String(favs.size), false, 'k-divulga')}
     ${item('#/pasaporte', 'star', t('promo_t'), t('promo_d'), false, 'k-observa')}
@@ -719,6 +746,7 @@ function more() {
   </ul></section>
   <footer class="colophon"><p>${t('about')}</p><p>${t('address')}</p><p>${t('motto')}</p><p>${t('data_from')(fmtDate(DATA.built, true))}</p><p>${t('sky_credit')}</p></footer>`;
   $('#langItem').onclick = toggleLang;
+  $('#nightItem').onclick = toggleNight;
   $('#shareApp').onclick = () => share(t('share_text'), SITE + 'app/');
   $('#installBtn') && ($('#installBtn').onclick = async () => { deferredInstall.prompt(); await deferredInstall.userChoice.catch(() => {}); deferredInstall = null; more(); });
 }
@@ -798,6 +826,7 @@ let navCount = 0;
 addEventListener('hashchange', () => { navCount++; route(); });
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstall = e; if (location.hash === '#/mas') more(); });
 $('#langBtn').onclick = toggleLang;
+$('#nightBtn').onclick = toggleNight;
 $('#searchBtn').onclick = () => openSearch();
 $('#searchClose').onclick = closeSearch;
 $('#back').onclick = () => navCount > 0 ? history.back() : (location.hash = '#/indice');
