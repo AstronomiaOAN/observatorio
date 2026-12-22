@@ -190,7 +190,7 @@ let lang = store.get('lang', 'es');
 let night = store.get('noche', false);
 function applyNight() {
   document.documentElement.classList.toggle('night', night);
-  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', night ? '#000000' : (m.media.includes('dark') ? '#0b1f45' : '#f1f4f6')));
+  document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', night ? '#000000' : (m.media.includes('dark') ? '#000000' : '#f1f4f6')));
   const b = document.getElementById('nightBtn'); if (b) { b.setAttribute('aria-pressed', String(night)); b.setAttribute('aria-label', T[lang].night_label); }
 }
 function toggleNight() { night = !night; store.set('noche', night); snd.interruptor(night); applyNight(); toast(night ? t('night_on') : t('night_off')); if (location.hash === '#/mas') more(); }
