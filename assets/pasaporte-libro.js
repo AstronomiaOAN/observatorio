@@ -216,8 +216,16 @@
     function ir(nuevo) {
       var max = hojas.length;
       if (nuevo < 0 || nuevo > max || nuevo === k) return;
+      /* La hoja que gira queda encima mientras dura el giro, para que se vea pasar. */
+      var hoja = hojas[nuevo > k ? k : nuevo];
       k = nuevo;
       pintar();
+      var dur = hoja ? parseFloat(getComputedStyle(hoja).transitionDuration) || 0 : 0;
+      if (dur > 0) {
+        hoja.style.zIndex = 99;
+        clearTimeout(hoja._giro);
+        hoja._giro = setTimeout(pintar, dur * 1000);
+      }
     }
 
     function pintar() {
