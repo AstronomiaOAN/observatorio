@@ -412,6 +412,8 @@ main{padding:calc(var(--top) + var(--st)) 0 calc(var(--tab) + var(--sb) + 40px);
 #ppCal .rows{margin-top:10px}
 #ppCal li.past{opacity:.55}
 #ppCal .date{width:76px}
+#ppCal .t{font-weight:800}
+#ppCal .pp-ponente{color:var(--ink);margin-top:2px}
 /* página oficial */
 .official{margin:40px 20px 0}
 .official a{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 0;border-top:3px solid var(--ink);border-bottom:1px solid var(--rule)}
