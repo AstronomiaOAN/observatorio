@@ -656,9 +656,10 @@ async function ppCalendar() {
   const d = await season(); if (!d || !d.charlas || !d.charlas.length || !document.body.contains(box)) return;
   const hoy = isoHoy();
   box.innerHTML = `<h2>${t('pp_cal')(esc(d.temporada || ''))}</h2><p>${t('pp_cal_d')}</p><ul class="rows">${d.charlas.map(c => {
-    const extra = [realName(c.titulo), realName(c.ponente)].filter(Boolean).join('. ');
+    // El título va arriba en negrita; si aún no está en la hoja, se muestra «Charla N».
+    const titulo = realName(c.titulo) || t('pp_talk')(c.n), ponente = realName(c.ponente);
     const past = c.fecha < hoy;
-    return `<li${past ? ' class="past"' : ''}><div class="r">${dateCol(c.fecha)}<div><div class="t">${esc(t('pp_talk')(c.n))}</div><div class="s">${esc(ppFecha(c.fecha))}${extra ? '. ' + esc(extra) : ''}</div></div>${past ? '<span></span>' : `<button class="star" data-rem="${c.n}" aria-label="${esc(t('rem_one')(c.n))}">${ic('bell')}</button>`}</div></li>`;
+    return `<li${past ? ' class="past"' : ''}><div class="r">${dateCol(c.fecha)}<div><div class="t">${esc(titulo)}</div><div class="s">${esc(ppFecha(c.fecha))}</div>${ponente ? `<div class="s pp-ponente">${esc(ponente)}</div>` : ''}</div>${past ? '<span></span>' : `<button class="star" data-rem="${c.n}" aria-label="${esc(t('rem_one')(c.n))}">${ic('bell')}</button>`}</div></li>`;
   }).join('')}</ul>`;
   const futuras = d.charlas.filter(c => c.fecha >= hoy);
   if (futuras.length) box.querySelector('p').insertAdjacentHTML('afterend', `<div class="actions"><button class="btn" id="remAll">${ic('bell')}${t('rem_all')}</button></div><p class="pp-msg">${t('rem_all_d')}</p>`);
